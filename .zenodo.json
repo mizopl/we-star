@@ -1,0 +1,41 @@
+{
+  "title": "we-star: Machine-Verified Mathematical, Quantum, and Scientific Discovery Packages (v1.0.0)",
+  "upload_type": "software",
+  "description": "Open-science archival release (v1.0.0, November 2026) of mizopl/we-star, combining the PROOFER constitutional verification methodology (CONSTITUTION v19) with standalone, offline-verifiable discovery packages across combinatorics, binary multiple-deletion codes, Hadamard maximal determinants, Conway's 99-graph, stabilizer rank (Lean 4 and exact Galois certificates), fast matrix multiplication SLPs, median selection networks, RNA folding, and computational biology. Limitations first: individual sub-packages carry explicit scope boundaries, negative controls (--corrupt verifiers), and public corrections where earlier claims were tightened or withdrawn.",
+  "creators": [
+    {
+      "name": "we* (@mizopl)",
+      "affiliation": "Independent (https://github.com/mizopl/we-star)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "open science",
+    "Lean 4",
+    "SAT",
+    "LRAT",
+    "combinatorics",
+    "deletion codes",
+    "stabilizer rank",
+    "fast matrix multiplication",
+    "computational biology",
+    "reproducible verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24634032",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.23468032",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.23466236",
+      "relation": "hasPart",
+      "resource_type": "software"
+    }
+  ]
+}
