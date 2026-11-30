@@ -1,5 +1,15 @@
 # Conway's 99-Graph Problem (`conway-99-graph`, $\mathrm{srg}(99, 14, 1, 2)$): Standalone Repository Pointer
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 All executable verifiers, `.lrat`/`.cnf` SAT proofs (~40 MB), Lean 4 files, and solver scripts for Conway's 99-Graph Problem live in the dedicated standalone repository **[`mizopl/conway-99-graph`](https://github.com/mizopl/conway-99-graph)** rather than being duplicated here.
 
 ## Limitations

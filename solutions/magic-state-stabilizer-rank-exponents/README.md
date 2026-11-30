@@ -1,5 +1,15 @@
 # `magic-state-stabilizer-rank-exponents`: Galois-Quotient Lower Bounds, 135-Fiber Slice Homomorphism & Face-Cat Contractions
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Standalone Python lower-bound certificates and exact constructive stabilizer decompositions over $\mathbb{Z}[i]$ and $\mathbb{Z}[i, \sqrt{3}]$. Companion Lean 4 formalizations were **merged upstream in [`unitaryfoundation/stabrank #193`](https://github.com/unitaryfoundation/stabrank/pull/193), [`#194`](https://github.com/unitaryfoundation/stabrank/pull/194), and [`#200`](https://github.com/unitaryfoundation/stabrank/pull/200)**.
 
 ## Limitations

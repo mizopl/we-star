@@ -1,5 +1,15 @@
 # Fast Matrix Multiplication (`ZT` / `Z` Rank Schemes & Addition-Reduced SLPs)
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Machine-verified Fast Matrix Multiplication (`FMM`) schemes and addition-reduced straight-line programs (`SLPs`). Ternary rank upgrades were **merged upstream in [`solven-eu/matmulcatalog#21`](https://github.com/solven-eu/matmulcatalog/pull/21)** (with earlier formats in `dronperminov/FastMatrixMultiplication` commit `b4f756b`).
 
 ## Limitations

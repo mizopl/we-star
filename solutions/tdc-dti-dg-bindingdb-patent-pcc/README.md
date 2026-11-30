@@ -1,5 +1,15 @@
 # TDC DTI Domain-Generalization (`BindingDB_Patent`): CPU-Only Kernel Baseline
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 ## Summary and Scope
 
 On the Therapeutics Data Commons (`TDC`) `BindingDB_Patent` temporal split (`2013-2018` `train_val`, `183,430` rows -> `2019-2021` `test`, `49,028` rows across seeds `1..5`), a CPU-only baseline (`Track A`) with zero protein language models, zero GPUs, and zero external data achieves **`0.579 +/- 0.003` Pearson `r`** (exact 5-seed mean `0.57942 +/- 0.00299`; official `group.evaluate_many` rounded display `0.580 +/- 0.003`). It beats leaderboard `#2` `OrangeBalls-ProtBertMorgan` (`0.538 +/- 0.008`, `+0.0414`) and our reproduced 5-seed `ERM` (`0.513 +/- 0.003`, `+0.0663`), while remaining below `#1` `Otter-Knowledge-Ensemble` (`0.588 +/- 0.002`).

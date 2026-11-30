@@ -1,5 +1,15 @@
 # Functional-Distance Stratification on Replogle K562 Perturbations
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 ## Summary and Scope
 
 On the `replogle_k562_essential` CRISPRi benchmark (Ahlmann-Eltze, Huber, and Anders, *Nature Methods* 22, 1657-1661, 2025; [`const-ae/linear_perturbation_prediction-Paper`](https://github.com/const-ae/linear_perturbation_prediction-Paper), commit `bfa6eeea2bd145a1af2ec0127a2e808cc38456a9`), the error reduction of a graph-resolvent model (`hollow_loo_dual_lens`) over the paper's self-trained linear baseline (`lpm_selftrained`, `K = 10` PCA, `lambda = 0.1`) is largest in close functional neighborhoods and narrows monotonically for out-of-distribution perturbations.

@@ -1,5 +1,28 @@
 # NIST AES Straight-Line Circuits (`nist-aes-circuit-records`)
 
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <a href="./assets/we_star_constellation_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+          <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="200">
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="62%">
+      <a href="./assets/we_star_tree_teaser_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
+          <img alt="Reasoning-tree branch excerpt for this package" src="./assets/we_star_tree_teaser_light.svg" width="380">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
 Thirteen `%NCFF-0.1-2026` 2-input Boolean circuits (`{XOR}` for `InvMixColumns`; `{AND, XOR, XNOR}`, `#NOT = 0`, no constants, no self-inputs, no dead gates for `[Inv]S-box`), with exact sub-block optimality and barrier certificates. Submitted in [`usnistgov/Circuits#2`](https://github.com/usnistgov/Circuits/pull/2) and [`elder-plinius/V3R1T4S#1161`](https://github.com/elder-plinius/V3R1T4S/pull/1161).
 
 ## Limitations

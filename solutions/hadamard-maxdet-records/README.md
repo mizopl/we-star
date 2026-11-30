@@ -1,5 +1,15 @@
 # Hadamard Maximal Determinant (`hadamard-maxdet-records`): 8 Record Determinants for `n = 81, 89, 93, 97, 101, 105, 109, 117`
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Eight explicit $n \times n$ $\{+1, -1\}$ matrices in `object/M081.txt` through `object/M117.txt` and [`object/hadamard_maxdet_8_records.json`](./object/hadamard_maxdet_8_records.json) (`sha256: ad8e212ac8397998c64702e7a9837dd048bf833df109520d01d713111b13b190`) improve the largest known normalized determinants $D_{\text{norm}} = |\det(X)| / 2^{n-1}$ (`OEIS A003432` scaling) for eight $n \equiv 1 \pmod 4$ orders (`81, 89, 93, 97, 101, 105, 109, 117`). Architecture notes and lessons learned are in [`hadamard-maxdet/README.md`](../../hadamard-maxdet/README.md) and [`hadamard-maxdet/LESSONS_LEARNED.md`](../../hadamard-maxdet/LESSONS_LEARNED.md).
 
 ## Limitations

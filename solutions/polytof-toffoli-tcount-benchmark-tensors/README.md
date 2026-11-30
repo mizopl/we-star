@@ -1,5 +1,15 @@
 # `polytof-toffoli-tcount-benchmark-tensors`: Full Audit of `ZIB-IOL/polytof` `data/paper/` & 4 Repaired Waring Schemes
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Independent re-verification audit of all `185` decomposition files in [`ZIB-IOL/polytof`](https://github.com/ZIB-IOL/polytof) `data/paper/` at pinned commit `0dcac107d15adc34dc646242d222f21ae7d32699` (committed `2026-10-12`; `docs/tensors.md` fetched `2026-10-25T18:37:15Z`, `8,777` bytes, `sha256: f83839d0589888d75fb0ac357f8e251bc3f743d5c1749757cb51beec26676dc3`), together with `4` repaired Waring decompositions matching `docs/tensors.md`. All counts are indexed in [`object/p3_audit_certificate.json`](./object/p3_audit_certificate.json) (`sha256: 7162c3e8cd13709302daf1b50be19ecb1f1bf75e1aa78c6b5050e188e1a42757`).
 
 ## Limitations

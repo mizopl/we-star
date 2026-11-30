@@ -1,5 +1,15 @@
 # IEDB MHC-I `BD2009 -> Blind` Peptide Binding Benchmark Analysis
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 ## Scope, Status, and Limitations
 
 - **Status:** [`elder-plinius/V3R1T4S#763`](https://github.com/elder-plinius/V3R1T4S/pull/763) is **closed/rejected**.

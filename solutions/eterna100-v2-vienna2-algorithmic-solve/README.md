@@ -1,5 +1,15 @@
 # Eterna100-V2 De Novo RNA Design Under Stock ViennaRNA 2.6.4
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 > [!IMPORTANT]
 > **Correction (2026-11-12; full details in [`CORRECTION.md`](./CORRECTION.md)):**
 > 1. **Targets `#68`, `#86`, `#90`, and `#99` are designable.** Their official `Sample Solution (V2/Vienna2)` sequences fold exactly to target under stock ViennaRNA 2.6.4; only `#100` is undisclosed. Our earlier label `Sample Solution = None` was wrong, so `95/100` is **95 of at least 99 designable targets (`96.0%`)**, not `100%`.
@@ -34,12 +44,12 @@ Upstream tables fetched 2026-11-08 from `eternagame/eterna100-benchmarking` ([`d
 
 Earlier versions of this README tabled local Turner 2004 motif energy enumerations (`object/p3_undesignability_certificates.json`) as undesignability results for `#68`, `#86`, `#90`, `#99`, and `#100`.
 That claim was withdrawn on 2026-11-12 because `#68`, `#86`, `#90`, and `#99` are designable under stock ViennaRNA 2.6.4 and the enumerations apply only to isolated motifs.
-See [`CORRECTION.md`](./CORRECTION.md) for the full correction record.
+Note on legacy `verify.py`: while `verify.py` runs live `ViennaRNA 2.6.4` folding on all 100 sequences in `object/ckpt_best.json` (`95/100` exact MFE solves, `96/100` ground-state), its archived `p3` section only checks hardcoded pre-retraction JSON fields (`sample_solution_none = [68,86,90,99,100]`, `designable_2_unsolved = [71,79]`, `all_5_certified = True`) without recomputing `p3`. Treat those legacy `p3` fields in `verify.py` as frozen pre-retraction archive checks superseded by [`CORRECTION.md`](./CORRECTION.md).
 
 ## Reproduction
 
 ```sh
-sh verify-it-yourself/run_checks.sh  # < 1 s live ViennaRNA check of all 100 saved designs
+sh verify-it-yourself/run_checks.sh  # live ViennaRNA 2.6.4 fold check of 100 designs + legacy archived JSON schema checks
 python3 how-we-built-it/cegis_rna_solver.py --puzzles 79,71,68 --max-seconds 25 --ckpt clean_cold_verify.json
 ```
 

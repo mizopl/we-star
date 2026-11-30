@@ -1,5 +1,15 @@
 # Automorphism Exclusions for the Missing Moore Graph (`srg(3250, 57, 0, 1)`) and Exact Verification of `arXiv:2606.29183v2` (`moore-graph-57`)
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Exact integer, rational (`fractions.Fraction`), and finite-field ($\mathbb{F}_p$) computational certificates indexed in [`object/certificate.json`](./object/certificate.json) (`sha256: 659ce5b9f841936bf9b859ab527ab00183adad85edb7371ae2cddd035019b2a6`):
 
 1. **Automorphism exclusions on $\Gamma = \mathrm{srg}(3250, 57, 0, 1)$:** Unconditionally excludes $|\mathrm{Aut}(\Gamma)| \in \{275, 175\}$ (independent of `arXiv:2606.29183v2`), and conditionally extends the Broue-Ishida Brauer-quotient method to commuting prime-order automorphisms ($p \ne q$) over $\mathbb{Z}_p[\zeta_q]$, excluding Case A of $C_{55}$, the $a_0(x) = 51$ branch of $C_{35}$, and all 11 even orders $\le 110$, while pinning Case B of $C_{55}$, $C_{65}$, and $C_{35}$ ($a_0 = 16$, correcting a congruence misprint in Makhnev-Paduchikh Lemma 2.9(2)(i)).

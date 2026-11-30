@@ -1,5 +1,15 @@
 # Rare-Disease Unannotated Causal Gene Prioritization (`MARG-P2`)
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 ## Summary, Status, and Limitations
 
 - **Status:** [`elder-plinius/V3R1T4S#1125`](https://github.com/elder-plinius/V3R1T4S/pull/1125) is **closed/withdrawn**.

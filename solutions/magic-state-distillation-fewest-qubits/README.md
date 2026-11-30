@@ -1,5 +1,15 @@
 # `magic-state-distillation-fewest-qubits`: Reed-Muller & $\mathbb{F}_2$-Linear Lower Bounds for Distance-4 Magic State Distillation
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Exact qubit-count lower bounds and tightness witnesses in the polynomial-algebra framework of Jacinto, Valcarce, and Sangouard (`arXiv:2606.07734v2`):
 
 1. **$N_{\text{CCZ}}(4) = 10$:** No distance-$d \ge 4$ $T$-to-$\text{CCZ}$ protocol exists on $N \le 9$ qubits ($1 \le n \le 63$), matched by the explicit $48T \to 1\,\text{CCZ}$ witness `W1_48T_to_1CCZ_N10_d4` on $N = 10$ qubits.

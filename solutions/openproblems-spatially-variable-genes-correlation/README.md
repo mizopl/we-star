@@ -1,5 +1,28 @@
 # Open Problems Spatially Variable Genes (`AMS-SVG`)
 
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <a href="./assets/we_star_constellation_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+          <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="200">
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="62%">
+      <a href="./assets/we_star_tree_teaser_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
+          <img alt="Reasoning-tree branch excerpt for this package" src="./assets/we_star_tree_teaser_light.svg" width="380">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
 ## Scope and Limitations
 
 - **Simulation scope:** All 50 datasets in `openproblems-bio/task_spatially_variable_genes` (Li et al., *bioRxiv* 2023.12.02.569717) are synthetic benchmarks from `scDesign3` (rank-50 spatial GP marginals mixed with spot-permuted means across 21 levels `alpha in {0.00..1.00}`, Negative Binomial copula). High Kendall's tau on `scDesign3` does not establish biological specificity, deconvolution separation, or wet-lab performance on primary tissue.

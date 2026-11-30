@@ -1,5 +1,15 @@
 # Single-Cell Huber-Wyderka Table Certificate: `AME(17, 8)` (`[[17, 0, 9]]_8`)
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Single-cell construction and exhaustive verification of `AME(17, 8)` (quantum MDS code `[[17, 0, 9]]_8`, $n = 17$ parties of local dimension $D = 8 = 2^3$), which was blank in the Huber-Wyderka online table ([`tp.nt.uni-siegen.de/ame/table.html`](https://tp.nt.uni-siegen.de/ame/table.html)). The state is a symmetric hollow $17 \times 17$ circulant graph state over $\mathbb{F}_8 = \mathbb{F}_2[w]/(w^3 + w + 1)$ with palindromic chord vector `a = [1, 2, 5, 1, 5, 2, 2, 2]`, verified across all $\binom{17}{8} = 24,310$ eight-party cuts over both $\mathbb{F}_8$ and the equivalent $51$-qubit binary trace-symplectic representation over $\mathbb{F}_2$.
 
 - **Certificate file:** [`object/ame_17_8_pure_circulant_certificate.json`](./object/ame_17_8_pure_circulant_certificate.json) (`4,176` bytes, `sha256: 0bc632480b2bfb3a90117f0676e8894dc5972ea32cb315cd47e1d04077f20a28`)

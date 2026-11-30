@@ -1,5 +1,15 @@
 # Median Selection Networks (`median-selection-networks`, `N in {23, 24, 28, 29, 30, 31}`)
 
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
 Eight verified comparator networks improving size or size-at-depth entries in `bertdobbelaere/SorterHunter` (`a18ee17`, `2026-11-08`).
 
 - **Status:** Merged upstream in [`bertdobbelaere/SorterHunter#17`](https://github.com/bertdobbelaere/SorterHunter/pull/17) (`2026-11-21`, commit `8bb21b50`, `8` JSON files under `Networks/Median/`).
