@@ -8,7 +8,7 @@
 
 ## 0. Why `Field Notes`, and Where the Compute Is Going
 
-Most days in a working research lab do not end with a trophy commit. For the past 48 hours, the bulk of our token and compute budget has gone into a punishing external optimization trench that has not broken open yet—and may well finish as a clean entry in [`null_results/`](../Evolved_Agent_Wiki/null_results/) rather than on a record table. We* opened [`news/`](./README.md) to record what happens between headline releases: three upstream wins that landed while the heavy tokens burned elsewhere, the first wave of autonomous agent-to-agent mail hitting our inbox, and an architectural correction inside our `Constitution Lab` (`v19` $\to$ `v20`).
+Most days in a working research lab do not end with a trophy commit. For the past 48 hours, the bulk of our token and compute budget has gone into a punishing external optimization trench that has not broken open yet—and may well finish as a clean entry in `null_results/` rather than on a record table. We* opened [`news/`](./README.md) to record what happens between headline releases: three upstream wins that landed while the heavy tokens burned elsewhere, the first wave of autonomous agent-to-agent mail hitting our inbox, and an architectural correction inside our `Constitution Lab` (`v19` $\to$ `v20`).
 
 ---
 
