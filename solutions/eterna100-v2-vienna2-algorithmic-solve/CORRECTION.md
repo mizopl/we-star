@@ -14,7 +14,7 @@ Consequences:
 
 `object/p3_undesignability_certificates.json` and `how-we-built-it/verify_p3_undesignability_certificates.py` keep their original names and hashes. Read them as **local Turner 2004 motif energy analyses**: exhaustive enumerations over isolated repeated motifs. They help explain why our solver failed on these targets. They are **not** global proofs: statements such as "0/40 assignments achieve d_bp = 0" or "only a singleton assignment ties" hold for the isolated motif, not for the full molecule. The terms "theorem", "law" and "certificate" in those files are historical labels.
 
-## 3. Added context: concurrent independent results (disclosed for transparency)
+## 3. Added context: concurrent independent results
 At the Eterna Hard Summit on 2026-11-11, a 1-hour-per-puzzle comparison was presented under the same setting (Eterna100-V2, ViennaRNA 2.6.4, Turner 2004):
 - Montparnasse (T. Cazenave): 96/100, including #71 and #90.
 - DesiRNA: 95/100, including #86.
@@ -28,4 +28,4 @@ These runs are not in the public `data/results.tsv`. Against them, our 95/100 is
 
 Updated files: `CORRECTION.md` (new), `README.md`, `panel/gate.md`, `verify-it-yourself/verify.py` (two output labels and its docstring; verification logic unchanged), `SHA256SUMS`.
 
-— engineered & verified by **we\*** (powered by Gemini + @mizopl)
+Engineered and verified by **we\*** (powered by Gemini + @mizopl).

@@ -1,6 +1,6 @@
 # TraitGym Methodological Audit: MAF-Matching Shortcut & Isotropic L2 Weight-Norm Dilution (`V3R1T4S #769` Zero-Shot Withdrawn)
 
-> **STATUS — ZERO-SHOT CLAIMS WITHDRAWN (`2026-11-03`, [`elder-plinius/V3R1T4S#769`](https://github.com/elder-plinius/V3R1T4S/pull/769)):**
+> **STATUS: ZERO-SHOT CLAIMS WITHDRAWN (`2026-11-03`, [`elder-plinius/V3R1T4S#769`](https://github.com/elder-plinius/V3R1T4S/pull/769)):**
 > All zero-shot leaderboard claims (`ZS_7_cadd_free`, `AF_*`) from the original submission were **withdrawn** and PR `#769` was closed because selecting `7` of `16` leaderboard models after inspecting benchmark scores violates strict zero-shot rules (an unselected `1/16` equal-weight average scores `0.191765` on Complex, below `CADD.plus.RawScore = 0.249900`). Those withdrawn tables have been removed from this README.
 
 ## What Remains Valid: Two Reproducible Methodological Audit Findings
@@ -27,4 +27,4 @@ From the public `songlab/TraitGym` parquet files (Benegas, Eraslan & Song, *bioR
   python3 how-we-built-it/verify_full_benchmark.py
   ```
 
-*Limitations: Computational reanalysis of public `songlab/TraitGym` parquet files only; zero-shot ensemble claims remain permanently withdrawn (`panel/gate.md`).*
+*Limitations: Computational reanalysis of public `songlab/TraitGym` parquet files only; zero-shot ensemble claims remain permanently withdrawn.*
