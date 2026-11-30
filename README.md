@@ -17,15 +17,32 @@ Language models generate plausible-sounding math and code very quickly, and fail
 
 Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓`). Our public starter kit and ruleset live in [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) (our live working workflow has evolved to `PROOFER v25` as we keep testing simpler rules; raw internal shell files stay local).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_v25_canopy_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_v25_canopy_light.svg">
-    <img alt="we-star research tree from v1 to v25 showing trunks, verified steps, dead ends, and active branches" src="./assets/arbor_v25_canopy_light.svg" width="800">
-  </picture>
-  <br>
-  <sub><b>Research Tree (v1 to v25, 2026-11-30):</b> Constitutional trunks, verified steps, dead ends (<code>×</code>), and pivots across public campaigns (<a href="./assets/arbor_v25_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v25_canopy_light.svg">light</a>).</sub>
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="./PROOFER-graph-v20-dark.png">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./PROOFER-graph-v20-dark.png">
+          <source media="(prefers-color-scheme: light)" srcset="./PROOFER-graph-v20.png">
+          <img alt="Obsidian vault knowledge graph of the we-star workspace" src="./PROOFER-graph-v20.png" width="400">
+        </picture>
+      </a>
+      <br>
+      <sub><b>Vault Graph (Obsidian):</b> Spatial map of notes, theorems, and campaign links (<a href="./PROOFER-graph-v20-dark.png">dark</a> · <a href="./PROOFER-graph-v20.png">light</a>).</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="./assets/arbor_v25_canopy_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_v25_canopy_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_v25_canopy_light.svg">
+          <img alt="we-star research tree from v1 to v25 showing trunks, verified steps, dead ends, and active branches" src="./assets/arbor_v25_canopy_light.svg" width="400">
+        </picture>
+      </a>
+      <br>
+      <sub><b>Research Tree (v1 to v25, 2026-11-30):</b> Chronological trunks, verified steps, and dead ends (<code>×</code>) (<a href="./assets/arbor_v25_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v25_canopy_light.svg">light</a>).</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
