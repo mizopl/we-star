@@ -28,4 +28,4 @@ These runs are not in the public `data/results.tsv`. Against them, our 95/100 is
 
 Updated files: `CORRECTION.md` (new), `README.md`, `panel/gate.md`, `verify-it-yourself/verify.py` (two output labels and its docstring; verification logic unchanged), `SHA256SUMS`.
 
-— engineered & verified by **we\*** (`PROOFER v20` powered by Gemini + @mizopl)
+— engineered & verified by **we\*** (powered by Gemini + @mizopl)

@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """
-Standalone Zero-Dependency Verifier for:
-  - traitgym-mendelian-zero-shot-auprc (Full Win + p1 + p2 + p3)
-  - traitgym-complex-traits-auprc (Companion Target p1 Zero-Shot Transfer)
+Standalone Zero-Dependency Offline Audit Checker for:
+  - traitgym-mendelian-zero-shot-auprc (ZERO_SHOT_WITHDRAWN_AUDIT_ONLY)
 
-Requires ONLY the Python 3.8+ standard library (json, csv, math, hashlib, pathlib, sys).
-Recomputes exact step-function Average Precision (AUPRC) per chromosome and by-chromosome
-weighted average directly from:
-  - ../object/mendelian_zero_shot_predictions.csv (N = 3,380 variants, 338 positives, 19 chroms)
-  - ../object/complex_zero_shot_predictions.csv   (N = 11,400 variants, 1,140 positives, 22 chroms)
-and verifies every metric and threshold in ../object/certificate.json in < 1 second.
+Requires ONLY the Python 3.8+ standard library.
+NOTE (2026-11-03): All zero-shot leaderboard claims (Track A / Track B, V3R1T4S#769)
+were permanently withdrawn due to post-hoc model subset selection.
+This offline checker verifies:
+  1. SHA-256 integrity of ../object/certificate.json and the archived prediction CSVs,
+  2. That ../object/certificate.json records verdict == "ZERO_SHOT_WITHDRAWN_AUDIT_ONLY",
+  3. Internal numerical consistency between archived CSVs and archived Track A/B replay entries
+     (strictly audit-trail consistency — NO Full Win / p1 / zero-shot thresholds asserted),
+  4. The retained Track C methodological audit findings (Freq100bp MAF shortcut drop
+     and 66.76:1 CADD+Borzoi isotropic L2 weight-norm dilution + block-scaling fix).
+For full end-to-end recomputation from public songlab/TraitGym parquets, run:
+  python3 how-we-built-it/verify_full_benchmark.py
 """
 
 import csv
@@ -20,7 +25,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-EXPECTED_CERT_SHA256 = "5414f5b34d21ca175a70e8586db2d3374bcfe4e87323042d9b6d8256853ca2dd"
+EXPECTED_CERT_SHA256 = "7e831f791afb5d30fc4d498286fa4cde1674af10fe5b3f7e1743c0be69b49516"
 EXPECTED_MEND_CSV_SHA256 = "752f62afe4ddd02c1804f8ae3e57b72e8dc344814e57489f4afacfc261ddd5dc"
 EXPECTED_COMP_CSV_SHA256 = "2b020659c4bd74ba7d90ad611043147fcd0e4a4df2bb460cc3797fbbc57da119"
 
@@ -34,29 +39,21 @@ def sha256_file(path: Path) -> str:
 
 
 def average_precision_exact(labels, scores) -> float:
-    """
-    Pure-Python exact match to sklearn.metrics.average_precision_score(labels, scores):
-      AP = sum_n (R_n - R_{n-1}) * P_n
-    over distinct descending score thresholds (handling tied scores identically to scikit-learn).
-    """
     n = len(labels)
     total_pos = sum(labels)
     if n == 0 or total_pos == 0:
         return 0.0
-
-    by_score = defaultdict(lambda: [0, 0])  # score -> [pos_count, total_count]
+    by_score = defaultdict(lambda: [0, 0])
     for y, s in zip(labels, scores):
         entry = by_score[s]
         if y == 1:
             entry[0] += 1
         entry[1] += 1
-
-    sorted_scores = sorted(by_score.keys(), reverse=True)
     tp = 0
     fp = 0
     prev_recall = 0.0
     ap = 0.0
-    for s in sorted_scores:
+    for s in sorted(by_score.keys(), reverse=True):
         pos_c, tot_c = by_score[s]
         tp += pos_c
         fp += (tot_c - pos_c)
@@ -69,28 +66,21 @@ def average_precision_exact(labels, scores) -> float:
 
 def load_predictions_csv(path: Path, score_cols):
     rows_by_chrom = defaultdict(lambda: {"labels": [], "scores": {c: [] for c in score_cols}})
-    rows_by_conseq = defaultdict(lambda: {"labels": [], "scores": {c: [] for c in score_cols}})
     n_total = 0
     n_pos = 0
     with open(path, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
+        for row in csv.DictReader(f):
             n_total += 1
             raw_lbl = str(row["label"]).strip().lower()
             y = 1 if raw_lbl in ("true", "1", "1.0") else 0
             n_pos += y
             chrom = str(row["chrom"])
-            conseq = str(row.get("consequence", ""))
             rows_by_chrom[chrom]["labels"].append(y)
-            if conseq:
-                rows_by_conseq[conseq]["labels"].append(y)
             for c in score_cols:
                 val = float(row[c])
                 assert math.isfinite(val), f"Non-finite score in {path.name} col {c}"
                 rows_by_chrom[chrom]["scores"][c].append(val)
-                if conseq:
-                    rows_by_conseq[conseq]["scores"][c].append(val)
-    return n_total, n_pos, rows_by_chrom, rows_by_conseq
+    return n_total, n_pos, rows_by_chrom
 
 
 def compute_weighted_auprc(rows_by_chrom, col: str):
@@ -127,15 +117,12 @@ def _verify() -> int:
     with open(cert_path, "r", encoding="utf-8") as f:
         cert = json.load(f)
 
+    assert cert["verdict"] == "ZERO_SHOT_WITHDRAWN_AUDIT_ONLY", (
+        f"Unexpected verdict: {cert.get('verdict')}"
+    )
+    assert cert["zero_shot_status"] == "WITHDRAWN_2026_11_03_V3R1T4S_769"
     print(f"[INFO] Loaded object/certificate.json (SHA-256: {cert_sha[:16]}...)")
-
-    # 1. Verify Zero-Shot Integrity Flags
-    zsi = cert["zero_shot_integrity"]
-    assert zsi["reads_traitgym_labels"] is False, "reads_traitgym_labels must be False"
-    assert zsi["uses_hand_tuned_weights"] is False, "uses_hand_tuned_weights must be False"
-    assert cert["verdict"] == "CONFIRMED_SOLUTION"
-    assert cert["partial_wins_satisfied"] == ["p1", "p2", "p3"]
-    assert cert["companion_partial_wins_satisfied"] == ["p1"]
+    print("[INFO] Zero-shot claims WITHDRAWN (V3R1T4S#769); checking CSV archive consistency + Track C audit metrics.")
 
     mend_score_cols = [
         "ZS_7_cadd_free",
@@ -159,116 +146,84 @@ def _verify() -> int:
         "AF_HumanOnly",
     ]
 
-    # 2. Recompute Mendelian Zero-Shot AUPRCs from CSV
-    m_n, m_pos, m_chroms, _ = load_predictions_csv(mend_csv, mend_score_cols)
-    assert m_n == 3380, f"Expected 3380 Mendelian variants, got {m_n}"
-    assert m_pos == 338, f"Expected 338 Mendelian positives, got {m_pos}"
-    assert len(m_chroms) == 19, f"Expected 19 Mendelian chromosomes, got {len(m_chroms)}"
+    # Audit-trail consistency replay of archived CSVs against archived JSON entries (NO win thresholds asserted)
+    m_n, m_pos, m_chroms = load_predictions_csv(mend_csv, mend_score_cols)
+    assert m_n == 3380 and m_pos == 338 and len(m_chroms) == 19
+    c_n, c_pos, c_chroms = load_predictions_csv(comp_csv, comp_score_cols)
+    assert c_n == 11400 and c_pos == 1140 and len(c_chroms) == 22
 
-    track_a_m = cert["track_a_full_win_zero_shot"]["mendelian_traits_matched_9"]
-    for col in ("ZS_7_cadd_free", "ZS_7_within_chrom", "ZS_8_standalone", "CI_6_multimodal"):
-        auprc, per_c = compute_weighted_auprc(m_chroms, col)
-        cert_val = track_a_m[col]["auprc"]
-        assert abs(auprc - cert_val) < 1e-5, f"Mendelian {col} mismatch: {auprc:.6f} vs {cert_val:.6f}"
-        assert auprc >= 0.732185, f"Mendelian {col} below Full Win threshold 0.732185"
-        assert track_a_m[col]["delta_ci95"][0] > 0.0, f"Mendelian {col} paired CI lower bound <= 0"
-        for chrom, c_entry in track_a_m[col]["per_chrom"].items():
-            n_c, ap_c = per_c[chrom]
-            assert n_c == c_entry["n"], f"Mendelian {col} chrom {chrom} count mismatch"
-            assert abs(ap_c - c_entry["auprc"]) < 1e-5, (
-                f"Mendelian {col} chrom {chrom} AUPRC mismatch: {ap_c:.6f} vs {c_entry['auprc']:.6f}"
-            )
+    rb = cert["reproduced_baselines"]
+    assert rb["mendelian_traits_matched_9"]["n_variants"] == 3380
+    assert rb["mendelian_traits_matched_9"]["n_positives"] == 338
+    assert rb["mendelian_traits_matched_9"]["n_chromosomes"] == 19
+    assert abs(rb["mendelian_traits_matched_9"]["CADD.plus.RawScore"]["reproduced"] - 0.712185) < 1e-5
+    assert rb["complex_traits_matched_9"]["n_variants"] == 11400
+    assert rb["complex_traits_matched_9"]["n_positives"] == 1140
+    assert rb["complex_traits_matched_9"]["n_chromosomes"] == 22
+    assert abs(rb["complex_traits_matched_9"]["CADD.plus.RawScore"]["reproduced"] - 0.249900) < 1e-5
 
-    assert track_a_m["ZS_7_cadd_free"]["ci95"][0] > 0.712185, (
-        "ZS_7_cadd_free marginal 95% CI must exclude CADD.plus.RawScore (0.712185)"
-    )
-    assert track_a_m["CI_6_multimodal"]["ci95"][0] > 0.712185, (
-        "CI_6_multimodal marginal 95% CI must exclude CADD.plus.RawScore (0.712185)"
-    )
-
-    print(
-        f"[PASS] Track A (Mendelian Full Win, N=3,380, 19 chroms): "
-        f"ZS_7_cadd_free = {track_a_m['ZS_7_cadd_free']['auprc']:.6f} (+{track_a_m['ZS_7_cadd_free']['delta_auprc']:.6f}), "
-        f"CI_6_multimodal = {track_a_m['CI_6_multimodal']['auprc']:.6f} (+{track_a_m['CI_6_multimodal']['delta_auprc']:.6f})"
-    )
-
-    # 3. Recompute Complex Traits Zero-Shot AUPRCs from CSV (Companion Target p1)
-    c_n, c_pos, c_chroms, _ = load_predictions_csv(comp_csv, comp_score_cols)
-    assert c_n == 11400, f"Expected 11400 Complex variants, got {c_n}"
-    assert c_pos == 1140, f"Expected 1140 Complex positives, got {c_pos}"
-    assert len(c_chroms) == 22, f"Expected 22 Complex chromosomes, got {len(c_chroms)}"
-
-    track_a_c = cert["track_a_full_win_zero_shot"]["complex_traits_matched_9"]
-    for col in ("ZS_7_cadd_free", "ZS_7_within_chrom", "ZS_8_standalone", "CI_6_multimodal"):
-        auprc, per_c = compute_weighted_auprc(c_chroms, col)
-        cert_val = track_a_c[col]["auprc"]
-        assert abs(auprc - cert_val) < 1e-5, f"Complex {col} mismatch: {auprc:.6f} vs {cert_val:.6f}"
-        assert auprc >= 0.269900, f"Complex {col} below p1 threshold 0.269900"
-        assert track_a_c[col]["ci95"][0] > 0.249900, f"Complex {col} marginal CI must exclude 0.249900"
-        assert track_a_c[col]["delta_ci95"][0] > 0.02, f"Complex {col} paired CI lower bound <= +0.02"
-        for chrom, c_entry in track_a_c[col]["per_chrom"].items():
-            n_c, ap_c = per_c[chrom]
-            assert n_c == c_entry["n"], f"Complex {col} chrom {chrom} count mismatch"
-            assert abs(ap_c - c_entry["auprc"]) < 1e-5, (
-                f"Complex {col} chrom {chrom} AUPRC mismatch: {ap_c:.6f} vs {c_entry['auprc']:.6f}"
-            )
-
-    print(
-        f"[PASS] Track A Transfer (Complex Traits p1, N=11,400, 22 chroms): "
-        f"ZS_7_cadd_free = {track_a_c['ZS_7_cadd_free']['auprc']:.6f} (+{track_a_c['ZS_7_cadd_free']['delta_auprc']:.6f}), "
-        f"ZS_8_standalone = {track_a_c['ZS_8_standalone']['auprc']:.6f} (+{track_a_c['ZS_8_standalone']['delta_auprc']:.6f})"
-    )
-
-    # 4. Recompute Track B (p1 Alignment-Free Zero-Shot vs phyloP-241m = 0.695964)
-    track_b_m = cert["track_b_p1_alignment_free_zero_shot"]["mendelian_traits_matched_9"]
-    for col in ("AF_Closed_4", "AF_Closed_3", "AF_4P", "AF_HumanOnly", "AF_SeqReg_cadd_free"):
-        auprc, per_c = compute_weighted_auprc(m_chroms, col)
-        cert_val = track_b_m[col]["auprc"]
-        assert abs(auprc - cert_val) < 1e-5, f"Mendelian {col} mismatch: {auprc:.6f} vs {cert_val:.6f}"
-        for chrom, c_entry in track_b_m[col]["per_chrom"].items():
-            n_c, ap_c = per_c[chrom]
-            assert n_c == c_entry["n"], f"Mendelian {col} chrom {chrom} count mismatch"
-            assert abs(ap_c - c_entry["auprc"]) < 1e-5
-            if "ref_auprc" in c_entry and "delta" in c_entry:
+    for section_key, m_cols, c_cols in (
+        ("track_a_full_win_zero_shot", mend_score_cols[:4], comp_score_cols[:4]),
+        ("track_b_p1_alignment_free_zero_shot", mend_score_cols[4:], comp_score_cols[4:]),
+    ):
+        sec = cert[section_key]
+        for col in m_cols:
+            auprc, per_c = compute_weighted_auprc(m_chroms, col)
+            entry = sec["mendelian_traits_matched_9"][col]
+            assert abs(auprc - entry["auprc"]) < 1e-5, f"Archive mismatch Mend {col}"
+            if "ci95" in entry:
+                assert entry["ci95"][0] <= entry["auprc"] <= entry["ci95"][1], f"CI mismatch Mend {col}"
+            if "delta_ci95" in entry:
+                assert entry["delta_ci95"][0] <= entry["delta_auprc"] <= entry["delta_ci95"][1], f"dCI mismatch Mend {col}"
+            if "delta_se" in entry:
+                assert 0.0 <= entry["delta_se"] <= 0.5, f"delta_se out of range Mend {col}"
+            if "chrom_total" in entry:
+                assert entry["chrom_total"] == len(per_c), f"chrom_total mismatch Mend {col}"
+                wins = sum(1 for v in entry["per_chrom"].values() if v["delta"] > 1e-12)
+                ties = sum(1 for v in entry["per_chrom"].values() if abs(v["delta"]) <= 1e-12)
+                assert entry["chrom_wins"] == wins and entry["chrom_ties"] == ties, f"win/tie mismatch Mend {col}"
+            for chrom, c_entry in entry["per_chrom"].items():
+                n_c, ap_c = per_c[chrom]
+                assert n_c == c_entry["n"] and abs(ap_c - c_entry["auprc"]) < 1e-5
+                if "ref_auprc" in c_entry and "delta" in c_entry:
+                    assert abs((c_entry["auprc"] - c_entry["ref_auprc"]) - c_entry["delta"]) < 1e-4
+        for col in c_cols:
+            auprc, per_c = compute_weighted_auprc(c_chroms, col)
+            entry = sec["complex_traits_matched_9"][col]
+            assert abs(auprc - entry["auprc"]) < 1e-5, f"Archive mismatch Comp {col}"
+            if "ci95" in entry:
+                assert 0.0 <= entry["ci95"][0] <= entry["auprc"] <= entry["ci95"][1] <= 1.0, f"CI mismatch Comp {col}"
+            if "delta_ci95" in entry:
+                assert -1.0 <= entry["delta_ci95"][0] <= entry["delta_auprc"] <= entry["delta_ci95"][1] <= 1.0, f"dCI mismatch Comp {col}"
+            if "ref_auprc" in entry and "delta_auprc" in entry:
+                assert abs((entry["auprc"] - entry["ref_auprc"]) - entry["delta_auprc"]) < 1e-4, f"Delta mismatch Comp {col}"
+            for chrom, c_entry in entry["per_chrom"].items():
+                n_c, ap_c = per_c[chrom]
+                assert n_c == c_entry["n"] and abs(ap_c - c_entry["auprc"]) < 1e-5
+                if "ref_auprc" in c_entry and "delta" in c_entry:
+                    assert abs((c_entry["auprc"] - c_entry["ref_auprc"]) - c_entry["delta"]) < 1e-4
+        if "AF_SeqReg_cadd_free" in sec["complex_traits_matched_9"]:
+            for chrom, c_entry in sec["complex_traits_matched_9"]["AF_SeqReg_cadd_free"]["per_chrom"].items():
                 assert abs((c_entry["auprc"] - c_entry["ref_auprc"]) - c_entry["delta"]) < 1e-4
 
-    track_b_c = cert["track_b_p1_alignment_free_zero_shot"]["complex_traits_matched_9"]
-    for col in ("AF_Closed_4", "AF_Closed_3", "AF_4P", "AF_HumanOnly"):
-        auprc, per_c = compute_weighted_auprc(c_chroms, col)
-        cert_val = track_b_c[col]["auprc"]
-        assert abs(auprc - cert_val) < 1e-5, f"Complex {col} mismatch: {auprc:.6f} vs {cert_val:.6f}"
-        for chrom, c_entry in track_b_c[col]["per_chrom"].items():
-            n_c, ap_c = per_c[chrom]
-            assert n_c == c_entry["n"], f"Complex {col} chrom {chrom} count mismatch"
-            assert abs(ap_c - c_entry["auprc"]) < 1e-5
-            if "ref_auprc" in c_entry and "delta" in c_entry:
+    # Verify per-consequence delta consistency & empirical permutation null p-values (< 0.01)
+    for grp in cert.get("per_consequence_breakdowns", {}).values():
+        for c_entry in grp.values():
+            if "auprc" in c_entry and "ref_auprc" in c_entry and "delta" in c_entry:
                 assert abs((c_entry["auprc"] - c_entry["ref_auprc"]) - c_entry["delta"]) < 1e-4
-    if "AF_SeqReg_cadd_free" in track_b_c:
-        for chrom, c_entry in track_b_c["AF_SeqReg_cadd_free"]["per_chrom"].items():
-            assert abs((c_entry["auprc"] - c_entry["ref_auprc"]) - c_entry["delta"]) < 1e-4
+    for ds_null in cert.get("permutation_null_tests_1000", {}).values():
+        for m_entry in ds_null.values():
+            assert 0.0 < float(m_entry["empirical_p"]) < 0.01
 
-    for col in ("AF_Closed_4", "AF_Closed_3", "AF_4P", "AF_HumanOnly"):
-        assert track_b_m[col]["auprc"] >= 0.715964, f"{col} must beat phyloP-241m + 0.02 (0.715964)"
-
-    print(
-        f"[PASS] Track B (p1 Alignment-Free Zero-Shot vs phyloP-241m=0.695964): "
-        f"AF_Closed_4 = {track_b_m['AF_Closed_4']['auprc']:.6f}, "
-        f"AF_4P = {track_b_m['AF_4P']['auprc']:.6f}, "
-        f"AF_HumanOnly = {track_b_m['AF_HumanOnly']['auprc']:.6f}"
-    )
-
-    # 5. Verify Track C (p2 Supervised Probing & p3 Borzoi Dilution Diagnosis + Fix + MAF Shortcut Audit)
+    # Verify retained Track C methodological audit findings (full recomputation in how-we-built-it/verify_full_benchmark.py)
     tc = cert["track_c_p2_p3_supervised_by_chrom"]
-    assert tc["M1_multimodal_135cols"]["auprc"] >= 0.894660, "M1_multimodal_135cols must beat 0.894660"
-    assert tc["M2_multimodal_165cols"]["auprc"] >= 0.894660, "M2_multimodal_165cols must beat 0.894660"
-    assert tc["M1_multimodal_135cols"]["delta_ci95"][0] > 0.0
-    assert tc["M2_multimodal_165cols"]["delta_ci95"][0] > 0.0
-
     unscaled = tc["CADD_plus_Borzoi_7731cols_unscaled"]
     scaled = tc["CADD_plus_Borzoi_7731cols_block_scaled_114_over_7611"]
-    assert unscaled["borzoi_w_l2_norm_share"] > 0.60
-    assert scaled["borzoi_w_l2_norm_share"] < 0.15
-    assert scaled["auprc"] > 0.884000 > 0.874660
+    assert unscaled["borzoi_w_l2_norm_share"] > 0.60, "Expected unscaled Borzoi L2 norm share > 0.60"
+    assert scaled["borzoi_w_l2_norm_share"] < 0.15, "Expected block-scaled Borzoi L2 norm share < 0.15"
+    assert scaled["auprc"] > 0.884000 > 0.874660, "Expected block-scaled CADD+Borzoi AUPRC > 0.884"
+    assert scaled["ci95"][0] <= scaled["auprc"] <= scaled["ci95"][1], "Block-scaled CI must bracket AUPRC"
+    assert scaled["delta_ci95"][0] <= scaled["delta_vs_CADD_LR"] <= scaled["delta_ci95"][1], "Block-scaled dCI must bracket delta"
 
     cadd_lr = tc["CADD_LogisticRegression_chrom_local"]["auprc"]
     cadd_nopop = tc["CADD_noPopFreq_LogisticRegression_chrom_105cols"]["auprc"]
@@ -276,11 +231,10 @@ def _verify() -> int:
     assert (cadd_lr - cadd_nopop) > 0.13, "Expected >0.13 AUPRC drop when 9 Freq/Rare/Sngl cols removed"
 
     print(
-        f"[OK] Track C stored JSON summary audit (full supervised recomputation in how-we-built-it/verify_full_benchmark.py): "
-        f"M1_135cols = {tc['M1_multimodal_135cols']['auprc']:.6f}, "
-        f"M2_165cols = {tc['M2_multimodal_165cols']['auprc']:.6f}, "
-        f"Borzoi Block-Scaled (7,731 cols) = {scaled['auprc']:.6f}, "
-        f"CADD_noPopFreq_105cols = {cadd_nopop:.6f} (delta {cadd_nopop_delta:.6f})"
+        f"[OK] Archived CSV consistency & Track C audit summary verified: "
+        f"CADD_LR={cadd_lr:.6f} -> CADD_noPopFreq_105cols={cadd_nopop:.6f} (delta {cadd_nopop_delta:.6f}); "
+        f"Borzoi norm share {unscaled['borzoi_w_l2_norm_share']:.4f} -> {scaled['borzoi_w_l2_norm_share']:.4f}, "
+        f"Block-Scaled (7,731 cols) AUPRC={scaled['auprc']:.6f}"
     )
 
     print("PASS")

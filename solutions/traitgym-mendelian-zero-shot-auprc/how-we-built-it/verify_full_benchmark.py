@@ -231,9 +231,9 @@ def load_features_only(dataset_name: str) -> dict:
 
 def compute_zero_shot_scores(F: dict, chroms: np.ndarray) -> dict:
     """
-    Compute parameter-free equal-weight (1:1:...:1) zero-shot scores using only F (no labels).
-    uses_hand_tuned_weights = False
-    reads_traitgym_labels = False
+    Compute historical equal-weight (1:1:...:1) ensemble scores for audit-trail replay only.
+    NOTE: All zero-shot leaderboard claims from these subsets were WITHDRAWN on 2026-11-03
+    (V3R1T4S#769) due to post-hoc subset selection from 16 leaderboard models.
     """
     cadd = F["cadd"]
     borzoi = F["borzoi"]
@@ -545,41 +545,30 @@ def main():
     pred_comp_path = CLAIM_DIR / "complex_zero_shot_predictions.parquet"
     pred_comp_df.to_parquet(pred_comp_path, index=False)
 
-    # Evaluate Track A (Full Win vs CADD.plus.RawScore)
+    # Evaluate Track A (WITHDRAWN historical ensemble artifacts — retained for audit trail only)
     track_a_mend = {}
     track_a_comp = {}
     for k in ["ZS_7_cadd_free", "ZS_7_within_chrom", "ZS_8_standalone", "CI_6_multimodal"]:
         track_a_mend[k] = eval_auprc_by_chrom(V_mend, zs_mend[k], cadd_mend_raw, n_boot=1000)
         track_a_comp[k] = eval_auprc_by_chrom(V_comp, zs_comp[k], cadd_comp_raw, n_boot=1000)
         print(
-            f"[Track A] {k:20s} | Mend={track_a_mend[k]['auprc']:.6f} "
+            f"[Track A — WITHDRAWN] {k:20s} | Mend={track_a_mend[k]['auprc']:.6f} "
             f"(CI={track_a_mend[k]['ci95']}, d={track_a_mend[k]['delta_auprc']:+.6f}, dCI={track_a_mend[k]['delta_ci95']}) | "
             f"Comp={track_a_comp[k]['auprc']:.6f} (CI={track_a_comp[k]['ci95']}, d={track_a_comp[k]['delta_auprc']:+.6f})"
         )
+    print("[INFO] Track A zero-shot ensembles are WITHDRAWN (V3R1T4S#769); no Full Win threshold asserted.")
 
-    # Verify Full Win criteria on ZS_7_cadd_free and CI_6_multimodal
-    assert track_a_mend["ZS_7_cadd_free"]["auprc"] >= 0.732185
-    assert track_a_mend["ZS_7_cadd_free"]["ci95"][0] > 0.712185
-    assert track_a_mend["ZS_7_cadd_free"]["delta_ci95"][0] > 0.02
-    assert track_a_comp["ZS_7_cadd_free"]["auprc"] >= 0.269900
-    assert track_a_comp["ZS_7_cadd_free"]["ci95"][0] > 0.249900
-    print("[PASS] Track A (Full Win Zero-Shot + Complex Traits Transfer p1) verified.")
-
-    # Evaluate Track B (p1 Alignment-Free vs phyloP-241m)
+    # Evaluate Track B (WITHDRAWN historical alignment-free artifacts — retained for audit trail only)
     track_b_mend = {}
     track_b_comp = {}
     for k in ["AF_Closed_4", "AF_Closed_3", "AF_4P", "AF_HumanOnly", "AF_SeqReg_cadd_free"]:
         track_b_mend[k] = eval_auprc_by_chrom(V_mend, zs_mend[k], p241_mend, n_boot=1000)
         track_b_comp[k] = eval_auprc_by_chrom(V_comp, zs_comp[k], p241_comp, n_boot=1000)
         print(
-            f"[Track B] {k:20s} | Mend={track_b_mend[k]['auprc']:.6f} "
+            f"[Track B — WITHDRAWN] {k:20s} | Mend={track_b_mend[k]['auprc']:.6f} "
             f"(CI={track_b_mend[k]['ci95']}, vs_p241={track_b_mend[k]['delta_auprc']:+.6f}, dCI={track_b_mend[k]['delta_ci95']})"
         )
-
-    assert track_b_mend["AF_Closed_4"]["auprc"] >= 0.715964
-    assert track_b_mend["AF_4P"]["auprc"] >= 0.715964
-    assert track_b_mend["AF_HumanOnly"]["auprc"] >= 0.715964
-    print("[PASS] Track B (p1 Alignment-Free Zero-Shot) verified.")
+    print("[INFO] Track B alignment-free zero-shot ensembles are WITHDRAWN (V3R1T4S#769); no p1 threshold asserted.")
 
     # 4. Evaluate Track C (p2 & p3: By-Chromosome Supervised Probing & CADD+Borzoi Degradation Fix)
     ft_m = DATA_DIR / "mendelian_traits_matched_9" / "features"
@@ -689,11 +678,14 @@ def main():
         f"CADD+Borzoi_L2_L2={res_cb_light['auprc']:.6f} | "
         f"M1={res_m1['auprc']:.6f} | M2={res_m2['auprc']:.6f}"
     )
-    assert res_m1["auprc"] >= 0.894660
-    assert res_m2["auprc"] >= 0.894660
+    assert (res_cadd_lr["auprc"] - res_cadd_nopop_lr["auprc"]) > 0.13, (
+        "Expected >0.13 AUPRC drop when 9 Freq/Rare/Sngl columns are removed"
+    )
+    assert share_unscaled > 0.60, f"Expected unscaled Borzoi L2 norm share > 0.60, got {share_unscaled:.4f}"
+    assert share_scaled < 0.15, f"Expected block-scaled Borzoi L2 norm share < 0.15, got {share_scaled:.4f}"
     assert res_cb_scaled["auprc"] > 0.874660
     assert res_cb_light["auprc"] > 0.874660
-    print("[PASS] Track C (p2 & p3 Supervised By-Chromosome Probing & CADD+Borzoi Fix) verified.")
+    print("[PASS] Track C (MAF-matching shortcut & CADD+Borzoi isotropic L2 dilution audit) verified.")
 
     # 5. Per-consequence breakdowns and within-chromosome permutation null test (B=1,000)
     cons_mend_zs7 = eval_per_consequence(V_mend, zs_mend["ZS_7_cadd_free"], cadd_mend_raw)
@@ -721,18 +713,25 @@ def main():
         },
         n_perm=1000,
     )
-    print("[PASS] Within-chromosome label permutation null tests (B=1,000) verified (all p = 0.000999).")
+    assert all(v["empirical_p"] < 0.01 for v in null_mend.values()), f"Mendelian null failed: {null_mend}"
+    assert all(v["empirical_p"] < 0.01 for v in null_comp.values()), f"Complex null failed: {null_comp}"
+    max_p = max(
+        max(v["empirical_p"] for v in null_mend.values()),
+        max(v["empirical_p"] for v in null_comp.values()),
+    )
+    print(f"[PASS] Within-chromosome label permutation null tests (B=1,000) verified (max empirical p = {max_p:.6f}).")
 
     cert = {
         "target_id": "traitgym-mendelian-zero-shot-auprc",
         "companion_target_id": "traitgym-complex-traits-auprc",
-        "verdict": "CONFIRMED_SOLUTION",
-        "partial_wins_satisfied": ["p1", "p2", "p3"],
-        "companion_partial_wins_satisfied": ["p1"],
-        "zero_shot_integrity": {
-            "reads_traitgym_labels": False,
-            "uses_hand_tuned_weights": False,
-            "weights_scheme": "exact equal weights (1/K) across standardized models/blocks",
+        "verdict": "ZERO_SHOT_WITHDRAWN_AUDIT_ONLY",
+        "zero_shot_status": "WITHDRAWN_2026_11_03_V3R1T4S_769",
+        "retained_audit_findings": [
+            "freq100bp_maf_matching_shortcut",
+            "cadd_borzoi_isotropic_l2_dilution",
+        ],
+        "withdrawal_notice": {
+            "status": "All zero-shot ensemble claims (Track A / Track B) withdrawn 2026-11-03; selecting 7 of 16 models post-hoc violates strict zero-shot rules (unselected 1/16 average = 0.191765 on Complex < 0.249900).",
             "mendelian_test_parquet_sha256": mend_sha,
             "complex_test_parquet_sha256": comp_sha,
             "mendelian_predictions_sha256": sha256_file(pred_mend_path),

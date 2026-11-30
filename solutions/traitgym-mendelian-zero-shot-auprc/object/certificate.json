@@ -1,19 +1,14 @@
 {
   "target_id": "traitgym-mendelian-zero-shot-auprc",
   "companion_target_id": "traitgym-complex-traits-auprc",
-  "verdict": "CONFIRMED_SOLUTION",
-  "partial_wins_satisfied": [
-    "p1",
-    "p2",
-    "p3"
+  "verdict": "ZERO_SHOT_WITHDRAWN_AUDIT_ONLY",
+  "zero_shot_status": "WITHDRAWN_2026_11_03_V3R1T4S_769",
+  "retained_audit_findings": [
+    "freq100bp_maf_matching_shortcut",
+    "cadd_borzoi_isotropic_l2_dilution"
   ],
-  "companion_partial_wins_satisfied": [
-    "p1"
-  ],
-  "zero_shot_integrity": {
-    "reads_traitgym_labels": false,
-    "uses_hand_tuned_weights": false,
-    "weights_scheme": "exact equal weights (1/K) across standardized models/blocks",
+  "withdrawal_notice": {
+    "status": "All zero-shot ensemble claims (Track A / Track B) withdrawn 2026-11-03; selecting 7 of 16 models post-hoc violates strict zero-shot rules (unselected 1/16 average = 0.191765 on Complex < 0.249900).",
     "mendelian_test_parquet_sha256": "144db4bf965e3c2b8936cd675448bade96369b6546cfdadb5c7b2bca17389607",
     "complex_test_parquet_sha256": "068940684e1e6f735a25a1a4418fb65390628023a96188af7f1a15dd17de7036",
     "mendelian_predictions_sha256": "d75c6f73959b6b61493db79ecd98dc3e020ab90122df6663534716da742635a0",
