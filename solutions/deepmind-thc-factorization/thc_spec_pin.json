@@ -1,0 +1,14 @@
+{
+  "file": "QuantumComputationSpecs/Primitives/THCFactorization.lean",
+  "declarations": 3,
+  "statement_hashes": {
+    "givensLeaf_sum_sq": "7e869fcaaab396e7",
+    "thc_correctness": "50976e54d3173a20",
+    "thc_t_cost": "4a084774a7956367"
+  },
+  "bundle_sha256": "23e95bd46094f77fc22eabc1ce6834942a586233ccd243268b46759677f75e0e",
+  "violations": [
+    "sorry"
+  ],
+  "sound": false
+}
