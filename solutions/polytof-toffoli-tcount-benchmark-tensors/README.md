@@ -42,10 +42,10 @@ Because `docs/tensors.md` lists one `Waring`, `CP`, `n`, and `nnz` value per cir
 
 | Tensor ID | Benchmark Circuit | Actual `n` (Table) | Orig / `BCO nnz` (Table) | Table `CP` | Table Waring | Posted `data/paper/waring/` (Rank) | Excess | Repaired File (Rank) | SHA-256 Digest |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | :--- | :--- |
-| `0105` | `CSLA MUX_3` (`01xx`) | `21` (`21`) | `61` / `8` (`26`) | `8` | `39` | `0105-00041.npy` (`41`) | `+2` | `object/waring/0105-00039.npy` (`39`) | `b0009293a2f77a19d23a1b913d2339c06dd65608657917b35f85f8840b7dcba5` |
-| `0108` | `Ham15 (low)` (`01xx`) | `42` (`46`) | `891` / `17` (`80`) | `17` | `73` | `0108-00077.npy` (`77`) | `+4` | `object/waring/0108-00073.npy` (`73`) | `5418608b809f3d09e636e33eebc48b3a2ad92bf7b0f88ecc0a54415f2df0ced8` |
-| `0115` | `Mod Red_21` (`01xx`) | `28` (`28`) | `365` / `11` (`49`) | `11` | `51` | `0115-00055.npy` (`55`) | `+4` | `object/waring/0115-00051.npy` (`51`) | `86ca689e0bac48faa178cfef58e239e23db46f0c7521b25445d788d1987ba298` |
-| `0817` | `QCLA Com_7` (`08xx`) | `42` (`42`) | `75` / `12` (`66`) | `12` | `59` | `0817-00063.npy` (`63`) | `+4` | `object/waring/0817-00059.npy` (`59`) | `a328bc20a19c46c7de77aa462348ab96f0678c136b249881959c08820dd9eeaa` |
+| `0105` | `CSLA MUX_3` (`01xx`) | `21` (`21`) | `61` / `8` (`38`) | `8` | `39` | `0105-00041.npy` (`41`) | `+2` | `object/waring/0105-00039.npy` (`39`) | `b0009293a2f77a19d23a1b913d2339c06dd65608657917b35f85f8840b7dcba5` |
+| `0108` | `Ham15 (low)` (`01xx`) | `42` (`46`) | `891` / `17` (`1008`) | `17` | `73` | `0108-00077.npy` (`77`) | `+4` | `object/waring/0108-00073.npy` (`73`) | `5418608b809f3d09e636e33eebc48b3a2ad92bf7b0f88ecc0a54415f2df0ced8` |
+| `0115` | `Mod Red_21` (`01xx`) | `28` (`28`) | `365` / `11` (`74`) | `11` | `51` | `0115-00055.npy` (`55`) | `+4` | `object/waring/0115-00051.npy` (`51`) | `86ca689e0bac48faa178cfef58e239e23db46f0c7521b25445d788d1987ba298` |
+| `0817` | `QCLA Com_7` (`08xx`) | `42` (`42`) | `75` / `12` (`75`) | `12` | `59` | `0817-00063.npy` (`63`) | `+4` | `object/waring/0817-00059.npy` (`59`) | `a328bc20a19c46c7de77aa462348ab96f0678c136b249881959c08820dd9eeaa` |
 | `0728` | $\mathrm{GF}(2^5)$ Mult (`07xx`) | `15` (`15`) | `36` / `36` (`36`) | `13` | `59` | `0728-00061.npy` (`61`) | `+2` | Posted `0128-00059.npy` reaches `59` via BCO | - |
 
 `Orig nnz` counts nonzero cubic monomials ($i < j < k$) in `data/tensors/*.npy`; `BCO nnz` counts nonzero cubic monomials after applying `data/paper/transform/*.npy`, matching the reconstructed cubic part; `Table nnz` is the shared row value in `docs/tensors.md`. On each discrepant circuit, the counterpart variant file in `data/paper/waring/` (`0805-00039.npy`, `0808-00073.npy`, `0815-00051.npy`, `0117-00059.npy`, `0128-00059.npy`) already matched the table rank.
