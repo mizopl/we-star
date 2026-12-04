@@ -76,7 +76,7 @@ Keeping mistakes public is part of the record:
 | [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 47-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v25` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
 | [`solutions/`](./solutions/) | 26 standalone packages with code, verification scripts, and explicit limitations |
-| [`news/`](./news/) | Chronological Field Notes (`#001` to `#009`) on methods, retractions, and `Arbor Scientiae` views |
+| [`news/`](./news/) | Chronological Field Notes (`#001` to `#010`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |
 
@@ -108,8 +108,8 @@ Every bit of support goes directly into compute and tokens for publicly verifiab
 <summary><sub>Visual archives: Knowledge Constellation, Arbor Scientiae spotlights, and early Obsidian snapshots</sub></summary>
 <br>
 
-- **Latest Field Notes (`#009`, 2026-11-26):** [AI Science Proofers, Our Research Tree, and Rule Drift](./news/2026-11-26_field_notes_frontier_wave_arbor_and_constitutional_drift.md) (includes `Arbor Scientiae` full canopy, `L05` Lean 4 channel, and `NIST AES` spotlight SVGs).
-- **All Field Notes (`#001` to `#009`):** [browse `news/`](./news/).
+- **Latest Field Notes (`#010`, 2026-12-02):** [The Bilingual Brain of a Research Agent (Polish vs English Null Result)](./news/2026-12-02_field_notes_bilingual_brain_polish_vs_english.md) (small-sample observational audit across `68` campaigns, `627` micro-bets, and `835` transcripts).
+- **All Field Notes (`#001` to `#010`):** [browse `news/`](./news/).
 
 <p align="center">
   <picture>
