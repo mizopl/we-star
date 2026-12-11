@@ -2,10 +2,11 @@
 
 This index records all public campaigns archived in `mizopl/we-star`, separating verified formal/exact results from empirical analyses, negative results, and withdrawn or rejected submissions.
 
-## Recent Standalone Packages (`2026-11`)
+## Recent Standalone Packages (`2026-11` to `2026-12`)
 
 | Package | Class | Scope and Known Limitations | Links |
 | :--- | :--- | :--- | :--- |
+| **PQC Formal Circuits (`ML-KEM` & `HQC`)** | Formal | Zero-Mathlib Lean `4.36.0` (`44` theorems, `88/88` axioms clean, `6/6` `leanchecker` PASS): `16` bit-exact Boolean XAG circuits (JSON, Bristol Fashion `MP-SPDZ`, Verilog-2001, constant-time branchless C99), exact `Compress_1` lower bounds (`MC=10, AD=4`), and universal `forall w >= 1` signed-magnitude MC dichotomy (`w` vs. `2w`/`2w+1`). Combinational netlists only (no glitch gadgets); `cmp_tour` tie-breaking differs from NIST HQC C on exact ties `|a|=|b|, b<0`; radix-256 `mod3329` seam falsified (`UNSAT`) | [repo](https://github.com/mizopl/pqc-formal-circuits) · [DOI](https://doi.org/10.5281/zenodo.25104437) · [pkg](../solutions/pqc-formal-circuits/) |
 | **DeepMind `THCFactorization` (Lean 4.35.0)** | Formal | Clean-room 8-module (`25,304` LOC, `0 sorry`, `0 TOFF`, native Ubuntu `bwrap` `lake comparator` PASS): `1,894 Q` (`-248` vs Lee) / `50,100 T/step` (`1.137x` Lee) Reiher; `2,072 Q` (`-124`) / `79,792 T/step` (`1.177x`) Li (does not beat `1.00x` raw `T`; open PRs `#10`, `#11`) | [pkg](../solutions/deepmind-thc-factorization/) · [DeepMind #11](https://github.com/google-deepmind/formal-quantum-computation/pull/11) · [DeepMind #10](https://github.com/google-deepmind/formal-quantum-computation/pull/10) · [Lean4 #16909](https://github.com/leanprover/lean4/issues/16909) |
 | **Binary Multiple-Deletion Codes** | Formal | **Merged upstream (`#1248`):** 3 Table 2 lower bounds `(15,2)=137`, `(15,3)=31`, `(16,3)=44` + zero-Mathlib Lean 4.36.0 (`180` files, `36` theorems, `0 sorryAx`): `12 <= M_3(12) <= 13`, `M_2(16) >= 226`, `n <= 11` suite, and big-int `M_2(12) <= 49` | [pkg](../solutions/binary-multiple-deletion-codes/) · [Lean 4](../solutions/binary-multiple-deletion-codes/lean4_certs/) · [#1248](https://github.com/elder-plinius/V3R1T4S/pull/1248) |
 | **Littlewood Exact Minima (`N = 10..59`)** | Exact | 50 contiguous exact $L_\infty$ brackets (`+6` degrees beyond Odlyzko 2018 `n <= 52`), 22 C11 replays, `0.12 s` cold verifier (awaiting external Stage-2 replay) | [pkg](../solutions/littlewood-exact-minima/) · [DeepMind #29](https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/29) · [FN #008](../news/2026-11-24_field_notes_littlewood_exact_frontier.md) |
@@ -17,7 +18,7 @@ This index records all public campaigns archived in `mizopl/we-star`, separating
 | **CARE Enzyme Retrieval (Erratum)** | Empirical (ML) | Computational note (`PR #1271` withdrawn 2026-11-30; zero wet-lab): reproducible CPU `v5_M1_only_0GPU` (`9.8/37.0/47.4/84.8%` Hard vs 2024 baselines); GPU `v5_hard` degraded Hard by `-5.0 pp` | [pkg](../solutions/care-enzyme-reaction-retrieval-hard/) · [#1271 (closed)](https://github.com/elder-plinius/V3R1T4S/pull/1271) |
 | **OpenProblems SVG and FLAb** | Empirical (Bio) | Pure-CPU `AMS-SVG` mean tau `0.9460` vs `0.8848` `SPARK-X` (synthetic `scDesign3` only, 0 wet-lab tissues; open PR `#7`); `FLAb` `score/tm` `14/15` (`binding` not claimed; open PR `#15`, V3R1T4S `#767` closed) | [OpenProblems #7](https://github.com/openproblems-bio/task_spatially_variable_genes/pull/7) · [FLAb #15](https://github.com/Graylab/FLAb/pull/15) |
 
-## Full Chronological Archive (`#1` to `#46`)
+## Full Chronological Archive (`#1` to `#48`)
 
 | # | Campaign | Status and Summary | Links |
 | --: | :--- | :--- | :--- |
@@ -68,3 +69,4 @@ This index records all public campaigns archived in `mizopl/we-star`, separating
 | 45 | Binary Deletion Codes | **Merged upstream (`#1248`):** 3 Table 2 lower bounds + 36 zero-Mathlib Lean 4.36.0 theorems (`0 sorryAx`) | [#1248](https://github.com/elder-plinius/V3R1T4S/pull/1248) · [pkg](../solutions/binary-multiple-deletion-codes/) |
 | 46 | CARE Enzyme Retrieval | **Withdrawn (`#1271` closed 2026-11-30).** Computational erratum archived; zero wet-lab | [#1271](https://github.com/elder-plinius/V3R1T4S/pull/1271) · [pkg](../solutions/care-enzyme-reaction-retrieval-hard/) |
 | 47 | DeepMind `THCFactorization` | 8-module Lean 4.35.0 (`25,304` LOC, `0 sorry`, `0 TOFF`, native `bwrap` `lake comparator` PASS): `1,894 Q / 50,100 T` Reiher, `2,072 Q / 79,792 T` Li (open PRs `#10`, `#11`) | [DeepMind #11](https://github.com/google-deepmind/formal-quantum-computation/pull/11) · [DeepMind #10](https://github.com/google-deepmind/formal-quantum-computation/pull/10) · [pkg](../solutions/deepmind-thc-factorization/) |
+| 48 | PQC Formal Circuits (`ML-KEM` & `HQC`) | 16 bit-exact Boolean XAG circuits (JSON, Bristol Fashion, Verilog, C99), 44 zero-Mathlib Lean `4.36.0` theorems (`88/88` clean), exact `Compress_1` `MC=10, AD=4`, universal `forall w>=1` signed-magnitude MC dichotomy; combinational only (no glitch gadgets) | [repo](https://github.com/mizopl/pqc-formal-circuits) · [DOI](https://doi.org/10.5281/zenodo.25104437) · [pkg](../solutions/pqc-formal-circuits/) |

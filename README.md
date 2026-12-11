@@ -73,7 +73,7 @@ Keeping mistakes public is part of the record:
 
 | Path | What Is Inside |
 | :--- | :--- |
-| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 47-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
+| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 48-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v25` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
 | [`solutions/`](./solutions/) | 26 standalone packages with code, verification scripts, and explicit limitations |
 | [`news/`](./news/) | Chronological Field Notes (`#001` to `#010`) on methods, retractions, null results, and `Arbor Scientiae` views |
