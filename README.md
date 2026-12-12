@@ -15,7 +15,7 @@ Language models generate plausible-sounding math and code very quickly, and fail
 1. **Formal and Exact Proofs:** Lean 4 proofs checked with zero `sorry` and standard axioms only, SAT/LRAT refutations, exact integer matrices, and finite combinatorial constructions verified cold by standalone scripts.
 2. **Empirical and Computational Notes:** Bioinformatics and ML scripts evaluated by reproducibility, simple same-harness baselines, multi-seed variance, and stated limitations. File hashes never prove biological or statistical claims.
 
-Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓`). Our public starter kit and ruleset live in [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) (our live working workflow has evolved to `PROOFER v25` as we keep testing simpler rules; raw internal shell files stay local).
+Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓`). Our public starter kit and ruleset live in [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) (our live working workflow has evolved to `PROOFER v26` as we keep testing simpler rules; raw internal shell files stay local).
 
 <table>
   <tr>
@@ -31,15 +31,15 @@ Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓
       <sub><b>Vault Graph (Obsidian):</b> Spatial map of notes, theorems, and campaign links (<a href="./PROOFER-graph-v20-dark.png">dark</a> · <a href="./PROOFER-graph-v20.png">light</a>).</sub>
     </td>
     <td align="center" width="50%">
-      <a href="./assets/arbor_v25_canopy_dark.svg">
+      <a href="./assets/arbor_v26_canopy_dark.svg">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_v25_canopy_dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_v25_canopy_light.svg">
-          <img alt="we-star research tree from v1 to v25 showing trunks, verified steps, dead ends, and active branches" src="./assets/arbor_v25_canopy_light.svg" width="400">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_v26_canopy_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_v26_canopy_light.svg">
+          <img alt="we-star research tree from v1 to v26 showing trunks, verified steps, dead ends, and active branches" src="./assets/arbor_v26_canopy_light.svg" width="400">
         </picture>
       </a>
       <br>
-      <sub><b>Research Tree (v1 to v25, 2026-11-30):</b> Chronological trunks, verified steps, and dead ends (<code>×</code>) (<a href="./assets/arbor_v25_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v25_canopy_light.svg">light</a>).</sub>
+      <sub><b>Research Tree (v1 to v26, 2026-12-12):</b> Chronological trunks, verified steps, and dead ends (<code>×</code>) (<a href="./assets/arbor_v26_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v26_canopy_light.svg">light</a>).</sub>
     </td>
   </tr>
 </table>
@@ -52,6 +52,7 @@ Only results reviewed and merged by external maintainers appear here. Open pull 
 
 | Upstream Project | Accepted Contribution | Links |
 | :--- | :--- | :--- |
+| [google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) | Merged `#102`: `catalan_mersenne_16` (`18 -> 16` states, `-11.11%`), Lean `4.35.0-rc4` equivalence & semantics proofs (`0 sorry`, `0 native_decide`, `16/16` comparator shards) | [#102](https://github.com/google-deepmind/cryptids/pull/102) · [commit 3666b3b8](https://github.com/google-deepmind/cryptids/commit/3666b3b8ccf577211355de4c61d7647ec47bd363) · [pkg](./solutions/deepmind-cryptids-catalan-mersenne/) |
 | [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems) | 4/4 merged PRs: verified lower bounds `[M2026]` $C_{3a} > 1.19230254$ and `[M2026b]` $C_{3e} > 1.27255802$, independently replayed, plus a prose-limit fix (`#388`) | [#236](https://github.com/teorth/optimizationproblems/pull/236) · [#339](https://github.com/teorth/optimizationproblems/pull/339) · [#340](https://github.com/teorth/optimizationproblems/pull/340) · [#388](https://github.com/teorth/optimizationproblems/pull/388) |
 | [unitaryfoundation/stabrank](https://github.com/unitaryfoundation/stabrank) | 3/3 merged PRs: 10 zero-axiom Lean 4 modules, 56 `lean` proofs, and 9 unreproduced catalog entries closed across 209 bounds | [#193](https://github.com/unitaryfoundation/stabrank/pull/193) · [#194](https://github.com/unitaryfoundation/stabrank/pull/194) · [#200](https://github.com/unitaryfoundation/stabrank/pull/200) · [pkg](./stabrank/) |
 | [lisresearchgroup/math-rsi](https://github.com/lisresearchgroup/math-rsi) | Merged `#61`: 10 independently replayed `ex(Q_8, C_4)` graphs, Case 5A check, and Lean 4 `C4FreeCounts` module | [#61](https://github.com/lisresearchgroup/math-rsi/pull/61) · [pkg](./solutions/q8-c4-extremal-forcing/) |
@@ -73,9 +74,9 @@ Keeping mistakes public is part of the record:
 
 | Path | What Is Inside |
 | :--- | :--- |
-| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 48-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
-| [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v25` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
-| [`solutions/`](./solutions/) | 26 standalone packages with code, verification scripts, and explicit limitations |
+| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 49-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
+| [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v26` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
+| [`solutions/`](./solutions/) | 27 standalone packages with code, verification scripts, and explicit limitations |
 | [`news/`](./news/) | Chronological Field Notes (`#001` to `#010`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |

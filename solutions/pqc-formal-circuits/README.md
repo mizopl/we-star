@@ -20,11 +20,15 @@ All 16 machine-verified Boolean XAG circuits (JSON, **Bristol Fashion** for `MP-
 - **Negative result preserved:** A radix-256 seam decomposition targeting `<= 19 AND, AD <= 6` for `mod3329_sub13` was falsified by SAT (`UNSAT`).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pqc_campaign_tree_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pqc_campaign_tree_light.svg">
-    <img alt="PQC Formal Circuits Campaign Reasoning Tree" src="./assets/pqc_campaign_tree_dark.svg" width="100%">
-  </picture>
+  <a href="./assets/arbor_spotlight_pqc_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_spotlight_pqc_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_spotlight_pqc_light.svg">
+      <img alt="Arbor Scientiae spotlight for PQC Formal Circuits (ML-KEM & HQC)" src="./assets/arbor_spotlight_pqc_dark.svg" width="100%">
+    </picture>
+  </a>
+  <br>
+  <sub><b>Arbor Scientiae Spotlight (Click-to-Lock):</b> <code>pqc-formal-circuits</code> inside the public <code>v1 -> v26</code> research tree (<a href="./assets/arbor_spotlight_pqc_dark.svg">dark</a> · <a href="./assets/arbor_spotlight_pqc_light.svg">light</a>).</sub>
 </p>
 
 ## Links into [`mizopl/pqc-formal-circuits`](https://github.com/mizopl/pqc-formal-circuits)

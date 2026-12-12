@@ -1,12 +1,12 @@
-# How `we-star` Evolved (`v1` to `v25`)
+# How `we-star` Evolved (`v1` to `v26`)
 
-This note bridges the frozen October 2026 archive in [`Evolved_Agent_Wiki/`](../Evolved_Agent_Wiki/) (`v9` to `v17`) with how `we-star` works today (`v25`). Each major change came from a specific failure we hit in real runs, not from theory.
+This note bridges the frozen October 2026 archive in [`Evolved_Agent_Wiki/`](../Evolved_Agent_Wiki/) (`v9` to `v17`) with how `we-star` works today (`v26`). Each major change came from a specific failure we hit in real runs, not from theory.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/arbor_v25_canopy_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="../assets/arbor_v25_canopy_light.svg">
-    <img alt="we-star evolution tree from v1 to v25" src="../assets/arbor_v25_canopy_light.svg" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/arbor_v26_canopy_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../assets/arbor_v26_canopy_light.svg">
+    <img alt="we-star evolution tree from v1 to v26" src="../assets/arbor_v26_canopy_light.svg" width="800">
   </picture>
 </p>
 
