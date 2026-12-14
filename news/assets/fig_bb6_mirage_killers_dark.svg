@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 575" width="960" height="575">
+<rect width="960" height="575" fill="#0b0d10"/>
+<text x="36" y="42" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="600" text-anchor="start">BB(6) Holdout Funnel &amp; Five Mirage-Killer Barriers (Waves 1-2, A-F)</text>
+<text x="36" y="63" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="start">Negative-result anatomy across 465 open BusyBeaver/BB6 holdouts (google-deepmind/cryptids): 0 proved in Lean 4; 5 exact refutations.</text>
+<line x1="36" y1="78" x2="924" y2="78" stroke="#2d3542" stroke-width="1"/>
+<rect x="36" y="94" width="408" height="418" rx="6" fill="#12161c" stroke="#2d3542" stroke-width="1"/>
+<text x="54" y="120" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">PANEL A · HOLDOUT ATTRITION &amp; 99% CENSUS SPLIT</text>
+<line x1="54" y1="132" x2="426" y2="132" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="144" width="372" height="58" rx="4" fill="#1a2029" stroke="#2d3542" stroke-width="0.9"/>
+<text x="66" y="162" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.5" font-weight="600" text-anchor="start">NonHalt/ Census (n = 190 resolved files):</text>
+<text x="66" y="178" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">188 / 190 (99%): counters, visit algebras, or Q-potentials</text>
+<text x="66" y="193" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">0 / 422 open non-Hardness holdouts close via 2-DFA</text>
+<text x="54" y="226" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Open BB(6) holdouts in Accelerations/</text>
+<text x="426" y="226" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">465</text>
+<rect x="54" y="233" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="233" width="316" height="12" rx="2" fill="#dde3ec"/>
+<text x="54" y="271" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Non-Hardness open pool (0 CtlCertificate)</text>
+<text x="426" y="271" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">422</text>
+<rect x="54" y="278" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="278" width="288" height="12" rx="2" fill="#dde3ec"/>
+<text x="54" y="316" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Open StackReduction/ holdouts audited</text>
+<text x="426" y="316" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">118</text>
+<rect x="54" y="323" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="323" width="114" height="12" rx="2" fill="#8590a0"/>
+<text x="54" y="361" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Bounded-run (max_run &lt;= 12, non-Collatz)</text>
+<text x="426" y="361" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">66</text>
+<rect x="54" y="368" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="368" width="73" height="12" rx="2" fill="#8590a0"/>
+<text x="54" y="406" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Exact Visit / Excur invariants tested</text>
+<text x="426" y="406" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">16</text>
+<rect x="54" y="413" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<rect x="54" y="413" width="35" height="12" rx="2" fill="none" stroke="#eef1f5" stroke-width="1.5"/>
+<text x="54" y="451" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="500" text-anchor="start">Closed in Lean 4 (Waves 1-2 &amp; A-F)</text>
+<text x="426" y="451" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.2" font-weight="600" text-anchor="end">0</text>
+<rect x="54" y="458" width="316" height="12" rx="2" fill="none" stroke="#2d3542" stroke-width="0.9"/>
+<line x1="54" y1="456" x2="54" y2="472" stroke="#ffffff" stroke-width="2.4"/>
+<text x="64" y="468" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" text-anchor="start">No-Pipeline Lean Freeze held: 0 forced partial proofs</text>
+<rect x="462" y="94" width="462" height="418" rx="6" fill="#12161c" stroke="#2d3542" stroke-width="1"/>
+<text x="480" y="120" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">PANEL B · FIVE MIRAGE-KILLER OBSTRUCTIONS</text>
+<line x1="480" y1="132" x2="906" y2="132" stroke="#2d3542" stroke-width="0.9"/>
+<text x="480" y="152" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">Why 10^5-bounce checks and 100k trials still hide deep counterexamples:</text>
+<rect x="480" y="168" width="426" height="56" rx="4" fill="#0e1116" stroke="#2d3542" stroke-width="0.9"/>
+<circle cx="496" cy="188" r="5" fill="#eef1f5"/>
+<text x="510" y="188" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" text-anchor="start">Target #1 (Odometer)</text>
+<text x="896" y="188" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.8" font-weight="600" text-anchor="end">5.32e7 HL steps</text>
+<text x="510" y="207" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" text-anchor="start">3^k - 1 super-jump breaks g0 mod 3</text>
+<line x1="481" y1="223" x2="668" y2="223" stroke="#eef1f5" stroke-width="2" opacity="0.72"/>
+<rect x="480" y="234" width="426" height="56" rx="4" fill="#0e1116" stroke="#2d3542" stroke-width="0.9"/>
+<circle cx="496" cy="254" r="5" fill="#eef1f5"/>
+<text x="510" y="254" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" text-anchor="start">1RB1LC Trio (WordRun)</text>
+<text x="896" y="254" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.8" font-weight="600" text-anchor="end">2^108 bounces</text>
+<text x="510" y="273" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" text-anchor="start">8^n accel hits .M1 (2^60) and .M2 (2^108)</text>
+<line x1="481" y1="289" x2="888" y2="289" stroke="#eef1f5" stroke-width="2" opacity="0.72"/>
+<rect x="480" y="300" width="426" height="56" rx="4" fill="#0e1116" stroke="#2d3542" stroke-width="0.9"/>
+<path d="M 496 314 L 502 320 L 496 326 L 490 320 Z" fill="#0e1116" stroke="#eef1f5" stroke-width="1.6"/>
+<text x="510" y="320" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" text-anchor="start">1RB---_1LC0RF (Stack)</text>
+<text x="896" y="320" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.8" font-weight="600" text-anchor="end">F(F(...)) round</text>
+<text x="510" y="339" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" text-anchor="start">2nd nested F spawns B=(1,1) -&gt; HALT</text>
+<line x1="481" y1="355" x2="727" y2="355" stroke="#eef1f5" stroke-width="2" opacity="0.72"/>
+<rect x="480" y="366" width="426" height="56" rx="4" fill="#0e1116" stroke="#2d3542" stroke-width="0.9"/>
+<path d="M 496 380 L 502 386 L 496 392 L 490 386 Z" fill="#0e1116" stroke="#eef1f5" stroke-width="1.6"/>
+<text x="510" y="386" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" text-anchor="start">C5 / C6 Twins (Stack)</text>
+<text x="896" y="386" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.8" font-weight="600" text-anchor="end">n_K = 5..6, len 22</text>
+<text x="510" y="405" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" text-anchor="start">C5 halts (29,811s); C6 spawns M3 (215k)</text>
+<line x1="481" y1="421" x2="786" y2="421" stroke="#eef1f5" stroke-width="2" opacity="0.72"/>
+<rect x="480" y="432" width="426" height="56" rx="4" fill="#0e1116" stroke="#2d3542" stroke-width="0.9"/>
+<path d="M 496 446 L 502 452 L 496 458 L 490 452 Z" fill="#0e1116" stroke="#eef1f5" stroke-width="1.6"/>
+<text x="510" y="452" fill="#eef1f5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" text-anchor="start">tm706 (Wave F Sieve)</text>
+<text x="896" y="452" fill="#eef1f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.8" font-weight="600" text-anchor="end">len 33 preimage</text>
+<text x="510" y="471" fill="#a3adb9" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" text-anchor="start">Passes 55,987 short tails; halts at len 33</text>
+<line x1="481" y1="487" x2="841" y2="487" stroke="#eef1f5" stroke-width="2" opacity="0.72"/>
+<circle cx="44" cy="542" r="4.5" fill="#eef1f5"/>
+<text x="56" y="546" fill="#6d7785" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.2" font-weight="400" text-anchor="start">O(1) super-acceleration mirage killer</text>
+<path d="M 318 537 L 323 542 L 318 547 L 313 542 Z" fill="#0b0d10" stroke="#eef1f5" stroke-width="1.4"/>
+<text x="330" y="546" fill="#6d7785" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.2" font-weight="400" text-anchor="start">Finite algebraic / backward-preimage witness</text>
+<text x="924" y="546" fill="#6d7785" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="10.2" font-weight="400" text-anchor="end">mizopl/we-star · Field Notes #011 · 2026-12-14</text>
+</svg>

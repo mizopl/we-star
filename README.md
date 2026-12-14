@@ -77,7 +77,7 @@ Keeping mistakes public is part of the record:
 | [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 49-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v26` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
 | [`solutions/`](./solutions/) | 27 standalone packages with code, verification scripts, and explicit limitations |
-| [`news/`](./news/) | Chronological Field Notes (`#001` to `#010`) on methods, retractions, null results, and `Arbor Scientiae` views |
+| [`news/`](./news/) | Chronological Field Notes (`#001` to `#011`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |
 
@@ -109,8 +109,8 @@ Every bit of support goes directly into compute and tokens for publicly verifiab
 <summary><sub>Visual archives: Knowledge Constellation, Arbor Scientiae spotlights, and early Obsidian snapshots</sub></summary>
 <br>
 
-- **Latest Field Notes (`#010`, 2026-12-02):** [The Bilingual Brain of a Research Agent (Polish vs English Null Result)](./news/2026-12-02_field_notes_bilingual_brain_polish_vs_english.md) (small-sample observational audit across `68` campaigns, `627` micro-bets, and `835` transcripts).
-- **All Field Notes (`#001` to `#010`):** [browse `news/`](./news/).
+- **Latest Field Notes (`#011`, 2026-12-14):** [Busy Beaver 6 Holdouts and Five Mirage Killers](./news/2026-12-14_field_notes_bb6_holdouts_and_five_mirage_killers.md) (negative-result and structural-obstruction log across `465` open `BB(6)` holdouts, `0` proved in Lean 4, five explicit super-acceleration and backward-preimage refutations, and three dual-theme SVGs).
+- **All Field Notes (`#001` to `#011`):** [browse `news/`](./news/).
 
 <p align="center">
   <picture>
