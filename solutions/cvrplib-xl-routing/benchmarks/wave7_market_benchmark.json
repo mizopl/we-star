@@ -1,0 +1,170 @@
+{
+  "benchmark": "Wave 7 Step 0 \u2014 Honest Same-Harness Market SOTA Baseline (PyVRP / HGS-CVRP C++20)",
+  "hardware": "Apple M5 Max (macOS arm64), single-thread per instance, max 3 concurrent workers (K11 <= 3 threads)",
+  "pyvrp_version": "0.14.1",
+  "distance_metric": "Official TSPLIB/CVRPLIB EUC_2D integer half-up floor(hypot(dx,dy)+0.5), verified via tools/cvrp_verify.py",
+  "seed": 42,
+  "wall_clock_total_s": 600.38,
+  "instances": [
+    {
+      "instance": "XL-n1094-k157",
+      "n_customers": 1093,
+      "capacity": 7,
+      "bks_catalog": 112431,
+      "our_wave6_best": 112523,
+      "pyvrp_version": "0.14.1",
+      "seed": 42,
+      "setup_time_s": 0.11,
+      "budget_120s": {
+        "target_s": 120.0,
+        "elapsed_s": 120.001,
+        "iterations": 216041,
+        "cost_nint": 112747,
+        "n_routes": 157,
+        "delta_vs_bks": 316,
+        "gap_pct": 0.2811,
+        "verified_ok": true,
+        "banker_diff": 0
+      },
+      "budget_300s": {
+        "target_s": 300.0,
+        "elapsed_s": 300.004,
+        "iterations": 478559,
+        "cost_nint": 112732,
+        "n_routes": 157,
+        "delta_vs_bks": 301,
+        "gap_pct": 0.2677,
+        "verified_ok": true,
+        "banker_diff": 0
+      }
+    },
+    {
+      "instance": "XL-n1561-k75",
+      "n_customers": 1560,
+      "capacity": 21,
+      "bks_catalog": 101540,
+      "our_wave6_best": 101702,
+      "pyvrp_version": "0.14.1",
+      "seed": 42,
+      "setup_time_s": 0.234,
+      "budget_120s": {
+        "target_s": 120.0,
+        "elapsed_s": 120.0,
+        "iterations": 301269,
+        "cost_nint": 102601,
+        "n_routes": 75,
+        "delta_vs_bks": 1061,
+        "gap_pct": 1.0449,
+        "verified_ok": true,
+        "banker_diff": 0
+      },
+      "budget_300s": {
+        "target_s": 300.0,
+        "elapsed_s": 300.005,
+        "iterations": 688474,
+        "cost_nint": 102601,
+        "n_routes": 75,
+        "delta_vs_bks": 1061,
+        "gap_pct": 1.0449,
+        "verified_ok": true,
+        "banker_diff": 0
+      }
+    },
+    {
+      "instance": "XL-n1048-k237",
+      "n_customers": 1047,
+      "capacity": 128,
+      "bks_catalog": 380090,
+      "our_wave6_best": 380419,
+      "pyvrp_version": "0.14.1",
+      "seed": 42,
+      "setup_time_s": 0.106,
+      "budget_120s": {
+        "target_s": 120.0,
+        "elapsed_s": 120.001,
+        "iterations": 205104,
+        "cost_nint": 386504,
+        "n_routes": 245,
+        "delta_vs_bks": 6414,
+        "gap_pct": 1.6875,
+        "verified_ok": true,
+        "banker_diff": 0
+      },
+      "budget_300s": {
+        "target_s": 300.0,
+        "elapsed_s": 300.006,
+        "iterations": 467333,
+        "cost_nint": 385750,
+        "n_routes": 245,
+        "delta_vs_bks": 5660,
+        "gap_pct": 1.4891,
+        "verified_ok": true,
+        "banker_diff": 0
+      }
+    },
+    {
+      "instance": "XL-n3287-k30",
+      "n_customers": 3286,
+      "capacity": 111,
+      "bks_catalog": 40190,
+      "our_wave6_best": 40782,
+      "pyvrp_version": "0.14.1",
+      "seed": 42,
+      "setup_time_s": 0.964,
+      "budget_120s": {
+        "target_s": 120.0,
+        "elapsed_s": 120.0,
+        "iterations": 293784,
+        "cost_nint": 40862,
+        "n_routes": 30,
+        "delta_vs_bks": 672,
+        "gap_pct": 1.6721,
+        "verified_ok": true,
+        "banker_diff": 0
+      },
+      "budget_300s": {
+        "target_s": 300.0,
+        "elapsed_s": 300.001,
+        "iterations": 599127,
+        "cost_nint": 40799,
+        "n_routes": 30,
+        "delta_vs_bks": 609,
+        "gap_pct": 1.5153,
+        "verified_ok": true,
+        "banker_diff": 0
+      }
+    },
+    {
+      "instance": "XL-n3408-k524",
+      "n_customers": 3407,
+      "capacity": 353,
+      "bks_catalog": 678002,
+      "our_wave6_best": null,
+      "pyvrp_version": "0.14.1",
+      "seed": 42,
+      "setup_time_s": 0.945,
+      "budget_120s": {
+        "target_s": 120.0,
+        "elapsed_s": 120.001,
+        "iterations": 120325,
+        "cost_nint": 688666,
+        "n_routes": 529,
+        "delta_vs_bks": 10664,
+        "gap_pct": 1.5729,
+        "verified_ok": true,
+        "banker_diff": 0
+      },
+      "budget_300s": {
+        "target_s": 300.0,
+        "elapsed_s": 300.007,
+        "iterations": 252176,
+        "cost_nint": 684780,
+        "n_routes": 528,
+        "delta_vs_bks": 6778,
+        "gap_pct": 0.9997,
+        "verified_ok": true,
+        "banker_diff": 0
+      }
+    }
+  ]
+}

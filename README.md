@@ -52,6 +52,7 @@ Only results reviewed and merged by external maintainers appear here. Open pull 
 
 | Upstream Project | Accepted Contribution | Links |
 | :--- | :--- | :--- |
+| [CVRPLib (PUC-Rio)](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/) | **11 live published BKS records (`2026-12-15`, Track B warm-start seam refinement):** `8/10` `Arnold` (`100%` of `n >= 6,000`: `Flanders1 -477`, `Flanders2 -260`, `Antwerp2 -7`, `Ghent2 -3`, `Brussels1/2 -2`, `Antwerp1 -1`, `Ghent1 -1`) + `3` `XL` (`XL-n3334`, `XL-n7353`, `XL-n8575`), plus clean-room open-source C++17 / HiGHS Track A solver | [Flanders1](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/262) · [Flanders2](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/263) · [XL-n7353](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/365) · [pkg](./solutions/cvrplib-xl-routing/) |
 | [google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) | Merged `#102`: `catalan_mersenne_16` (`18 -> 16` states, `-11.11%`), Lean `4.35.0-rc4` equivalence & semantics proofs (`0 sorry`, `0 native_decide`, `16/16` comparator shards) | [#102](https://github.com/google-deepmind/cryptids/pull/102) · [commit 3666b3b8](https://github.com/google-deepmind/cryptids/commit/3666b3b8ccf577211355de4c61d7647ec47bd363) · [pkg](./solutions/deepmind-cryptids-catalan-mersenne/) |
 | [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems) | 4/4 merged PRs: verified lower bounds `[M2026]` $C_{3a} > 1.19230254$ and `[M2026b]` $C_{3e} > 1.27255802$, independently replayed, plus a prose-limit fix (`#388`) | [#236](https://github.com/teorth/optimizationproblems/pull/236) · [#339](https://github.com/teorth/optimizationproblems/pull/339) · [#340](https://github.com/teorth/optimizationproblems/pull/340) · [#388](https://github.com/teorth/optimizationproblems/pull/388) |
 | [unitaryfoundation/stabrank](https://github.com/unitaryfoundation/stabrank) | 3/3 merged PRs: 10 zero-axiom Lean 4 modules, 56 `lean` proofs, and 9 unreproduced catalog entries closed across 209 bounds | [#193](https://github.com/unitaryfoundation/stabrank/pull/193) · [#194](https://github.com/unitaryfoundation/stabrank/pull/194) · [#200](https://github.com/unitaryfoundation/stabrank/pull/200) · [pkg](./stabrank/) |
@@ -74,9 +75,9 @@ Keeping mistakes public is part of the record:
 
 | Path | What Is Inside |
 | :--- | :--- |
-| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete 49-row catalog of formal proofs, empirical notes, open PRs, and withdrawals |
+| [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete catalog of formal proofs, exact records, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v26` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
-| [`solutions/`](./solutions/) | 27 standalone packages with code, verification scripts, and explicit limitations |
+| [`solutions/`](./solutions/) | 30 standalone packages with code, verification scripts, and explicit limitations |
 | [`news/`](./news/) | Chronological Field Notes (`#001` to `#011`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |
@@ -186,4 +187,4 @@ At the end of a long day, that feels like enough: leave the table quieter, small
 
 ---
 
-<sub><b>we*</b> = <a href="https://github.com/mizopl">@mizopl</a> + agentic systems (Claude and Gemini, PROOFER v25) + the feedback loop · <a href="./LICENSE">MIT License</a> · <a href="https://github.com/mizopl/we-star/issues/new">Open an Issue</a></sub>
+<sub><b>we*</b> = <a href="https://github.com/mizopl">@mizopl</a> + agentic systems (Claude and Gemini, PROOFER v26) + the feedback loop · <a href="./LICENSE">MIT License</a> · <a href="https://github.com/mizopl/we-star/issues/new">Open an Issue</a></sub>

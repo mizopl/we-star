@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+<rect width="1120" height="560" fill="#ffffff"/>
+<text x="44.0" y="38.0" fill="#18181b" font-family="Georgia, &#x27;Times New Roman&#x27;, serif" font-size="17.5" font-weight="normal" font-style="italic" text-anchor="start">Figure 3. Controlled 4-Arm Operator Ablation (Track A) and 11 Certified PUC-Rio BKS Gains (Track B)</text>
+<text x="44.0" y="58.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0.03em">STRICT PROVENANCE SEPARATION: PANEL A = COLD-START FROM-SCRATCH (48s/ARM, SEED 42)  |  PANEL B = WARM-START SEAM REFINEMENT FROM PUBLIC BKS</text>
+<line x1="44" y1="70" x2="1076" y2="70" stroke="#d4d4d8" stroke-width="0.8"/>
+<rect x="44" y="98" width="498" height="398" fill="#fafafa" stroke="#d4d4d8" stroke-width="0.8"/>
+<text x="44.0" y="90.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.1" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0.04em">A. TRACK A: MATCHED-START 4-ARM ABLATION (48s POST-SEED, GAIN VS STAGE-1)</text>
+<text x="60.0" y="124.0" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="10.0" font-weight="bold" font-style="normal" text-anchor="start">XL-n1094-k157</text>
+<text x="526.0" y="124.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.1" font-weight="normal" font-style="normal" text-anchor="end">LP lift +52.9 (13.3% gap) | void 98.2%</text>
+<text x="60.0" y="146.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">W6 Ctrl</text>
+<rect x="130.0" y="136.0" width="112.4" height="12" fill="#64748b" fill-opacity="0.42" stroke="#64748b" stroke-width="0.7"/>
+<text x="248.4" y="145.5" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-84 pts</text>
+<text x="60.0" y="167.0" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="bold" font-style="normal" text-anchor="start">+7A Lift</text>
+<rect x="130.0" y="157.0" width="286.4" height="12" fill="#2f5d50" fill-opacity="0.85" stroke="#2f5d50" stroke-width="0.7"/>
+<text x="422.4" y="166.5" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="bold" font-style="normal" text-anchor="start">-214 pts *</text>
+<text x="60.0" y="188.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A+7B</text>
+<rect x="130.0" y="178.0" width="236.9" height="12" fill="#8a5a14" fill-opacity="0.42" stroke="#8a5a14" stroke-width="0.7"/>
+<text x="372.9" y="187.5" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-177 pts</text>
+<text x="60.0" y="209.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A+7B+7C</text>
+<rect x="130.0" y="199.0" width="107.1" height="12" fill="#18181b" fill-opacity="0.42" stroke="#18181b" stroke-width="0.7"/>
+<text x="243.1" y="208.5" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-80 pts</text>
+<line x1="58" y1="232.7" x2="528" y2="232.7" stroke="#e4e4e7" stroke-width="0.6"/>
+<text x="60.0" y="246.7" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="10.0" font-weight="bold" font-style="normal" text-anchor="start">XL-n1048-k237</text>
+<text x="526.0" y="246.7" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.1" font-weight="normal" font-style="normal" text-anchor="end">LP lift +26.6 (65.0% gap) | void 96.4%</text>
+<text x="60.0" y="268.7" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">W6 Ctrl</text>
+<rect x="130.0" y="258.7" width="200.5" height="12" fill="#64748b" fill-opacity="0.42" stroke="#64748b" stroke-width="0.7"/>
+<text x="336.5" y="268.2" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-1,344 pts</text>
+<text x="60.0" y="289.7" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A Lift</text>
+<rect x="130.0" y="279.7" width="104.1" height="12" fill="#2f5d50" fill-opacity="0.42" stroke="#2f5d50" stroke-width="0.7"/>
+<text x="240.1" y="289.2" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-698 pts</text>
+<text x="60.0" y="310.7" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A+7B</text>
+<rect x="130.0" y="300.7" width="127.7" height="12" fill="#8a5a14" fill-opacity="0.42" stroke="#8a5a14" stroke-width="0.7"/>
+<text x="263.7" y="310.2" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-856 pts</text>
+<text x="60.0" y="331.7" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="bold" font-style="normal" text-anchor="start">+7A+7B+7C</text>
+<rect x="130.0" y="321.7" width="286.4" height="12" fill="#18181b" fill-opacity="0.85" stroke="#18181b" stroke-width="0.7"/>
+<text x="422.4" y="331.2" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="bold" font-style="normal" text-anchor="start">-1,920 pts *</text>
+<line x1="58" y1="355.3" x2="528" y2="355.3" stroke="#e4e4e7" stroke-width="0.6"/>
+<text x="60.0" y="369.3" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="10.0" font-weight="bold" font-style="normal" text-anchor="start">XL-n3287-k30</text>
+<text x="526.0" y="369.3" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.1" font-weight="normal" font-style="normal" text-anchor="end">Long-route regime (avg 110; Op-7B/7C active)</text>
+<text x="60.0" y="391.3" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">W6 Ctrl</text>
+<rect x="130.0" y="381.3" width="275.6" height="12" fill="#64748b" fill-opacity="0.42" stroke="#64748b" stroke-width="0.7"/>
+<text x="411.6" y="390.8" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-892 pts</text>
+<text x="60.0" y="412.3" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A Lift</text>
+<rect x="130.0" y="402.3" width="272.2" height="12" fill="#2f5d50" fill-opacity="0.42" stroke="#2f5d50" stroke-width="0.7"/>
+<text x="408.2" y="411.8" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-881 pts</text>
+<text x="60.0" y="433.3" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="bold" font-style="normal" text-anchor="start">+7A+7B</text>
+<rect x="130.0" y="423.3" width="286.4" height="12" fill="#8a5a14" fill-opacity="0.85" stroke="#8a5a14" stroke-width="0.7"/>
+<text x="422.4" y="432.8" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="bold" font-style="normal" text-anchor="start">-927 pts *</text>
+<text x="60.0" y="454.3" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.4" font-weight="normal" font-style="normal" text-anchor="start">+7A+7B+7C</text>
+<rect x="130.0" y="444.3" width="285.5" height="12" fill="#18181b" fill-opacity="0.42" stroke="#18181b" stroke-width="0.7"/>
+<text x="421.5" y="453.8" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.3" font-weight="normal" font-style="normal" text-anchor="start">-924 pts</text>
+<rect x="574" y="98" width="502" height="398" fill="#fafafa" stroke="#d4d4d8" stroke-width="0.8"/>
+<text x="574.0" y="90.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.1" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0.04em">B. TRACK B (WARM-START): 11 CERTIFIED LIVE PUC-RIO BKS IMPROVEMENTS</text>
+<text x="588.0" y="127.0" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Flanders1</text>
+<text x="716.0" y="127.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=20k</text>
+<rect x="724.0" y="117.0" width="230.8" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="961.8" y="127.0" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-477  -&gt; 7,237,631</text>
+<text x="588.0" y="160.8" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Flanders2</text>
+<text x="716.0" y="160.8" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=30k</text>
+<rect x="724.0" y="150.8" width="208.1" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="939.1" y="160.8" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-260  -&gt; 4,363,112</text>
+<text x="588.0" y="194.6" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Antwerp2</text>
+<text x="716.0" y="194.6" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=7k</text>
+<rect x="724.0" y="184.6" width="77.8" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="808.8" y="194.6" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-7  -&gt; 291,206</text>
+<text x="588.0" y="228.5" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Ghent2</text>
+<text x="716.0" y="228.5" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=11k</text>
+<rect x="724.0" y="218.5" width="51.9" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="782.9" y="228.5" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-3  -&gt; 257,562</text>
+<text x="588.0" y="262.3" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Brussels2</text>
+<text x="716.0" y="262.3" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=16k</text>
+<rect x="724.0" y="252.3" width="41.1" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="772.1" y="262.3" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-2  -&gt; 344,734</text>
+<text x="588.0" y="296.1" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Brussels1</text>
+<text x="716.0" y="296.1" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=15k</text>
+<rect x="724.0" y="286.1" width="41.1" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="772.1" y="296.1" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-2  -&gt; 501,407</text>
+<text x="588.0" y="329.9" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Ghent1</text>
+<text x="716.0" y="329.9" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=10k</text>
+<rect x="724.0" y="319.9" width="25.9" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="756.9" y="329.9" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-1  -&gt; 469,452</text>
+<text x="588.0" y="363.7" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">XL-n8575-k1297</text>
+<text x="716.0" y="363.7" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=8.6k</text>
+<rect x="724.0" y="353.7" width="25.9" height="14" fill="#8a5a14" fill-opacity="0.74" stroke="#8a5a14" stroke-width="0.8"/>
+<text x="756.9" y="363.7" fill="#8a5a14" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-1  -&gt; 1,088,339</text>
+<text x="588.0" y="397.5" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">XL-n7353-k1471</text>
+<text x="716.0" y="397.5" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=7.4k</text>
+<rect x="724.0" y="387.5" width="25.9" height="14" fill="#8a5a14" fill-opacity="0.74" stroke="#8a5a14" stroke-width="0.8"/>
+<text x="756.9" y="397.5" fill="#8a5a14" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-1  -&gt; 1,537,695</text>
+<text x="588.0" y="431.4" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">Antwerp1</text>
+<text x="716.0" y="431.4" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=6k</text>
+<rect x="724.0" y="421.4" width="25.9" height="14" fill="#2f5d50" fill-opacity="0.74" stroke="#2f5d50" stroke-width="0.8"/>
+<text x="756.9" y="431.4" fill="#2f5d50" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-1  -&gt; 477,253</text>
+<text x="588.0" y="465.2" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="bold" font-style="normal" text-anchor="start">XL-n3334-k934</text>
+<text x="716.0" y="465.2" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.0" font-weight="normal" font-style="normal" text-anchor="end">n=3.3k</text>
+<rect x="724.0" y="455.2" width="25.9" height="14" fill="#8a5a14" fill-opacity="0.74" stroke="#8a5a14" stroke-width="0.8"/>
+<text x="756.9" y="465.2" fill="#8a5a14" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="bold" font-style="normal" text-anchor="start">-1  -&gt; 1,452,314</text>
+<line x1="44" y1="510" x2="1076" y2="510" stroke="#d4d4d8" stroke-width="0.6"/>
+<text x="44.0" y="526.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="normal" font-style="normal" text-anchor="start">* Best arm in 48s controlled budget (Op-7A leads short-Q XL-n1094; Op-7C AMG leads dense XL-n1048; Op-7B leads long XL-n3287)</text>
+<rect x="766" y="518" width="12" height="8" fill="#2f5d50" fill-opacity="0.74"/>
+<text x="784.0" y="526.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="normal" font-style="normal" text-anchor="start">Arnold (8/10)</text>
+<rect x="888" y="518" width="12" height="8" fill="#8a5a14" fill-opacity="0.74"/>
+<text x="906.0" y="526.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="normal" font-style="normal" text-anchor="start">XL 2026 (3, log scale)</text>
+<text x="1076.0" y="548.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.2" font-weight="normal" font-style="normal" text-anchor="end">we* (PROOFER v26) | Sources: wave7_ablation_results.json &amp; COLD_AUDIT_VERIFICATION.json (banker_diff = 0)</text>
+</svg>
