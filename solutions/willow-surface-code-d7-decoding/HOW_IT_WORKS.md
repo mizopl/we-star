@@ -10,8 +10,8 @@ In a rotated `d=7` surface code (`49` data qubits, `48` ancilla qubits), each me
 
 Inspecting raw Willow experimental shots reveals three concrete mismatches between that static graph picture and real superconducting transmon hardware:
 
-1. **Non-Stationary Two-Level System (TLS) Drift (`10k`-Shot Windows):**
-   Physical qubit `D56` undergoes abrupt TLS frequency jumps on the timescale of `~10,000` shots. Inside `Z/r90` and `Z/r210`, local detector firing rates spike for blocks of `10k` shots and then return to baseline. A static DEM calibrated over all `50,000` shots under-weights fault probabilities during a burst and over-weights them outside it.
+1. **Bulk Stabilizer Rate Drift & `10k`-Shot Acquisition Shifts:**
+   Across long `Z` runs such as `Z/r90` and `Z/r210`, bulk stabilizer firing rates drift `1.3x-1.5x` above the static `RL_OPT` prior (e.g., `(6, 6)` at `1.49x` in `Z/r90`, `(8, 2)` at `1.44x` in `Z/r210`), alongside `10k`-shot acquisition-window rate shifts (e.g., `(10, 8)` rising to `0.155` in `Z/r90` block 2). Stage 6's `-580` (`Z/r90`) and `-633` (`Z/r210`) gains over `Libra` spread consistently across all five `10k`-shot blocks (`[-55, -119, -169, -91, -146]` and `[-118, -129, -150, -114, -122]`). A static DEM calibrated once across the full run under-weights these drifting edges.
 2. **Hyperedge Correlations (`Y`-Errors and `CZ` Hooks):**
    A `Y` error triggers both `X`- and `Z`-type detectors simultaneously (`4`-body hyperedge); correlated `CZ` gate faults trigger `3`- or `4`-detector sets across neighboring cycles. Decomposing those hyperedges into independent `2`-detector graph edges discards the conditional correlation between `X` and `Z` syndromes.
 3. **Transmon `|2>` Leakage Cylinders:**
@@ -37,7 +37,7 @@ Each stage is built incrementally and evaluated on the exact same `1,300,000` sc
 ### Stage 4: Non-Concurrent `CZ |2>` Cylinders & Ancilla-Only Leakage (`0` Labels)
 - **Problem:** Leakage-induced multi-round bursts are poorly captured by standard Pauli edge weights.
 - **Mechanism:** Using **strictly ancilla detection events** (never final data-qubit readout bytes), we detect local spacetime clusters matching non-concurrent `CZ |2>` leakage signatures and inject soft leakage-cylinder indicators into the free-energy score.
-- **Ancilla Firewall Verification:** `audit_purity.py` parses the AST of every extractor to confirm `data_post_t` is never referenced, and replays a live `50,000`-shot run after applying `XOR 0xFF` to every final data-qubit readout byte (`0 / 50,000` prediction changes).
+- **Ancilla Firewall Verification:** `audit_purity.py` checks that `sweep_bits.b8` is never referenced, `measurements.b8` reads are confined to `load_ancilla_measurements_firewall`, AST inspection confirms all cluster/feature workers are blind to `obs_flips_actual` and `obs_flips_predicted`, and a live `50,000`-shot replay after applying `XOR 0xFF` to the final 49 data-qubit readout bits in `measurements.b8` confirms `0 / 50,000` prediction diffs.
 - **Result (`0` labels):** Edges down to **`1.7093e-3`** (`218,698` errors).
 
 ### Stage 5 -> Stage 6: Differentiable `GF(2)` Seam Refinement (`SeamConvGraphParityNet` + `Gallager-EM`)
@@ -48,13 +48,13 @@ Each stage is built incrementally and evaluated on the exact same `1,300,000` sc
 - **Result:**
   - `Stage 5` (no ancilla leakage feature): `1.6643e-3` (`-4,020` errors vs. `Libra`).
   - `Stage 6` (full 3-seed ensemble): **`1.6640e-3 +/- 0.0105e-3`** (`214,434` errors, **`-4,200` errors** vs. `Libra`, paired `95% CI = [-0.0564, -0.0376]e-3`, `~10 sigma`).
-  - Largest single-run drops occur precisely at the `D56` TLS burst runs: `Z/r90` (`-580` errors) and `Z/r210` (`-633` errors).
+  - Largest single-run drops occur at `Z/r90` (`-580` errors) and `Z/r210` (`-633` errors), distributed across all five `10k`-shot acquisition blocks where bulk stabilizer rates drift above the static `RL_OPT` prior.
 
 ---
 
-## 3. Why `1.6640e-3` Does Not Reach `AlphaQubit 1` (`~1.40e-3`)
+## 3. Why `1.6640e-3` Does Not Reach `AlphaQubit 1/2` (`1.43e-3` / `~1.42e-3`)
 
-To understand where the remaining `+0.264e-3` gap lives, we dissected all `23,538` Stage-6 out-of-fold errors across `200,000` Even shots against the `M=36` matcher votes:
+To understand where the remaining `+0.234e-3` gap to `AlphaQubit 1` (`1.43e-3 +/- 0.03e-3`, Nature 2025) and `+0.244e-3` gap to `AlphaQubit 2` (`~1.42e-3`, `arXiv:2512.07737`) lives, we dissected all `23,538` Stage-6 out-of-fold errors across a `200,000`-shot Even diagnostic subset (`r = 10, 50, 90, 210`, X/Z) against the `M=36` matcher votes:
 
 - **`85.19%` (`20,052 / 23,538`) are `Bucket A` (Non-Unanimous):** At least one of our `36` matchers already proposes the right logical class `L0`, while others propose `1 - L0`. Choosing correctly on these ambiguous deep-round shots requires fine-grained calibrated likelihoods over rare multi-error configurations. With only `1` bit of logical supervision per experimental shot (`650k` training shots per fold), a neural refiner hits the sample-efficiency ceiling well before a transformer pretrained on `~2 x 10^9` simulated TPU shots (`AlphaQubit 1`).
 - **`14.81%` (`3,486 / 23,538`) are Unanimous Blind Spots:** All `36` matchers vote for the wrong logical class (`28%` of errors at `r=10`, shrinking to `9.8%` at `r=210`). These represent genuine high-weight correlated or boundary faults outside the `M=36` candidate basin.

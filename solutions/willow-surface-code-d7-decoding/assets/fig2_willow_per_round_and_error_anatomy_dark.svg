@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 616" width="1232" height="616">
   <rect width="1232" height="616" fill="#0d1117"/>
 
-  <text x="56" y="52" font-family="'Cormorant Garamond', 'Georgia', serif" font-style="italic" font-size="26" fill="#f4f4f5">Per-Round Hardware Gains (TLS Suppression) and Stage-6 Error Anatomy</text>
+  <text x="56" y="52" font-family="'Cormorant Garamond', 'Georgia', serif" font-style="italic" font-size="26" fill="#f4f4f5">Per-Round Drift Gains and Stage-6 OOF Error Anatomy</text>
   <text x="56" y="76" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" letter-spacing="0.04em" fill="#8b949e">PANEL A: STAGE 6 MINUS SHIPPED LIBRA ERRORS ACROSS r=10..250  |  PANEL B: SEED/FOLD STABILITY AND M=36 ERROR BUCKETS</text>
   <text x="84" y="112" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">A. Error Delta per 50k-Shot Run (Stage 6 - Libra; negative = fewer errors)</text>
   <line x1="84" y1="135.5" x2="700" y2="135.5" stroke="#21262d" stroke-width="0.8" opacity="1.0"/>
@@ -65,7 +65,7 @@
   <rect x="98" y="479" width="11" height="11" rx="1.5" fill="#93c5fd" opacity="0.86"/>
   <text x="115" y="488.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.2" fill="#a1a1aa">X basis (-1,276 errs)</text>
   <rect x="98" y="497" width="11" height="11" rx="1.5" fill="#6ee7b7" opacity="0.86"/>
-  <text x="115" y="506.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.2" fill="#a1a1aa">Z basis (-2,924 errs, TLS)</text>
+  <text x="115" y="506.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.2" fill="#a1a1aa">Z basis (-2,924 errs)</text>
   <line x1="734" y1="112" x2="734" y2="548" stroke="#30363d" stroke-width="1"/>
   <text x="762" y="112" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">B1. 3-Seed &amp; 2-Fold Stability (eps_7 x 10^-3)</text>
   <line x1="939.4" y1="130" x2="939.4" y2="342" stroke="#21262d" stroke-width="0.9"/>
@@ -105,7 +105,7 @@
   <circle cx="974.3" cy="320" r="4.5" fill="#6ee7b7"/>
   <text x="1134" y="323.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.2" font-weight="700" fill="#6ee7b7">1.6640</text>
   <text x="762" y="398" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">B2. Stage-6 Error Anatomy (23,538 OOF Errors)</text>
-  <text x="762" y="417" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#8b949e">Dissection across 200,000 Even OOF shots (M = 36 matchers)</text>
+  <text x="762" y="417" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#8b949e">200k Even OOF subset (r=10, 50, 90, 210; M=36 matchers)</text>
   <rect x="762" y="432" width="356.1" height="32" rx="3" fill="#6ee7b7" opacity="0.82"/>
   <rect x="1120.1" y="432" width="59.9" height="32" rx="3" fill="#fda4af" opacity="0.82"/>
   <text x="940.0" y="452" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0d1117">85.19% Bucket A (non-unanimous)</text>
