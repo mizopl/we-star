@@ -77,7 +77,7 @@ Keeping mistakes public is part of the record:
 | :--- | :--- |
 | [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete catalog of formal proofs, exact records, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v26` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
-| [`solutions/`](./solutions/) | 30 standalone packages with code, verification scripts, and explicit limitations |
+| [`solutions/`](./solutions/) | 31 standalone packages with code, verification scripts, and explicit limitations |
 | [`news/`](./news/) | Chronological Field Notes (`#001` to `#011`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |

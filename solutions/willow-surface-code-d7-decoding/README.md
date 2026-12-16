@@ -1,0 +1,118 @@
+# Willow `d=7` Surface-Code Decoding: Transmon-Physics Correlated Ensemble (`we*`)
+
+<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (Claude and Gemini) + empirical verification scripts</sub>
+
+Reproducible, leakage-audited decoding pipeline for Google Quantum AI's public Willow `d=7` surface-code memory dataset ([Zenodo 13273331](https://doi.org/10.5281/zenodo.13273331), `1,300,000` scored experimental shots across `26` runs, `X`/`Z` bases, `r = 10..250`). Under strict 2-fold Even/Odd shot cross-validation across `3` seeds (`{101, 202, 303}`), Stage 6 reaches **`eps_7 = 1.6640e-3 +/- 0.0105e-3`** (`214,434` errors), cutting **`4,200` logical errors** vs. Google's shipped `100`-matcher `Libra` baseline (`1.7113e-3 +/- 0.0107e-3`, `218,634` errors; paired `95% CI = [-0.0564, -0.0376]e-3`, `~10 sigma`, `0/2000` bootstrap flips) and **`-0.1347e-3`** vs. unmodified C++ `quantumlib/tesseract-decoder` (`1.7964e-3` on a `36,200`-shot `26`-run subset, paired `p = 0.9995`).
+
+## Limitations First
+
+- **Gap to `AlphaQubit 1/2` remains open:** Stage 6 (`1.6640e-3`) sits **`+0.264e-3`** above Google's neural `AlphaQubit 1` (`~1.40e-3`, pretrained on `~2e9` simulated TPU shots). Across `23,538` OOF errors on `200k` Even shots, `85.19%` (`20,052`) are non-unanimous `Bucket A` shots where both `L0=0` and `L0=1` exist among our `M=36` matchers (bottlenecked by 1-bit shot supervision without TPU-scale pretraining); `14.81%` (`3,486`) are unanimous `M=36` blind spots (`28%` at `r=10`, `9.8%` at `r=210`).
+- **Supervised CV vs. zero-label scope:** Stages `1..4` use **zero** logical labels (`Stage 4 = 1.7093e-3`, matching `100x` `Libra 1.7113e-3` unsupervised). Our prior-only 3-seed model trained strictly on `r=13` calibration runs (`0` scored-shot labels) reaches `1.7233e-3 +/- 0.0107e-3` (`X = 1.8498e-3 < Libra X 1.8592e-3`). Replicating Stage 6 (`1.6640e-3`) requires strict `650k/650k` Even/Odd supervised CV across the `26` scored runs.
+- **Offline throughput and fixed patch:** Runs offline on CPU/GPU (not a sub-microsecond real-time FPGA decoder) and replays the fixed public `d7_at_q6_7` Zenodo archive (`d=3`/`d=5` untested here).
+- **Documented falsifications:** Four candidate upgrades failed controlled validation and were explicitly rejected (Section 4 & Figure 3).
+
+## In Plain Language
+
+Standard matching decoders (`PyMatching` / `Libra`) assume a static noise graph averaged across an entire `50,000`-shot run. On real Willow hardware, two effects break that assumption: (1) qubit `D56` exhibits `~10k`-shot Two-Level System (TLS) defect bursts (`Z/r90`, `Z/r210`), and (2) `Y`-errors, `CZ` hooks, and transmon `|2>` leakage excite `3`- and `4`-body hyperedges.
+
+Our 6-stage pipeline addresses both (full technical walkthrough in [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)):
+1. **Unsupervised Non-Stationary DEM (`Acq5 + Stationary Spitz`, `0` labels):** Re-estimates covariance noise per `10k`-shot window (`-6,114` errors vs. static `RL_OPT` MWPM).
+2. **`M=36` ExactHyper Free Energy (`0` labels):** Evaluates `36` correlated-matching decompositions (one matcher in RAM at a time for L3 cache locality) via Boltzmann log-partition free energy, matching `100x` `Libra` (`1.7107e-3`).
+3. **Non-Concurrent `CZ |2>` Cylinders & Ancilla Leakage (`0` labels):** Adds ancilla-only leakage cylinder indicators (`1.7093e-3`).
+4. **`SeamConvGraphParityNet` + `Gallager-EM` (3-seed Even/Odd CV):** Combines `M=36` margins with differentiable `GF(2)` parity refinement to reach **`1.6640e-3`** (`-4,200` errors vs. `Libra`).
+
+**Central Files:** [`eval_willow_d7.py`](./eval_willow_d7.py) (WLS evaluator + 3-vector crash test), [`audit_purity.py`](./audit_purity.py) (5-check purity & ancilla-firewall auditor), [`assemble_and_eval_cv_h3.py`](./assemble_and_eval_cv_h3.py) (CV assembler).
+
+---
+
+## Visual Overview
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig1_willow_ablation_ladder_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig1_willow_ablation_ladder_light.svg">
+    <img alt="Willow d=7 6-stage ablation ladder" src="./assets/fig1_willow_ablation_ladder_light.svg" width="880">
+  </picture>
+  <br>
+  <em><b>Figure 1: 6-Stage Strict Even/Odd CV Ablation Ladder</b> (<a href="./assets/fig1_willow_ablation_ladder_dark.svg">Dark</a> · <a href="./assets/fig1_willow_ablation_ladder_light.svg">Light</a> · <a href="./assets/fig1_willow_ablation_ladder.png">PNG</a>). Weighted WLS <code>eps_7</code> across <code>1,300,000</code> shots: unsupervised Stages 3-4 match <code>Libra</code> (<code>1.7113e-3</code>); Stage 6 reaches <code>1.6640e-3</code> (<code>-4,200</code> errors, <code>~10 sigma</code>), remaining <code>+0.264e-3</code> above <code>AlphaQubit 1</code>.</em>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">
+    <img alt="Per-round Stage 6 minus Libra error reduction and M=36 error anatomy" src="./assets/fig2_willow_per_round_and_error_anatomy_light.svg" width="880">
+  </picture>
+  <br>
+  <em><b>Figure 2: Per-Round Hardware Gains (TLS Suppression), Stability, and Error Anatomy</b> (<a href="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">Dark</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">Light</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy.png">PNG</a>). Largest error drops align with <code>D56</code> TLS bursts (<code>Z/r90: -580</code>, <code>Z/r210: -633</code>); 3-seed SD is <code>0.0023e-3</code>; <code>85.19%</code> of OOF errors are non-unanimous <code>Bucket A</code>.</em>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig3_willow_negative_controls_and_falsifications_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig3_willow_negative_controls_and_falsifications_light.svg">
+    <img alt="Documented falsifications and blinded Even-Val validation gate" src="./assets/fig3_willow_negative_controls_and_falsifications_light.svg" width="880">
+  </picture>
+  <br>
+  <em><b>Figure 3: Documented Falsifications and Blinded Validation Gates</b> (<a href="./assets/fig3_willow_negative_controls_and_falsifications_dark.svg">Dark</a> · <a href="./assets/fig3_willow_negative_controls_and_falsifications_light.svg">Light</a> · <a href="./assets/fig3_willow_negative_controls_and_falsifications.png">PNG</a>). Panel A: proposal-free 3D parity <code>logit_std</code> collapse (<code>0.755 -> 0.0006</code>, <code>eps_7 = 10.41e-3</code>). Panel B: blind <code>130k Even-Val</code> gate catching and blocking the <code>1-Jet</code> mirage (<code>1.6942</code> vs. <code>Arm 0 1.6900</code> and <code>Shuffled 1.6922</code>).</em>
+</p>
+
+---
+
+## 1. 6-Stage Ablation Ladder (`1,300,000` Scored Shots)
+
+| Decoder / Stage | Labels | `eps_7` (`x 10^-3`) | `X` | `Z` | Total Errors | Delta vs. `Libra` |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| `PyMatching CorrMWPM (SI1000)` | `0` | `2.3348 +/- 0.0137` | `2.4959` | `2.1738` | `284,782` | `+66,148` errs |
+| `Stage 1: PyMatching CorrMWPM (RL_OPT)` | `0` | `2.2113 +/- 0.0132` | `2.3879` | `2.0348` | `273,413` | `+54,779` errs |
+| `Stage 2: + Acq5 & Stationary Spitz DEM` | `0` | `2.1389 +/- 0.0129` | `2.3693` | `1.9085` | `267,299` | `-6,114` vs. S1 |
+| `Unmodified C++ Tesseract (36.2k sub.)` | `0` | `1.7964 +/- 0.0690` | `1.9703` | `1.6224` | `5,969/36.2k` | Stage 6: `-0.1347e-3` (`p=0.9995`) |
+| `Prior-Only 3-Seed (r=13 fit only)` | `r=13` | `1.7233 +/- 0.0107` | **`1.8498`** | `1.5968` | `220,331` | beats `Libra` on `X` |
+| **`Shipped Libra 100x` (Google Anchor)** | **`0`** | **`1.7113 +/- 0.0107`** | **`1.8592`** | **`1.5633`** | **`218,634`** | **Anchor (`0`)** |
+| `Stage 3: + M=36 ExactHyper Free Energy` | `0` | `1.7107 +/- 0.0107` | `1.8505` | `1.5709` | `218,754` | matches `Libra` (`0` labels) |
+| `Stage 4: + Non-Concurrent CZ |2> & Ancilla` | `0` | `1.7093 +/- 0.0107` | `1.8496` | `1.5690` | `218,698` | `-0.0020e-3` (`0` labels) |
+| `Stage 5: + 3-Seed SeamConv & Gallager-EM` | CV | `1.6643 +/- 0.0105` | `1.8219` | `1.5067` | `214,614` | `-4,020` errs (no ancilla) |
+| **`Stage 6: Full 3-Seed Ensemble (CV)`** | **CV** | **`1.6640 +/- 0.0105`** | **`1.8217`** | **`1.5064`** | **`214,434`** | **`-4,200` errs (`[-0.0564, -0.0376]e-3`)** |
+| *Reference: Google `AlphaQubit 1` (external)* | *`2e9` TPU* | *`~1.40`* | *N/A* | *N/A* | *N/A* | *`+0.264e-3` ahead of Stage 6* |
+
+**Seed and Fold Stability (`Stage 6`):** Seeds `{101, 202, 303}` yield `1.6680`, `1.6638`, `1.6674` (`1.6664 +/- 0.0023e-3` SD; ensemble `1.6640e-3`). Strict disjoint folds yield `Fold 0 (650k Odd) = 1.6630e-3` and `Fold 1 (650k Even) = 1.6647e-3`.
+
+---
+
+## 2. Cold Verification and Leakage Firewall
+
+[`audit_purity.py`](./audit_purity.py) enforces five automated checks: (1) zero formal-proof crypto-theater files, (2) zero `sweep_bits.b8` reads, (3) AST verification that `data_post_t` is excluded from all feature extractors, (4) a live 4th-vector **`XOR 0xFF` data-readout corruption test (`0 / 50,000` prediction changes)**, and (5) manifest validation across all `20` `.npz` archives in [`predictions/`](./predictions/).
+
+```bash
+python3 -m pip install -r requirements.txt
+export WILLOW_D7_ROOT=/path/to/zenodo_13273331/d7_at_q6_7
+
+# 1. Run 5-check purity, AST firewall, manifest, and XOR 0xFF invariance audit
+python3 audit_purity.py
+
+# 2. Evaluate Stage-6 3-seed ensemble + 3-vector evaluator crash test
+python3 eval_willow_d7.py --pred-npz predictions/cv_full_transmon_seam_3seed.npz --crash-test
+
+# 3. Re-aggregate full 6-stage ablation report from predictions/*.npz
+python3 assemble_and_eval_cv_h3.py
+```
+
+Without `WILLOW_D7_ROOT`, `audit_purity.py` still runs Checks `1`, `2`, `3`, and `5` offline and cleanly skips Check `4`.
+
+---
+
+## 3. Documented Falsifications (`HISTORY_ABLATION.tsv`)
+
+1. **Proposal-Free 3D `WillowBiAQ2PredPost` (`1.98M` params):** Local `Pred/Post` BCE converged (`0.73 -> 0.175`), but global parity `logit_std` collapsed across rounds (`0.755 -> 0.120 -> 0.017 -> 0.0006`, `eps_7 = 10.41e-3`).
+2. **Phase-3 Binary `PredPost` Head:** Added `+66` errors on Fold `0` (`1.7042e-3` vs. `1.7033e-3`). Rejected.
+3. **Dyadic 4D V-Cycle Coarsening:** Degraded `X`-basis runs to `1.7181e-3`. Rejected.
+4. **`1-Jet` Dual Derivative & `U0` Escape Gate:** Improved `65k` `Even-Tune` (`1.6046 -> 1.5991`), but reversed on blind `130k Even-Val` (`Arm 1 = 1.6942e-3` vs. `Arm 0 = 1.6900e-3` and `Arm 3 Shuffled = 1.6922e-3`, delta `+0.0042e-3`, `95% CI [-0.0062, +0.0149]`). Blocked from promotion.
+
+---
+
+## Package Contents
+
+- [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md): Technical walkthrough of TLS drift, `M=36` ExactHyper free energy, `CZ |2>` cylinders, `GF(2)` parity refinement, and falsifications.
+- [`eval_willow_d7.py`](./eval_willow_d7.py), [`audit_purity.py`](./audit_purity.py): Official-equivalence WLS evaluator, 3-vector crash test, and 5-check purity auditor.
+- [`extract_d7_stream.py`](./extract_d7_stream.py), [`run_stage0_baselines.py`](./run_stage0_baselines.py), [`run_p1_seam_hypergraph.py`](./run_p1_seam_hypergraph.py), [`colab_run_p1_and_tesseract_h12.py`](./colab_run_p1_and_tesseract_h12.py), [`colab_run_cv_fold_h3.py`](./colab_run_cv_fold_h3.py), [`assemble_and_eval_cv_h3.py`](./assemble_and_eval_cv_h3.py): Full Stage 0..6 extraction, training, `Tesseract` replay, and aggregation code.
+- [`predictions/`](./predictions/) (`20` `.npz` archives), [`results/`](./results/) (JSON reports + `Tesseract` subset), [`HISTORY_ABLATION.tsv`](./HISTORY_ABLATION.tsv), [`assets/`](./assets/) (`fig1` to `fig3` Dark/Light SVGs & PNGs).
