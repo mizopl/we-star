@@ -39,7 +39,7 @@ Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓
         </picture>
       </a>
       <br>
-      <sub><b>Research Tree (v1 to v26, 2026-12-12):</b> Chronological trunks, verified steps, and dead ends (<code>×</code>) (<a href="./assets/arbor_v26_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v26_canopy_light.svg">light</a>).</sub>
+      <sub><b>Research Tree (v1 to v26, 2026-12-16):</b> Chronological trunks, verified steps, and dead ends (<code>×</code>) (<a href="./assets/arbor_v26_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v26_canopy_light.svg">light</a>).</sub>
     </td>
   </tr>
 </table>
@@ -120,7 +120,7 @@ Every bit of support goes directly into compute and tokens for publicly verifiab
     <img alt="we-star knowledge constellation centered on CONSTITUTION_v19.md" src="./assets/we_star_constellation_light.svg" width="520">
   </picture>
   <br>
-  <sub><code>CONSTITUTION_v19.md</code> inside the historical vault graph (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>; five-branch excerpt: <a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>; early Obsidian snapshots: <a href="./PROOFER-graph-dark.png">2026-10-28</a>, <a href="./PROOFER-graph-v20-dark.png">2026-11-10</a>).</sub>
+  <sub><code>CONSTITUTION_v19.md</code> inside the historical vault graph (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>; five-branch excerpt: <a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>; archived <code>v25</code> canopy: <a href="./assets/arbor_v25_canopy_dark.svg">dark</a> · <a href="./assets/arbor_v25_canopy_light.svg">light</a>; early Obsidian snapshots: <a href="./PROOFER-graph-dark.png">2026-10-28</a>, <a href="./PROOFER-graph-v20-dark.png">2026-11-10</a>).</sub>
 </p>
 
 </details>

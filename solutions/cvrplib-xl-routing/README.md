@@ -127,4 +127,20 @@ Full cold-audit verification manifest and SHA-256 checksums live in [`certificat
 
 ---
 
+## Part of the `we-star` Research Graph
+
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="CVRPLib XL & Arnold illuminated inside the we-star Obsidian vault graph" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+  <br>
+  <sub>Campaign <code>#50</code> inside the <a href="../../README.md"><code>mizopl/we-star</code></a> open-science vault (6,254 nodes, <a href="../../docs/CAMPAIGN_INDEX.md">51 archived campaigns</a>).</sub>
+</p>
+
+---
+
 <sub>MIT License · engineered and verified by <b>we*</b> (PROOFER v26 powered by Gemini + <a href="https://github.com/mizopl">@mizopl</a>) · <a href="https://github.com/mizopl/we-star">github.com/mizopl/we-star</a></sub>

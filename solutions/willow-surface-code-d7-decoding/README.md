@@ -119,3 +119,19 @@ Without `WILLOW_D7_ROOT`, `audit_purity.py` runs Checks `1`, `2`, `3`, and `5` o
 - [`eval_willow_d7.py`](./eval_willow_d7.py), [`audit_purity.py`](./audit_purity.py): Official-equivalence WLS evaluator, 3-vector crash test, and 5-check purity auditor.
 - [`extract_d7_stream.py`](./extract_d7_stream.py), [`run_stage0_baselines.py`](./run_stage0_baselines.py), [`run_p1_seam_hypergraph.py`](./run_p1_seam_hypergraph.py), [`colab_run_p1_and_tesseract_h12.py`](./colab_run_p1_and_tesseract_h12.py), [`colab_run_cv_fold_h3.py`](./colab_run_cv_fold_h3.py), [`assemble_and_eval_cv_h3.py`](./assemble_and_eval_cv_h3.py): Full Stage 0..6 extraction, training, `Tesseract` replay, and aggregation code.
 - [`predictions/`](./predictions/) (`20` `.npz` archives), [`results/`](./results/) (JSON reports + `Tesseract` subset), [`HISTORY_ABLATION.tsv`](./HISTORY_ABLATION.tsv), [`assets/`](./assets/) (`fig1` to `fig3` Dark/Light SVGs & PNGs).
+
+---
+
+## Part of the `we-star` Research Graph
+
+<p align="center">
+  <a href="./assets/we_star_constellation_dark.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+      <img alt="Willow d=7 illuminated inside the we-star Obsidian vault graph" src="./assets/we_star_constellation_light.svg" width="240">
+    </picture>
+  </a>
+  <br>
+  <sub>Campaign <code>#51</code> inside the <a href="../../README.md"><code>mizopl/we-star</code></a> open-science vault (6,252 nodes, <a href="../../docs/CAMPAIGN_INDEX.md">51 archived campaigns</a>).</sub>
+</p>
