@@ -1,6 +1,6 @@
 # Willow `d=7` Surface-Code Decoding: Transmon-Physics Correlated Ensemble (`we*`)
 
-<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (Claude and Gemini) + empirical verification scripts</sub>
+<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (Claude and Gemini) + empirical verification scripts · <a href="https://doi.org/10.5281/zenodo.25295274">DOI: 10.5281/zenodo.25295274</a></sub>
 
 Reproducible, leakage-audited decoding pipeline for Google Quantum AI's public Willow `d=7` surface-code memory dataset ([Zenodo 13273331](https://doi.org/10.5281/zenodo.13273331), `1,300,000` scored experimental shots across `26` runs, `X`/`Z` bases, `r = 10..250`). Under strict 2-fold Even/Odd shot cross-validation across `3` seeds (`{101, 202, 303}`), Stage 6 reaches **`eps_7 = 1.6640e-3 +/- 0.0105e-3`** (`214,434` errors), cutting **`4,200` logical errors** vs. Google's shipped `100`-matcher `Libra` baseline (`1.7113e-3 +/- 0.0107e-3`, `218,634` errors; paired `95% CI = [-0.0564, -0.0376]e-3`, `~10 sigma`, `0/2000` bootstrap flips) and **`-0.1347e-3`** vs. unmodified C++ `quantumlib/tesseract-decoder` (`1.7964e-3` on a `36,200`-shot `26`-run subset, paired `p = 0.9995`).
 
