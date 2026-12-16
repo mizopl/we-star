@@ -1,0 +1,8 @@
+# Keep GitHub's Language bar focused on active scientific code (Python, C++, Lean 4)
+Evolved_Agent_Wiki/** linguist-documentation
+StartFresh_v16/** linguist-vendored
+StartFresh_v18/** linguist-vendored
+docs/** linguist-documentation
+news/** linguist-documentation
+assets/** linguist-generated
+*.svg linguist-generated

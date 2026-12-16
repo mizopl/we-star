@@ -82,6 +82,8 @@ Keeping mistakes public is part of the record:
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |
 
+<sub><i>Note:</i> Legacy top-level folders (<code>stabrank/</code>, <code>eterna-hard/</code>, <code>hadamard-maxdet/</code>, <code>StartFresh_v16..v18/</code>) and historical graph snapshots remain in root intentionally to avoid breaking links from merged external PRs and citations.</sub>
+
 Quick start with the public starter kit:
 
 ```bash
