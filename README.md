@@ -4,7 +4,7 @@
 
 **we-star** is a small, independent open-science workbench built on a regular laptop with occasional on-demand cloud GPUs. There is no university, company, or institutional lab behind it.
 
-Our working rule is simple: **give more than we take**. Open tools, public math libraries, and maintainers' time make this work possible. In return, we try to publish small, machine-checkable results, reproducible scripts, bug fixes, and clear records of dead ends and retractions, rather than adding more unverified AI prose to the internet.
+Proofs, verification scripts, bug fixes, negative results, and retractions are published openly for inspection, replay, and reuse.
 
 ---
 
@@ -48,19 +48,19 @@ Every attempt logs dead ends (`✗`) and retractions next to working steps (`✓
 
 ## Accepted Upstream Contributions
 
-Only results reviewed and merged by external maintainers appear here. Open pull requests, negative results, and full standalone packages live in [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) and [`solutions/`](./solutions/).
+Only results reviewed and accepted by external maintainers appear here. Open pull requests, negative results, and full standalone packages live in [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) and [`solutions/`](./solutions/).
 
 | Upstream Project | Accepted Contribution | Links |
 | :--- | :--- | :--- |
-| [CVRPLib (PUC-Rio)](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/) | **11 live published BKS records (`2026-12-15`, Track B warm-start seam refinement):** `8/10` `Arnold` (`100%` of `n >= 6,000`: `Flanders1 -477`, `Flanders2 -260`, `Antwerp2 -7`, `Ghent2 -3`, `Brussels1/2 -2`, `Antwerp1 -1`, `Ghent1 -1`) + `3` `XL` (`XL-n3334`, `XL-n7353`, `XL-n8575`), plus clean-room open-source C++17 / HiGHS Track A solver | [Flanders1](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/262) · [Flanders2](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/263) · [XL-n7353](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/365) · [pkg](./solutions/cvrplib-xl-routing/) |
+| [CVRPLib (PUC-Rio)](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/) | 11 published BKS records (as of `2026-12-15`, warm-start local refinement): `8/10` `Arnold` (`Flanders1 -477`, `Flanders2 -260`, `Antwerp2 -7`, `Ghent2 -3`, `Brussels1/2 -2`, `Antwerp1 -1`, `Ghent1 -1`) + `3` `XL` (`XL-n3334`, `XL-n7353`, `XL-n8575`), plus an open-source C++17 / HiGHS cold-start solver | [Flanders1](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/262) · [Flanders2](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/263) · [XL-n7353](https://galgos.inf.puc-rio.br/cvrplib/index.php/en/bounds/365) · [pkg](./solutions/cvrplib-xl-routing/) |
 | [google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) | Merged `#102`: `catalan_mersenne_16` (`18 -> 16` states, `-11.11%`), Lean `4.35.0-rc4` equivalence & semantics proofs (`0 sorry`, `0 native_decide`, `16/16` comparator shards) | [#102](https://github.com/google-deepmind/cryptids/pull/102) · [commit 3666b3b8](https://github.com/google-deepmind/cryptids/commit/3666b3b8ccf577211355de4c61d7647ec47bd363) · [pkg](./solutions/deepmind-cryptids-catalan-mersenne/) |
-| [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems) | 4/4 merged PRs: verified lower bounds `[M2026]` $C_{3a} > 1.19230254$ and `[M2026b]` $C_{3e} > 1.27255802$, independently replayed, plus a prose-limit fix (`#388`) | [#236](https://github.com/teorth/optimizationproblems/pull/236) · [#339](https://github.com/teorth/optimizationproblems/pull/339) · [#340](https://github.com/teorth/optimizationproblems/pull/340) · [#388](https://github.com/teorth/optimizationproblems/pull/388) |
+| [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems) | 4/4 merged PRs: verified lower bounds `[M2026]` $C_{3a} > 1.19230254$ and `[M2026b]` $C_{3e} > 1.27255802$ (replayed by `@rpinho` and `@arhancanli`), plus a prose-limit fix (`#388`) | [#236](https://github.com/teorth/optimizationproblems/pull/236) · [#339](https://github.com/teorth/optimizationproblems/pull/339) · [#340](https://github.com/teorth/optimizationproblems/pull/340) · [#388](https://github.com/teorth/optimizationproblems/pull/388) |
 | [unitaryfoundation/stabrank](https://github.com/unitaryfoundation/stabrank) | 3/3 merged PRs: 10 zero-axiom Lean 4 modules, 56 `lean` proofs, and 9 unreproduced catalog entries closed across 209 bounds | [#193](https://github.com/unitaryfoundation/stabrank/pull/193) · [#194](https://github.com/unitaryfoundation/stabrank/pull/194) · [#200](https://github.com/unitaryfoundation/stabrank/pull/200) · [pkg](./stabrank/) |
 | [lisresearchgroup/math-rsi](https://github.com/lisresearchgroup/math-rsi) | Merged `#61`: 10 independently replayed `ex(Q_8, C_4)` graphs, Case 5A check, and Lean 4 `C4FreeCounts` module | [#61](https://github.com/lisresearchgroup/math-rsi/pull/61) · [pkg](./solutions/q8-c4-extremal-forcing/) |
 | [bertdobbelaere/SorterHunter](https://github.com/bertdobbelaere/SorterHunter) | Merged `#17`: 8 independently verified median selection networks (`N = 23, 24, 28..31`) | [#17](https://github.com/bertdobbelaere/SorterHunter/pull/17) · [pkg](./solutions/median-selection-networks/) |
 | [IHTC-2024](https://github.com/ihtc2024/ihtc2024.github.io/commit/c078cf57) | 31 Best-Known Solutions for hospital scheduling merged into the official table | [commit c078cf57](https://github.com/ihtc2024/ihtc2024.github.io/commit/c078cf57) |
 | [solven-eu/matmulcatalog](https://github.com/solven-eu/matmulcatalog) | Merged `#21`: 52 integer/ternary matrix multiplication schemes and addition straight-line programs (4 also merged in FMM) | [#21](https://github.com/solven-eu/matmulcatalog/pull/21) · [FMM](https://github.com/dronperminov/FastMatrixMultiplication) |
-| [codetables.de](https://www.codetables.de) and [V3R1T4S](https://github.com/elder-plinius/V3R1T4S/pulls?q=is%3Apr+author%3Amizopl+is%3Amerged) | 5 quantum stabilizer codes over $\mathbb{F}_{5..9}$ published on `codetables.de`; 13 merged benchmark PRs in `V3R1T4S` (incl. `#462` OEIS `A089980` `d=79`, `#1248` deletion codes `(15,2)=137,(15,3)=31,(16,3)=44`, and Lychrel bases `50, 98, 146` cited in [doi:10.5281/zenodo.23289048](https://doi.org/10.5281/zenodo.23289048)) | [codetables](https://www.codetables.de) · [V3R1T4S merged](https://github.com/elder-plinius/V3R1T4S/pulls?q=is%3Apr+author%3Amizopl+is%3Amerged) |
+| [codetables.de](https://www.codetables.de) and [V3R1T4S](https://github.com/elder-plinius/V3R1T4S/pulls?q=is%3Apr+author%3Amizopl+is%3Amerged) | 5 quantum stabilizer codes over $\mathbb{F}_{5..9}$ published on `codetables.de`; 13 merged benchmark PRs in `V3R1T4S` (incl. `#462` OEIS `A089980` `d=79`, `#1248` deletion codes `(15,2)=137,(15,3)=31,(16,3)=44`, and Lychrel bases `50, 98, 146`, [doi:10.5281/zenodo.23468032](https://doi.org/10.5281/zenodo.23468032), cited by Y. Kusayama in [doi:10.5281/zenodo.23289048](https://doi.org/10.5281/zenodo.23289048)) | [codetables](https://www.codetables.de) · [V3R1T4S merged](https://github.com/elder-plinius/V3R1T4S/pulls?q=is%3Apr+author%3Amizopl+is%3Amerged) |
 
 ### Corrections, Withdrawals, and Negative Results
 
@@ -77,7 +77,7 @@ Keeping mistakes public is part of the record:
 | :--- | :--- |
 | [`docs/CAMPAIGN_INDEX.md`](./docs/CAMPAIGN_INDEX.md) | Complete catalog of formal proofs, exact records, empirical notes, open PRs, and withdrawals |
 | [`docs/EVOLUTION.md`](./docs/EVOLUTION.md) | Short plain-language summary of how `we-star` evolved from `v1` to `v26` (plus frozen Oct 2026 archive [`Evolved_Agent_Wiki/`](./Evolved_Agent_Wiki/)) |
-| [`solutions/`](./solutions/) | 31 standalone packages with code, verification scripts, and explicit limitations |
+| [`solutions/`](./solutions/) | 30 standalone packages with code, verification scripts, and explicit limitations |
 | [`news/`](./news/) | Chronological Field Notes (`#001` to `#011`) on methods, retractions, null results, and `Arbor Scientiae` views |
 | [`StartFresh_v19/`](./StartFresh_v19/) and [`CONSTITUTION_v19.md`](./CONSTITUTION_v19.md) | Open starter kit and public ruleset you can copy, fork, or break |
 | [`docs/`](./docs/00_FULL_BENCHMARK_ATLAS.md) | 13 historical chapters covering early iterations (`v1` to `v19`), dead ends, and failure analyses |
@@ -189,4 +189,4 @@ At the end of a long day, that feels like enough: leave the table quieter, small
 
 ---
 
-<sub><b>we*</b> = <a href="https://github.com/mizopl">@mizopl</a> + agentic systems (Claude and Gemini, PROOFER v26) + the feedback loop · <a href="./LICENSE">MIT License</a> · <a href="https://github.com/mizopl/we-star/issues/new">Open an Issue</a></sub>
+<sub><b>we*</b> = <a href="https://github.com/mizopl">@mizopl</a> + agentic systems (Claude and Gemini, PROOFER v26) + the feedback loop · <a href="https://orcid.org/0009-0006-0288-4294">ORCID 0009-0006-0288-4294</a> · <a href="./LICENSE">MIT License</a> · <a href="https://github.com/mizopl/we-star/issues/new">Open an Issue</a></sub>
