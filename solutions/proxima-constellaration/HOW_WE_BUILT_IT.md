@@ -61,4 +61,46 @@ We explicitly log what did **not** work so others do not repeat it:
 
 ---
 
+## 3. Running This With Your Own Coding Agent (Antigravity, Claude Code, Codex)
+
+- **Single run or clean-room rebuild (no harness needed):** Point **Antigravity**, **Claude Code**, or **Codex** directly at [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md) and [`verify_constellaration_oracle.py`](./verify_constellaration_oracle.py). A fresh agent with zero source-code access can reconstruct a working solver prototype from `HOW_IT_WORKS.md` alone.
+- **Multi-day campaign (lightweight 4-piece harness required):** A plain open-ended chat loop will eventually drift after context compaction, repeat dead ends, mix local solver proxies with the official judge, or OOM parallel workers. You do **not** need a heavy orchestration framework; give your agent the prompt below so it scaffolds four small local files first.
+
+### Starter Prompt (Paste Into Your Coding Agent)
+
+```text
+Read HOW_IT_WORKS.md and verify_constellaration_oracle.py first.
+Before running any optimization, scaffold a 4-piece lightweight harness:
+1) AGENTS.md (or CLAUDE.md) with the hard constraints below,
+2) judge.sh wrapping unmodified Linux x86_64 constellaration==0.2.6 / vmecpp==0.4.11,
+3) an append-only trials.tsv log so you never repeat falsified directions,
+4) a fresh zero-context verification pass before promoting any milestone.
+Never count a local macOS / newer-vmecpp run as verified until judge.sh passes.
+```
+
+### Minimal 4-Piece Harness Blueprint
+
+1. **Proto `AGENTS.md` (or `CLAUDE.md`):**
+   ```markdown
+   # Optimization Guardrails
+   - Never promote a candidate until isolated `judge.sh` (Linux `vmecpp==0.4.11`) passes with strict schema (`list[str]` for `mhd_stable`, `feas <= 0.0092` margin).
+   - Log `pred_dL`, `act_dL`, `rho`, and `dLw` on every outer step; cold re-anchor if `|dLw| > 0.025`.
+   - Cap every parallel PDE worker (`OMP_NUM_THREADS=1`, explicit `mmap.close()`, hard RSS watchdog `<= 5 GiB`).
+   - Record every trial (pass or fail) in `trials.tsv` before launching the next wave.
+   - Stop and ask the human when marginal hypervolume gain drops below `0.1%` / wave due to grid discretization.
+   ```
+2. **Isolated Subprocess Judge (`judge.sh`):** Run unmodified `constellaration==0.2.6` + `vmecpp==0.4.11` + `booz-xform==0.0.9` in Docker or a remote Linux worker (`input: wave.json -> output: verified.json`). Keep it strictly non-coercive: call `SurfaceRZFourier.model_validate_json` directly and run `verify_constellaration_oracle.py --crash-test` so schema bugs fail loudly.
+3. **Append-Only Trial Log (`trials.tsv`):** One row per experiment so context compaction never erases negative results:
+   ```tsv
+   trial_id	date_utc	hypothesis	metric_before	metric_after	pass_0411	artifact_path	notes_or_dead_end
+   T01	2026-12-23	NFP=2 pure-poloidal c=0.12 reparam	0/14	19/19	1	results/nfp2_wave.json	0.4.11 shift -0.15..-0.51 vs 0.9.5
+   ```
+4. **Independent Zero-Context Verifier:** Before locking any new front or writeup, launch a fresh agent session with **zero prior conversation history**, passing *only* the candidate JSON, `verify_constellaration_oracle.py`, and the claims table. Treat every discrepancy or schema failure it finds as a blocker.
+
+### Questions & Reproduction Notes
+
+Questions about the physics, clean-room implementation, or setting up this 4-piece agentic harness in Antigravity, Claude Code, or Codex are very welcome via [GitHub Issues](https://github.com/mizopl/we-star/issues).
+
+---
+
 <sub>MIT License · engineered and verified by <b>we*</b> (agentic systems powered by Gemini + <a href="https://github.com/mizopl">@mizopl</a>)</sub>

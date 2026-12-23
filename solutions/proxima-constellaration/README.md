@@ -30,10 +30,10 @@ Instead of black-box search over `130..550` Fourier harmonics, our pipeline diff
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/fig6_algorithm_loop_topology_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/fig6_algorithm_loop_topology_light.svg">
-    <img alt="Dual-loop optimization and verification architecture with measured timings" src="./assets/fig6_algorithm_loop_topology_light.svg" width="840">
+    <img alt="Dual-loop optimization and verification architecture" src="./assets/fig6_algorithm_loop_topology_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Algorithm &amp; Compute Loop Topology</b> (<a href="./assets/fig6_algorithm_loop_topology_dark.svg">Dark</a> · <a href="./assets/fig6_algorithm_loop_topology_light.svg">Light</a>). Inner local step ~25-35 s (30-40 steps ~15-25 min/wave, 3-5 slots); outer Linux <code>vmecpp==0.4.11</code> verification ~8-15 min/wave feeding verified seeds back into geometric gap-filling operators.</em>
+  <em><b>Algorithm &amp; Compute Topology</b> (<a href="./assets/fig6_algorithm_loop_topology_dark.svg">Dark</a> · <a href="./assets/fig6_algorithm_loop_topology_light.svg">Light</a>). Inner local step ~25-35 s (~15-25 min/wave, 3-5 slots); outer Linux <code>0.4.11</code> judge ~8-15 min/wave feeding verified seeds back into geometric gap-fillers.</em>
 </p>
 
 ## One-Command Verification
@@ -53,20 +53,20 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/fig1_phase_diagram_nfp234_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/fig1_phase_diagram_nfp234_light.svg">
-    <img alt="Verified multi-NFP mhd_stable Pareto phase diagram across NFP = 2, 3, and 4" src="./assets/fig1_phase_diagram_nfp234_light.svg" width="840">
+    <img alt="Multi-NFP mhd_stable Pareto phase diagram" src="./assets/fig1_phase_diagram_nfp234_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 1: Verified Multi-NFP mhd_stable Pareto Front</b> (<a href="./assets/fig1_phase_diagram_nfp234_dark.svg">Dark</a> · <a href="./assets/fig1_phase_diagram_nfp234_light.svg">Light</a>). Linux <code>vmecpp==0.4.11</code> front (<code>n = 244</code>, <code>HV_2d = 291.2720</code>, <code>max_feas = 0.008999</code>) across compact <code>NFP = 2</code> (&lt; <code>A = 5.708</code>), <code>NFP = 3</code>, and <code>NFP = 4</code> (up to <code>L_grad_B = 32.73</code>).</em>
+  <em><b>Figure 1: Verified Multi-NFP mhd_stable Front</b> (<a href="./assets/fig1_phase_diagram_nfp234_dark.svg">Dark</a> · <a href="./assets/fig1_phase_diagram_nfp234_light.svg">Light</a>). Linux <code>0.4.11</code> front (<code>n=244</code>, <code>HV_2d=291.2720</code>, <code>max_feas=0.008999</code>) across <code>NFP=2</code> (&lt; <code>A=5.708</code>), <code>NFP=3</code>, and <code>NFP=4</code> (<code>L_grad_B</code> up to <code>32.73</code>).</em>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/fig2_progression_and_dp20_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/fig2_progression_and_dp20_light.svg">
-    <img alt="Cold-start benchmark progression and exact O(K N^2) DP vs uniform-A subsampling" src="./assets/fig2_progression_and_dp20_light.svg" width="840">
+    <img alt="Cold-start progression and exact K-subset DP" src="./assets/fig2_progression_and_dp20_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 2: Cold-Start Progression &amp; Exact K-Subset DP</b> (<a href="./assets/fig2_progression_and_dp20_dark.svg">Dark</a> · <a href="./assets/fig2_progression_and_dp20_light.svg">Light</a>). Panel A compares both tracks against public baselines; Panel B shows exact <code>O(K N^2)</code> DP recovering <code>+2.18 HV</code> at <code>K = 20</code> over <code>PR #228</code> uniform-in-<code>A</code> subsampling.</em>
+  <em><b>Figure 2: Progression &amp; Exact K-Subset DP</b> (<a href="./assets/fig2_progression_and_dp20_dark.svg">Dark</a> · <a href="./assets/fig2_progression_and_dp20_light.svg">Light</a>). Panel A: both tracks vs. baselines; Panel B: exact <code>O(K N^2)</code> DP (<code>+2.18 HV</code> at <code>K=20</code> vs. <code>PR #228</code> uniform-<code>A</code>).</em>
 </p>
 
 <p align="center">
@@ -105,7 +105,7 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
 | Path | Role |
 | :--- | :--- |
 | [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md) | Clean-room spec (equations, signs, Sobolev LP, Fletcher SOC, poloidal reparam, DP) |
-| [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md) | Failure log (7 traps, dead ends, stopping rule) + 6 agentic workflow lessons |
+| [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md) | Failure log (7 traps, dead ends) + starter agent harness (Antigravity / Claude Code / Codex) |
 | [`engine_v2/`](./engine_v2/) & [`mhd_epigraph_lp_v72.py`](./mhd_epigraph_lp_v72.py) | Reference solver modules (requires Enzyme-AD `vmecpp>=0.9.5` build; standalone equations in `HOW_IT_WORKS.md`) |
 | [`verify_constellaration_oracle.py`](./verify_constellaration_oracle.py) | Standalone `constellaration==0.2.6` verifier, `0.4.11`-compat bridge, HF JSON schema check, `--crash-test` |
 | [`tools/select_optimal_k_pareto.py`](./tools/select_optimal_k_pareto.py) | Standalone exact $O(K N^2)$ `K`-subset DP selector + `PR #228` comparison |
@@ -121,7 +121,7 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
     <img alt="Campaign search tree showing parallel optimization branches, compute halos, and dead ends" src="./assets/fig4_campaign_bet_tree_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 4: Campaign Search Tree &amp; Compute Halos</b> (<a href="./assets/fig4_campaign_bet_tree_dark.svg">Dark</a> · <a href="./assets/fig4_campaign_bet_tree_light.svg">Light</a>). Parallel branches for <code>mhd_stable</code>, <code>simple_to_build</code>, and RAM profiling; translucent halos show local + Colab effort, stepped paths trace milestones, and <code>x</code> marks falsified dead ends.</em>
+  <em><b>Figure 4: Campaign Search Tree &amp; Compute Halos</b> (<a href="./assets/fig4_campaign_bet_tree_dark.svg">Dark</a> · <a href="./assets/fig4_campaign_bet_tree_light.svg">Light</a>). Parallel branches, local + Colab compute halos, stepped milestones, and <code>x</code> falsified dead ends.</em>
 </p>
 
 <p align="center">
@@ -131,10 +131,12 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
     <img alt="Workbench topic map locating the stellarator campaign inside mizopl/we-star" src="./assets/we_star_constellation_light.svg" width="520">
   </picture>
   <br>
-  <em><b>Figure 5: Workbench Topic Map</b> (<a href="./assets/we_star_constellation_dark.svg">Dark</a> · <a href="./assets/we_star_constellation_light.svg">Light</a>). Position of this stellarator campaign and central adjoint solver inside <code>mizopl/we-star</code>.</em>
+  <em><b>Figure 5: Workbench Topic Map</b> (<a href="./assets/we_star_constellation_dark.svg">Dark</a> · <a href="./assets/we_star_constellation_light.svg">Light</a>). Campaign position inside <code>mizopl/we-star</code>.</em>
 </p>
 
 </details>
+
+**Running with a coding agent & questions:** Give [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md) to Antigravity, Claude Code, or Codex with the 4-piece starter harness (`AGENTS.md`, Linux `0.4.11` judge, `trials.tsv`, fresh verifier) in [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md#3-running-this-with-your-own-coding-agent-antigravity-claude-code-codex). Questions welcome via [GitHub Issues](https://github.com/mizopl/we-star/issues).
 
 ---
 
