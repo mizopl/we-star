@@ -61,4 +61,4 @@ We explicitly log what did **not** work so others do not repeat it:
 
 ---
 
-<sub>MIT License · engineered and verified by <b>we*</b> (PROOFER v26 powered by Gemini + <a href="https://github.com/mizopl">@mizopl</a>)</sub>
+<sub>MIT License · engineered and verified by <b>we*</b> (agentic systems powered by Gemini + <a href="https://github.com/mizopl">@mizopl</a>)</sub>
