@@ -2,6 +2,18 @@
 
 This document is a **complete, self-contained algorithmic specification** for our ConStellaration solver (`engine_v2/`, `mhd_epigraph_lp_v72.py`, and `tools/select_optimal_k_pareto.py`). Every array layout, DOF count, normalization denominator, sign convention, LP/QP variable block, update rule, and convergence flag needed to re-implement a working solver from scratch without reading our source code is given below.
 
+### Architecture & Compute Loop Topology
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig6_algorithm_loop_topology_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig6_algorithm_loop_topology_light.svg">
+    <img alt="Dual-loop optimization and verification architecture with measured timings" src="./assets/fig6_algorithm_loop_topology_light.svg" width="840">
+  </picture>
+  <br>
+  <em><b>Algorithm Architecture &amp; Compute Topology</b> (<a href="./assets/fig6_algorithm_loop_topology_dark.svg">Dark</a> · <a href="./assets/fig6_algorithm_loop_topology_light.svg">Light</a>). Each local outer step takes ~25–35 s (warm equilibrium ~4.3 s, Enzyme implicit adjoint + Fortran mmap Block-LU ~18–22 s, 8-segment Sobolev LP ~0.2 s, line search + 1-step Fletcher SOC ~4–12 s; 30–40 steps ~15–25 min/wave across 3–5 parallel slots). Banked waves are certified independently on Linux x86_64 <code>vmecpp==0.4.11</code> (~8–15 min/wave) and fed back through geometric operators to fill aspect-ratio gaps.</em>
+</p>
+
 ---
 
 ## 1. Decision Vector, Array Layout, Safe Mode Truncation, and Spectral Scaling

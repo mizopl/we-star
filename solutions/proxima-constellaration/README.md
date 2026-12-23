@@ -10,21 +10,31 @@ Starting strictly from analytical/official seeds (`0` competitor boundaries used
 
 ## Limitations First
 
-- **Vacuum ideal-MHD only (`pressure = 0`, `0` coils):** Fixed-boundary vacuum `VMEC++` equilibria using magnetic-well (`W >= 0`) and flux-compression proxies; finite-beta stability, transport, and 3D coil synthesis (`CoilStellaration`, `arXiv:2611.12689`) are out of scope.
-- **Tight feasibility cushion on `simple_to_build`:** Our `#1` boundary (`0.7238196773`) sits at `feasibility = 0.009998005` (`1.995e-6` below `0.01`) and trades `-0.00859` on a denser `52 x 52` boundary-grid `L_grad_B` (`14.03491` vs. `14.04349` for our higher-margin control).
-- **Staircase discretization & `NFP = 2` ablation on `mhd_stable`:** At `n = 244` (`HV_2d = 291.2720`), the smooth trapezoid envelope is `292.5961 HV` (`1.3241 HV` discretization gap); restricting to `feasibility <= 0.0085` gives `290.5053 HV` (`225` pts from full pool; `290.4449` on the `244`-pt front). Restricting `NFP = 2` to `A <= 5.30` yields `290.5633 HV` (`+5.0626` vs. `sl8rv`), while strictly `NFP in {3, 4}` yields **`282.6733 HV`** (`-2.8273` vs. `sl8rv`, confirming the compact `NFP = 2` branch drives the margin over `285.50`).
-- **Cross-version `vmecpp` shift on compact `NFP = 2`:** Compact `NFP = 2` (`A >= 5.88`) fails on `vmecpp==0.4.11` unless reparameterized via pure-poloidal angle mapping ($\theta_{\mathrm{old}} = \theta_{\mathrm{new}} + 0.12\sin\theta_{\mathrm{new}}$, no toroidal coupling); even after reparameterization, `0.4.11` shifts `L_grad_B` by `-0.15..-0.51` below `0.9.5`. All `15` `NFP = 2` (and all `244` front) entries were verified directly on Linux `vmecpp==0.4.11`.
-- **Documented dead ends:** `50 / 59` pre-registered experiments missed strict targets, including `3` alternative `simple_to_build` basins (`NFP = 4` `10.92`, axis-pinned `NFP = 3` `13.284`, two-stage `NFP = 3` `14.29`), `0/14` toroidally-coupled `NFP = 2` convergences, and numerical dead ends (`ns = 51` adjoint cosine `0.56` vs. `ns = 99` QI; sparse LU `99%` dense). Details in [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md).
+- **Vacuum ideal-MHD only (`pressure = 0`, `0` coils):** Fixed-boundary vacuum `VMEC++` equilibria using magnetic-well (`W >= 0`) and flux-compression proxies; finite-beta stability, transport, and 3D coils (`CoilStellaration`, `arXiv:2611.12689`) are out of scope.
+- **Tight feasibility cushion on `simple_to_build`:** Our `#1` boundary (`0.7238196773`) sits at `feasibility = 0.009998005` (`1.995e-6` below `0.01`) and trades `-0.00859` on a `52 x 52` `L_grad_B` grid (`14.03491` vs. `14.04349` for our higher-margin control).
+- **Discretization & `NFP = 2` ablation (`mhd_stable`):** At `n = 244` (`HV_2d = 291.2720`), the smooth trapezoid envelope is `292.5961` (`1.3241` gap); `feas <= 0.0085` gives `290.5053` (`225` pool pts; `290.4449` on front). Capping `NFP = 2` at `A <= 5.30` yields `290.5633` (`+5.0626` vs. `sl8rv`), while `NFP in {3, 4}` alone yields **`282.6733`** (`-2.8273`, confirming compact `NFP = 2` drives the margin over `285.50`).
+- **Cross-version `vmecpp` shift on `NFP = 2`:** Compact `NFP = 2` (`A >= 5.88`) fails on `vmecpp==0.4.11` without pure-poloidal reparameterization ($\theta_{\mathrm{old}} = \theta_{\mathrm{new}} + 0.12\sin\theta_{\mathrm{new}}$, zero toroidal coupling); even after reparameterization, `0.4.11` shifts `L_grad_B` by `-0.15..-0.51` vs. `0.9.5`. All `15` `NFP = 2` (and all `244` front) entries were verified directly on Linux `vmecpp==0.4.11`.
+- **Documented dead ends:** `50 / 59` pre-registered experiments missed strict targets, including `3` alternative `simple_to_build` basins (`NFP = 4` `10.92`, axis-pinned `NFP = 3` `13.284`, two-stage `NFP = 3` `14.29`), `0/14` toroidally-coupled `NFP = 2` convergences, `ns = 51` adjoint cosine `0.56` vs. `ns = 99` QI, and `99%`-dense sparse LU. Details in [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md).
 
 ## In Plain Language
 
 Stellarators confine fusion plasma with 3D external coils, trading tokamak disruptions for a hard 3D shape-optimization problem: maximize coil-to-plasma clearance (**`L_grad_B`**) inside a **compact torus (low aspect ratio `A`)** while confining trapped particles (**quasi-isodynamicity `log10_qi`**, bounded **mirror ratio**) and preserving an MHD-stabilizing **vacuum magnetic well (`W >= 0`)**.
 
-Instead of black-box search over `130..550` Fourier harmonics, our pipeline differentiates implicitly through `VMEC++` (full equations in [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md); failure log & agentic lessons in [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md)):
-1. **Implicit Adjoint `VMEC++` + Pure-JAX Boozer (`engine_v2/vmec_adjoint.py`):** Batched transpose LU solves through the force Jacobian, with cold re-anchoring whenever warm-vs-cold `VMEC++` drift exceeds `0.025` in `L_grad_B`.
-2. **Piecewise-Linear Sobolev Epigraph LP + 1-Step Fletcher SOC (`mhd_epigraph_lp_v72.py`):** Scales each Fourier step by `minor_radius / min(1 + m^2 + n^2, 5.0)` for core modes (`m, |n| <= 3`), solves an 8-segment $H^1$ secant LP in `0.2s` (HiGHS), and bends curved `log10_qi`/`well` boundaries back to feasibility with one Fletcher SOC at `0` extra adjoints (`50%` rescue rate).
-3. **Multi-`NFP` Geometry (`NFP = 2, 3, 4`):** Pure-poloidal angle reparameterization unlocks compact `NFP = 2` (`A = 4.91..6.28`, below the `A = 5.708` public floor); co-helical $(R_{2,2}+\delta, Z_{2,2}-\delta)$ perturbations and uniform minor-radius scaling of $m \ge 1$ modes deepen `vacuum_well` across `141/141` `NFP = 3, 4` shifts at zero optimization steps.
-4. **Evaluator Diagnostics & Exact `K`-Subset DP (`tools/select_optimal_k_pareto.py`):** Documents `constellaration==0.2.6` silent `m == mpol` truncation, `vmecpp >= 0.9.5` parity flags (`lambda_precondition_checkerboard_terms = -1.0`, `backup_evaluated_state = False`), and an exact $O(K N^2)$ DP for `constellaration PR #228` (`constellaration-bench-v2` `K = 20`, `+2.18 HV` vs. uniform-in-`A`).
+Instead of black-box search over `130..550` Fourier harmonics, our pipeline differentiates implicitly through `VMEC++` (full spec in [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md); failure log & agentic lessons in [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md)):
+1. **Implicit Adjoint `VMEC++` + Pure-JAX Boozer (`engine_v2/vmec_adjoint.py`):** Batched transpose LU solves through the force Jacobian, with cold re-anchoring whenever warm-vs-cold drift exceeds `0.025` in `L_grad_B`.
+2. **Sobolev Epigraph LP + 1-Step Fletcher SOC (`mhd_epigraph_lp_v72.py`):** Scales harmonics by `a_0 / min(1 + m^2 + n^2, 5.0)` for core modes (`m, |n| <= 3`), solves an 8-segment $H^1$ secant LP in `0.2s` (HiGHS), and bends curved `log10_qi`/`well` boundaries back with one SOC at `0` extra adjoints (`50%` rescue).
+3. **Multi-`NFP` Geometry (`NFP = 2, 3, 4`):** Pure-poloidal reparameterization unlocks compact `NFP = 2` (`A = 4.91..6.28`, below the `A = 5.708` public floor); co-helical $(R_{2,2}+\delta, Z_{2,2}-\delta)$ and uniform $m \ge 1$ scaling deepen `vacuum_well` across `141/141` `NFP = 3, 4` shifts at zero PDE steps.
+4. **Diagnostics & Exact `K`-Subset DP (`tools/select_optimal_k_pareto.py`):** Documents `constellaration==0.2.6` silent `m == mpol` truncation, `vmecpp >= 0.9.5` parity flags (`lambda_precondition_checkerboard_terms = -1.0`, `backup_evaluated_state = False`), and exact $O(K N^2)$ DP for `PR #228` (`K = 20`, `+2.18 HV` vs. uniform-in-`A`).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig6_algorithm_loop_topology_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig6_algorithm_loop_topology_light.svg">
+    <img alt="Dual-loop optimization and verification architecture with measured timings" src="./assets/fig6_algorithm_loop_topology_light.svg" width="840">
+  </picture>
+  <br>
+  <em><b>Algorithm &amp; Compute Loop Topology</b> (<a href="./assets/fig6_algorithm_loop_topology_dark.svg">Dark</a> · <a href="./assets/fig6_algorithm_loop_topology_light.svg">Light</a>). Inner local step ~25-35 s (30-40 steps ~15-25 min/wave, 3-5 slots); outer Linux <code>vmecpp==0.4.11</code> verification ~8-15 min/wave feeding verified seeds back into geometric gap-filling operators.</em>
+</p>
 
 ## One-Command Verification
 
@@ -56,7 +66,7 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
     <img alt="Cold-start benchmark progression and exact O(K N^2) DP vs uniform-A subsampling" src="./assets/fig2_progression_and_dp20_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 2: Cold-Start Progression and Exact K-Subset DP</b> (<a href="./assets/fig2_progression_and_dp20_dark.svg">Dark</a> · <a href="./assets/fig2_progression_and_dp20_light.svg">Light</a>). Panel A compares both tracks against public baselines; Panel B shows exact <code>O(K N^2)</code> DP recovering <code>+2.18 HV</code> at <code>K = 20</code> over <code>constellaration PR #228</code> uniform-in-<code>A</code> subsampling.</em>
+  <em><b>Figure 2: Cold-Start Progression &amp; Exact K-Subset DP</b> (<a href="./assets/fig2_progression_and_dp20_dark.svg">Dark</a> · <a href="./assets/fig2_progression_and_dp20_light.svg">Light</a>). Panel A compares both tracks against public baselines; Panel B shows exact <code>O(K N^2)</code> DP recovering <code>+2.18 HV</code> at <code>K = 20</code> over <code>PR #228</code> uniform-in-<code>A</code> subsampling.</em>
 </p>
 
 <p align="center">
@@ -66,7 +76,7 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
     <img alt="Evaluator diagnostics and falsified simple_to_build escape basins" src="./assets/fig3_diagnostics_and_falsifications_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 3: Evaluator Diagnostics and Falsified Escape Basins</b> (<a href="./assets/fig3_diagnostics_and_falsifications_dark.svg">Dark</a> · <a href="./assets/fig3_diagnostics_and_falsifications_light.svg">Light</a>). Panel A: silent <code>m == mpol</code> truncation and <code>19/19</code> pure-poloidal <code>NFP = 2</code> convergences. Panel B: three alternative <code>simple_to_build</code> basins stalling below our cold-start optimum (<code>L_grad_B = 14.4764</code>).</em>
+  <em><b>Figure 3: Diagnostics &amp; Falsified Escape Basins</b> (<a href="./assets/fig3_diagnostics_and_falsifications_dark.svg">Dark</a> · <a href="./assets/fig3_diagnostics_and_falsifications_light.svg">Light</a>). Panel A: silent <code>m == mpol</code> truncation and <code>19/19</code> pure-poloidal <code>NFP = 2</code> convergences. Panel B: three alternative <code>simple_to_build</code> basins stalling below <code>L_grad_B = 14.4764</code>.</em>
 </p>
 
 ---
@@ -94,12 +104,12 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
 
 | Path | Role |
 | :--- | :--- |
-| [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md) | Clean-room algorithmic spec (equations, signs, piecewise-linear Sobolev LP, Fletcher SOC, poloidal reparameterization, DP) |
-| [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md) | Honest failure log (7 simulator/optimizer traps, dead ends, stopping rule) + 6 agentic workflow lessons |
+| [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md) | Clean-room spec (equations, signs, Sobolev LP, Fletcher SOC, poloidal reparam, DP) |
+| [`HOW_WE_BUILT_IT.md`](./HOW_WE_BUILT_IT.md) | Failure log (7 traps, dead ends, stopping rule) + 6 agentic workflow lessons |
 | [`engine_v2/`](./engine_v2/) & [`mhd_epigraph_lp_v72.py`](./mhd_epigraph_lp_v72.py) | Reference solver modules (requires Enzyme-AD `vmecpp>=0.9.5` build; standalone equations in `HOW_IT_WORKS.md`) |
 | [`verify_constellaration_oracle.py`](./verify_constellaration_oracle.py) | Standalone `constellaration==0.2.6` verifier, `0.4.11`-compat bridge, HF JSON schema check, `--crash-test` |
 | [`tools/select_optimal_k_pareto.py`](./tools/select_optimal_k_pareto.py) | Standalone exact $O(K N^2)$ `K`-subset DP selector + `PR #228` comparison |
-| [`results/`](./results/) & [`assets/`](./assets/) | Verified JSONs (`dp20_v2.json` is `v1` `list[str]`; wrap `{"boundary": ...}` for `v2`), 10 SVGs; [HF Parquet Dataset](https://huggingface.co/datasets/Mizopl/constellaration-coldstart-pareto) |
+| [`results/`](./results/) & [`assets/`](./assets/) | Verified JSONs (`dp20_v2.json` is `v1` `list[str]`; wrap `{"boundary": ...}` for `v2`), 12 SVGs; [HF Parquet Dataset](https://huggingface.co/datasets/Mizopl/constellaration-coldstart-pareto) |
 
 <details>
 <summary><b>Campaign Search Tree &amp; Workbench Topic Map (Figures 4 &amp; 5)</b></summary>
@@ -111,7 +121,7 @@ python3 tools/select_optimal_k_pareto.py --input results/mhd_stable_pareto_summa
     <img alt="Campaign search tree showing parallel optimization branches, compute halos, and dead ends" src="./assets/fig4_campaign_bet_tree_light.svg" width="840">
   </picture>
   <br>
-  <em><b>Figure 4: Campaign Search Tree &amp; Compute Halos</b> (<a href="./assets/fig4_campaign_bet_tree_dark.svg">Dark</a> · <a href="./assets/fig4_campaign_bet_tree_light.svg">Light</a>). Parallel optimization branches for <code>mhd_stable</code>, <code>simple_to_build</code>, and memory profiling; translucent halos show local + Colab compute effort, stepped paths trace milestones, and crosses (<code>x</code>) mark falsified dead ends.</em>
+  <em><b>Figure 4: Campaign Search Tree &amp; Compute Halos</b> (<a href="./assets/fig4_campaign_bet_tree_dark.svg">Dark</a> · <a href="./assets/fig4_campaign_bet_tree_light.svg">Light</a>). Parallel branches for <code>mhd_stable</code>, <code>simple_to_build</code>, and RAM profiling; translucent halos show local + Colab effort, stepped paths trace milestones, and <code>x</code> marks falsified dead ends.</em>
 </p>
 
 <p align="center">
