@@ -1,0 +1,604 @@
+{
+  "topology": {
+    "t0_utc": "2026-12-18T21:00Z",
+    "t_end_utc": "2026-12-22T23:48Z",
+    "span_hours": 98.8,
+    "totals": {
+      "local_run_dirs": 100,
+      "local_json_artifacts": 714,
+      "colab_0411_waves": 32,
+      "colab_0411_evals": 557,
+      "colab_early_gates": 6,
+      "logged_binary_trials": 59,
+      "logged_passes": 9,
+      "logged_misses": 50
+    },
+    "trunk_nodes": [
+      {
+        "h": 5.3,
+        "label": "R1-R3",
+        "sub": "211.6 HV",
+        "local_runs": 12,
+        "colab_evals": 0,
+        "kind": "milestone"
+      },
+      {
+        "h": 14.6,
+        "label": "m<=9 fix",
+        "sub": "0.709 S2B",
+        "local_runs": 9,
+        "colab_evals": 0,
+        "kind": "milestone"
+      },
+      {
+        "h": 36.6,
+        "label": "R8-R9",
+        "sub": "Linux gate",
+        "local_runs": 10,
+        "colab_evals": 15,
+        "kind": "gate"
+      },
+      {
+        "h": 43.4,
+        "label": "R15",
+        "sub": "224 HV",
+        "local_runs": 6,
+        "colab_evals": 0,
+        "kind": "milestone"
+      },
+      {
+        "h": 52.5,
+        "label": "R21",
+        "sub": "253 HV",
+        "local_runs": 15,
+        "colab_evals": 0,
+        "kind": "milestone"
+      },
+      {
+        "h": 62.5,
+        "label": "R25",
+        "sub": "0/11 NFP=2",
+        "local_runs": 8,
+        "colab_evals": 11,
+        "kind": "trap"
+      },
+      {
+        "h": 66.1,
+        "label": "R26-R27",
+        "sub": "l=0 266.8",
+        "local_runs": 7,
+        "colab_evals": 19,
+        "kind": "milestone"
+      },
+      {
+        "h": 76.5,
+        "label": "R40-R44",
+        "sub": "7 waves",
+        "local_runs": 10,
+        "colab_evals": 68,
+        "kind": "wave"
+      },
+      {
+        "h": 83.0,
+        "label": "R45-R48",
+        "sub": "7 waves",
+        "local_runs": 9,
+        "colab_evals": 71,
+        "kind": "wave"
+      },
+      {
+        "h": 88.8,
+        "label": "R49-R51",
+        "sub": ">285.5 #1",
+        "local_runs": 7,
+        "colab_evals": 178,
+        "kind": "milestone"
+      },
+      {
+        "h": 94.5,
+        "label": "R52-R55",
+        "sub": "7 waves",
+        "local_runs": 4,
+        "colab_evals": 156,
+        "kind": "wave"
+      },
+      {
+        "h": 98.8,
+        "label": "R56-R58",
+        "sub": "291.27 HV",
+        "local_runs": 3,
+        "colab_evals": 84,
+        "kind": "final"
+      }
+    ],
+    "side_branches": [
+      {
+        "id": "s2b",
+        "title": "simple_to_build Siege",
+        "detail": "9 trials -> Live HF #1/143 (0.723820)",
+        "h_fork": 51.0,
+        "h_end": 70.2,
+        "y_lane": 82.0,
+        "merge_h": null,
+        "status": "win",
+        "nodes": [
+          {
+            "h": 61.6,
+            "label": "HF #2",
+            "local_runs": 4,
+            "colab_evals": 5
+          },
+          {
+            "h": 70.2,
+            "label": "#1 0.7238",
+            "local_runs": 5,
+            "colab_evals": 10
+          }
+        ]
+      },
+      {
+        "id": "sym",
+        "title": "Algebraic & Gauge Symmetry",
+        "detail": "5 trials -> l=0 (19/19 NFP=2)",
+        "h_fork": 20.0,
+        "h_end": 28.0,
+        "y_lane": 218.0,
+        "merge_h": 65.5,
+        "merge_label": "l=0 transfer",
+        "status": "transfer",
+        "nodes": [
+          {
+            "h": 25.3,
+            "label": "0.4.11 l=0",
+            "local_runs": 5,
+            "colab_evals": 4
+          }
+        ]
+      },
+      {
+        "id": "hpc",
+        "title": "Engine-v2 HPC & mmap",
+        "detail": "4 trials -> 99.998% LU RAM cut (37s->22.5s)",
+        "h_fork": 33.0,
+        "h_end": 48.0,
+        "y_lane": 274.0,
+        "merge_h": 51.5,
+        "merge_label": "mmap transfer",
+        "status": "transfer",
+        "nodes": [
+          {
+            "h": 41.5,
+            "label": "mmap LU",
+            "local_runs": 6,
+            "colab_evals": 0
+          }
+        ]
+      },
+      {
+        "id": "desc",
+        "title": "DESC / GPU Exploration Wing",
+        "detail": "10 trials (0/10 pass; falsified dead end)",
+        "h_fork": 26.5,
+        "h_end": 49.7,
+        "y_lane": 330.0,
+        "merge_h": null,
+        "status": "falsified",
+        "nodes": [
+          {
+            "h": 34.0,
+            "label": "DESC L4",
+            "local_runs": 3,
+            "colab_evals": 12
+          },
+          {
+            "h": 49.7,
+            "label": "0/10 stop",
+            "local_runs": 2,
+            "colab_evals": 16
+          }
+        ]
+      }
+    ]
+  },
+  "branches": [
+    {
+      "slug": "proxima-constellaration",
+      "title": "1. mhd_stable Main Trunk (NFP = 2, 3, 4)",
+      "subtitle": "31 trials + 32 Linux 0.4.11 waves",
+      "wins": 5,
+      "losses": 26,
+      "trials": [
+        {
+          "ts": "2026-12-18T22:59",
+          "id": "L-PC-001",
+          "p": 0.65,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T02:16",
+          "id": "L-PC-002",
+          "p": 0.65,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-19T08:26",
+          "id": "L-PC-003",
+          "p": 0.45,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T11:38",
+          "id": "L-PC-004",
+          "p": 0.45,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-19T14:58",
+          "id": "L-PC-005",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T18:04",
+          "id": "L-PC-006",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T19:27",
+          "id": "L-PC-007",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T20:47",
+          "id": "L-PC-008",
+          "p": 0.4,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T01:10",
+          "id": "L-PC-009",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T09:36",
+          "id": "L-PC-010",
+          "p": 0.3,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T10:27",
+          "id": "L-PC-011",
+          "p": 0.3,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T11:42",
+          "id": "L-PC-012",
+          "p": 0.22,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T12:58",
+          "id": "L-PC-013",
+          "p": 0.27,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T14:16",
+          "id": "L-PC-014",
+          "p": 0.2,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T16:26",
+          "id": "L-PC-015",
+          "p": 0.22,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-20T17:12",
+          "id": "L-PC-016",
+          "p": 0.2,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T18:35",
+          "id": "L-PC-017",
+          "p": 0.24,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T20:46",
+          "id": "L-PC-018",
+          "p": 0.24,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T22:23",
+          "id": "L-PC-019",
+          "p": 0.26,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T23:36",
+          "id": "L-PC-020",
+          "p": 0.45,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T01:27",
+          "id": "L-PC-021",
+          "p": 0.48,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-21T02:30",
+          "id": "L-PC-022",
+          "p": 0.46,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T03:59",
+          "id": "L-PC-023",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T05:49",
+          "id": "L-PC-024",
+          "p": 0.52,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T07:02",
+          "id": "L-PC-025",
+          "p": 0.4,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T08:47",
+          "id": "L-PC-026",
+          "p": 0.42,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T10:29",
+          "id": "L-PC-027",
+          "p": 0.48,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T11:56",
+          "id": "L-PC-028",
+          "p": 0.46,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T13:23",
+          "id": "L-PC-029",
+          "p": 0.65,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T15:07",
+          "id": "L-PC-030",
+          "p": 0.62,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-21T16:09",
+          "id": "L-PC-031",
+          "p": 0.65,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "slug": "proxima-s2b-world1",
+      "title": "2. simple_to_build Siege (Live HF #1/143)",
+      "subtitle": "9 trials (0.723820)",
+      "wins": 3,
+      "losses": 6,
+      "trials": [
+        {
+          "ts": "2026-12-21T02:42",
+          "id": "L-PSW-001",
+          "p": 0.22,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T03:28",
+          "id": "L-PSW-002",
+          "p": 0.25,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T09:48",
+          "id": "L-PSW-003",
+          "p": 0.38,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T10:35",
+          "id": "L-PSW-004",
+          "p": 0.52,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-21T11:15",
+          "id": "L-PSW-005",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T11:51",
+          "id": "L-PSW-006",
+          "p": 0.42,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T13:09",
+          "id": "L-PSW-007",
+          "p": 0.65,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-21T14:52",
+          "id": "L-PSW-008",
+          "p": 0.65,
+          "y": 1
+        },
+        {
+          "ts": "2026-12-21T19:09",
+          "id": "L-PSW-009",
+          "p": 0.6,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "slug": "proxima-colab-desc-gpu",
+      "title": "3. DESC / GPU Exploration Wing",
+      "subtitle": "10 trials (0/10 pass; falsified)",
+      "wins": 0,
+      "losses": 10,
+      "trials": [
+        {
+          "ts": "2026-12-20T01:10",
+          "id": "L-PCDG-001",
+          "p": 0.45,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T11:07",
+          "id": "L-PCDG-002",
+          "p": 0.28,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T12:22",
+          "id": "L-PCDG-003",
+          "p": 0.18,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T13:40",
+          "id": "L-PCDG-004",
+          "p": 0.22,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T14:45",
+          "id": "L-PCDG-005",
+          "p": 0.25,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T16:07",
+          "id": "L-PCDG-006",
+          "p": 0.25,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T17:40",
+          "id": "L-PCDG-007",
+          "p": 0.22,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T19:16",
+          "id": "L-PCDG-008",
+          "p": 0.14,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T21:40",
+          "id": "L-PCDG-009",
+          "p": 0.28,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T22:44",
+          "id": "L-PCDG-010",
+          "p": 0.18,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "slug": "proxima-math-symmetries",
+      "title": "4. Algebraic & Gauge Symmetry Probes",
+      "subtitle": "5 trials (1/5 pass)",
+      "wins": 1,
+      "losses": 4,
+      "trials": [
+        {
+          "ts": "2026-12-19T21:45",
+          "id": "L-PMS-001",
+          "p": 0.4,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T21:45",
+          "id": "L-PMS-002",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T21:45",
+          "id": "L-PMS-003",
+          "p": 0.35,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T22:17",
+          "id": "L-PMS-004",
+          "p": 0.4,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-19T22:17",
+          "id": "L-PMS-005",
+          "p": 0.4,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "slug": "proxima-stack-turbo",
+      "title": "5. Engine-v2 HPC & Memory Architecture",
+      "subtitle": "4 trials (mmap 99.998% RAM cut)",
+      "wins": 0,
+      "losses": 4,
+      "trials": [
+        {
+          "ts": "2026-12-20T08:59",
+          "id": "L-PST-001",
+          "p": 0.65,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T09:58",
+          "id": "L-PST-002",
+          "p": 0.5,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T10:16",
+          "id": "L-PST-003",
+          "p": 0.25,
+          "y": 0
+        },
+        {
+          "ts": "2026-12-20T20:50",
+          "id": "L-PST-004",
+          "p": 0.45,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

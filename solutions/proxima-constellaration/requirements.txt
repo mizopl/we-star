@@ -1,0 +1,9 @@
+constellaration==0.2.6
+# Official Linux x86_64 benchmark judge uses vmecpp==0.4.11;
+# Enzyme-enabled vmecpp>=0.9.5 is required for engine_v2/ implicit-adjoint autodiff.
+vmecpp>=0.4.11
+booz-xform-jax>=0.5.3
+jax>=0.5.3
+scipy>=1.14.0
+numpy>=2.0.0,<2.3.0
+pydantic>=2.0.0
