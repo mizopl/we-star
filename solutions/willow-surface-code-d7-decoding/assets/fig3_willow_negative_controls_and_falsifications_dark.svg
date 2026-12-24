@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" width="780" height="410" font-family="'JetBrains Mono','SF Mono',Menlo,Monaco,Consolas,monospace">
   <rect width="780" height="410" fill="#0d1117"/>
   <text x="36" y="19" fill="#6e7681" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 · COMPLEMENTARITY, SATURATION &amp; DOCUMENTED FALSIFICATIONS</text>
-  <text x="744" y="19" fill="#6e7681" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ANTI-HYPE AUDIT · v2.0</text>
+  <text x="744" y="19" fill="#6e7681" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ABLATIONS &amp; NEGATIVE CONTROLS · v2.0</text>
   <text x="36" y="38" fill="#f4f4f5" font-family="'Cormorant Garamond','Georgia',serif" font-style="italic" font-size="16.0" font-weight="600">EBP ⊥ MWPM Orthogonality and Five Controlled Falsifications</text>
-  <text x="36" y="52" fill="#9ca3af" font-size="7.3">Left: EBP+MWPM fusion cuts -5,885 (Bayes) to -6,209 (Handoff) errs vs St6 then saturates near 1.600e-3. Right: 5 rejected models.</text>
+  <text x="36" y="52" fill="#9ca3af" font-size="7.3">Left: EBP+MWPM fusion cuts -5,885 (log-odds) to -6,209 (fallback) errs vs 36-matcher MWPM then saturates near 1.600e-3. Right: 5 rejected models.</text>
   <line x1="36" y1="60" x2="744" y2="60" stroke="#21262d" stroke-width="0.8"/>
   <rect x="36.0" y="72.0" width="344.0" height="304.0" rx="4" fill="#11161d" stroke="#30363d" stroke-width="0.85"/>
   <text x="48.0" y="89.0" fill="#f4f4f5" font-size="7.5" font-weight="700">A. EBP ⊥ MWPM ORTHOGONALITY &amp; ~1.600e-3 FLOOR</text>
@@ -21,28 +21,28 @@
   <text x="136.0" y="132.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Libra 100x</text>
   <rect x="142.0" y="125.0" width="140.9" height="10.0" fill="none" stroke="#9ca3af" stroke-width="0.95" stroke-dasharray="2.5,2"/>
   <text x="287.9" y="132.5" fill="#9ca3af" font-size="6.5">1.7113</text>
-  <text x="136.0" y="160.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Unsup. EBP 5-arm*</text>
+  <text x="136.0" y="160.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Unsup. 5-Cfg EBP*</text>
   <rect x="142.0" y="153.0" width="102.7" height="10.0" fill="#0d1117" stroke="#f4f4f5" stroke-width="1.15"/>
   <text x="249.7" y="160.5" fill="#9ca3af" font-size="6.5">1.6675</text>
-  <text x="136.0" y="188.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Stage 6 (MWPM)</text>
+  <text x="136.0" y="188.5" fill="#9ca3af" font-size="6.7" text-anchor="end">36-Matcher Neural</text>
   <rect x="142.0" y="181.0" width="99.6" height="10.0" fill="#6e7681" opacity="0.55"/>
   <text x="246.6" y="188.5" fill="#9ca3af" font-size="6.5">1.6640</text>
-  <text x="136.0" y="216.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Pure EBP (0 St6)</text>
+  <text x="136.0" y="216.5" fill="#9ca3af" font-size="6.7" text-anchor="end">Pure EBP (No MWPM)</text>
   <rect x="142.0" y="209.0" width="95.9" height="10.0" fill="#6e7681" opacity="0.55"/>
   <text x="242.9" y="216.5" fill="#9ca3af" font-size="6.5">1.6598</text>
-  <text x="136.0" y="244.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">St7 Bayes Fuse</text>
+  <text x="136.0" y="244.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">3-Cfg Log-Odds</text>
   <rect x="142.0" y="237.0" width="45.2" height="10.0" fill="#f4f4f5" opacity="0.88"/>
   <text x="192.2" y="244.5" fill="#f4f4f5" font-size="6.5" font-weight="700">1.6017</text>
-  <text x="136.0" y="272.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">St8 Bayes Fuse</text>
+  <text x="136.0" y="272.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">5-Cfg Log-Odds</text>
   <rect x="142.0" y="265.0" width="44.7" height="10.0" fill="#f4f4f5" opacity="0.88"/>
   <text x="191.7" y="272.5" fill="#f4f4f5" font-size="6.5" font-weight="700">1.6012</text>
-  <text x="136.0" y="300.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">St7 Handoff</text>
+  <text x="136.0" y="300.5" fill="#f4f4f5" font-size="6.7" font-weight="700" text-anchor="end">3-Cfg Fallback</text>
   <rect x="142.0" y="293.0" width="42.6" height="10.0" fill="#f4f4f5" opacity="0.88"/>
   <text x="189.6" y="300.5" fill="#f4f4f5" font-size="6.5" font-weight="700">1.5988</text>
   <rect x="48.0" y="336.0" width="320.0" height="30" rx="3" fill="#151b23" stroke="#21262d" stroke-width="0.8"/>
   <text x="56.0" y="348.0" fill="#f4f4f5" font-size="6.5" font-weight="700">Key finding:</text>
   <text x="101.0" y="348.0" fill="#9ca3af" font-size="6.4">Fusing EBP (1.660) + MWPM (1.664) drops -0.065e-3,</text>
-  <text x="56.0" y="360.0" fill="#9ca3af" font-size="6.4">then Stage 8 hits hard ~1.600e-3 ceiling (Δ = -0.0006e-3 vs St7).</text>
+  <text x="56.0" y="360.0" fill="#9ca3af" font-size="6.4">then 5-cfg fusion hits ~1.600e-3 floor (Δ = -0.0006e-3 vs 3-cfg).</text>
   <rect x="396.0" y="72.0" width="348.0" height="304.0" rx="4" fill="#11161d" stroke="#30363d" stroke-width="0.85"/>
   <text x="408.0" y="89.0" fill="#f4f4f5" font-size="7.5" font-weight="700">B. FIVE DOCUMENTED FALSIFICATIONS (REJECTED)</text>
   <text x="408.0" y="101.0" fill="#6e7681" font-size="6.4">Every negative control logged and kept out of promoted heads</text>
@@ -50,38 +50,38 @@
   <circle cx="420.0" cy="130.5" r="4.5" fill="none" stroke="#9ca3af" stroke-width="1.0"/>
   <line x1="417.2" y1="127.7" x2="422.8" y2="133.3" stroke="#f4f4f5" stroke-width="1.05"/>
   <line x1="417.2" y1="133.3" x2="422.8" y2="127.7" stroke="#f4f4f5" stroke-width="1.05"/>
-  <text x="430.0" y="129.5" fill="#f4f4f5" font-size="6.9" font-weight="700">1. WillowAQ2FE Transformer (1xT4)</text>
+  <text x="430.0" y="129.5" fill="#f4f4f5" font-size="6.9" font-weight="700">1. Raw-Syndrome Transformer (1x T4)</text>
   <text x="430.0" y="141.0" fill="#c9d1d9" font-size="6.5">21.97e-3 (r90 = 49.2% err)</text>
   <text x="430.0" y="152.0" fill="#6e7681" font-size="6.1">512k Stim DEM + 3 hw epochs -&gt; raw-syndrome compute wall</text>
   <rect x="408.0" y="166.0" width="324.0" height="43" rx="3" fill="#151b23" stroke="#30363d" stroke-width="0.8"/>
   <circle cx="420.0" cy="180.5" r="4.5" fill="none" stroke="#9ca3af" stroke-width="1.0"/>
   <line x1="417.2" y1="177.7" x2="422.8" y2="183.3" stroke="#f4f4f5" stroke-width="1.05"/>
   <line x1="417.2" y1="183.3" x2="422.8" y2="177.7" stroke="#f4f4f5" stroke-width="1.05"/>
-  <text x="430.0" y="179.5" fill="#f4f4f5" font-size="6.9" font-weight="700">2. Proposal-Free 3D BiAQ2PredPost</text>
+  <text x="430.0" y="179.5" fill="#f4f4f5" font-size="6.9" font-weight="700">2. Matching-Free 3D Neural Decoder</text>
   <text x="430.0" y="191.0" fill="#c9d1d9" font-size="6.5">10.41e-3 (logit decay 0.632^(r/5))</text>
-  <text x="430.0" y="202.0" fill="#6e7681" font-size="6.1">Local Pred/Post BCE converged, global parity collapsed</text>
+  <text x="430.0" y="202.0" fill="#6e7681" font-size="6.1">Local next-round BCE converged, global parity collapsed</text>
   <rect x="408.0" y="216.0" width="324.0" height="43" rx="3" fill="#151b23" stroke="#30363d" stroke-width="0.8"/>
   <circle cx="420.0" cy="230.5" r="4.5" fill="none" stroke="#9ca3af" stroke-width="1.0"/>
   <line x1="417.2" y1="227.7" x2="422.8" y2="233.3" stroke="#f4f4f5" stroke-width="1.05"/>
   <line x1="417.2" y1="233.3" x2="422.8" y2="227.7" stroke="#f4f4f5" stroke-width="1.05"/>
-  <text x="430.0" y="229.5" fill="#f4f4f5" font-size="6.9" font-weight="700">3. 1-Jet Sensitivity + Escape Feats</text>
+  <text x="430.0" y="229.5" fill="#f4f4f5" font-size="6.9" font-weight="700">3. 1st-Order Weight-Perturbation Feats</text>
   <text x="430.0" y="241.0" fill="#c9d1d9" font-size="6.5">1.6942 vs base 1.6900 (+0.0042)</text>
   <text x="430.0" y="252.0" fill="#6e7681" font-size="6.1">Tuning-slice gain reversed on 130k val &amp; shuffled control</text>
   <rect x="408.0" y="266.0" width="324.0" height="43" rx="3" fill="#151b23" stroke="#30363d" stroke-width="0.8"/>
   <circle cx="420.0" cy="280.5" r="4.5" fill="none" stroke="#9ca3af" stroke-width="1.0"/>
   <line x1="417.2" y1="277.7" x2="422.8" y2="283.3" stroke="#f4f4f5" stroke-width="1.05"/>
   <line x1="417.2" y1="283.3" x2="422.8" y2="277.7" stroke="#f4f4f5" stroke-width="1.05"/>
-  <text x="430.0" y="279.5" fill="#f4f4f5" font-size="6.9" font-weight="700">4. Phase-3 Binary PredPost Head</text>
-  <text x="430.0" y="291.0" fill="#c9d1d9" font-size="6.5">1.7042 vs 1.7033 (+66 errs F0)</text>
+  <text x="430.0" y="279.5" fill="#f4f4f5" font-size="6.9" font-weight="700">4. Aux. Next-Round Stabilizer Head</text>
+  <text x="430.0" y="291.0" fill="#c9d1d9" font-size="6.5">1.7042 vs 1.7033 (+66 errs, Fold 0)</text>
   <text x="430.0" y="302.0" fill="#6e7681" font-size="6.1">Auxiliary binary loss diluted rare decision boundary</text>
   <rect x="408.0" y="316.0" width="324.0" height="43" rx="3" fill="#151b23" stroke="#30363d" stroke-width="0.8"/>
   <circle cx="420.0" cy="330.5" r="4.5" fill="none" stroke="#9ca3af" stroke-width="1.0"/>
   <line x1="417.2" y1="327.7" x2="422.8" y2="333.3" stroke="#f4f4f5" stroke-width="1.05"/>
   <line x1="417.2" y1="333.3" x2="422.8" y2="327.7" stroke="#f4f4f5" stroke-width="1.05"/>
-  <text x="430.0" y="329.5" fill="#f4f4f5" font-size="6.9" font-weight="700">5. Dyadic 4D V-Cycle Coarsening</text>
-  <text x="430.0" y="341.0" fill="#c9d1d9" font-size="6.5">1.7181e-3 on X Even-Tune</text>
+  <text x="430.0" y="329.5" fill="#f4f4f5" font-size="6.9" font-weight="700">5. Multigrid Spacetime Coarsening</text>
+  <text x="430.0" y="341.0" fill="#c9d1d9" font-size="6.5">1.7181e-3 on X-basis Even fold</text>
   <text x="430.0" y="352.0" fill="#6e7681" font-size="6.1">Temporal coarsening blurred 1-round diagonal CZ hooks</text>
   <line x1="36" y1="388" x2="744" y2="388" stroke="#21262d" stroke-width="0.7"/>
-  <text x="36" y="401" fill="#6e7681" font-size="6.7">⊗ Blocked by blind validation or scaling ceiling · Zero leaked test labels; full logs in HISTORY_ABLATION.tsv.</text>
+  <text x="36" y="401" fill="#6e7681" font-size="6.4">⊗ Rejected by blind val or scaling ceiling · *Global scalars on 10% Even val (Fold 0 Odd untouched = 1.6686) · Full logs in HISTORY_ABLATION.tsv.</text>
   <text x="744" y="401" fill="#6e7681" font-size="6.7" text-anchor="end">mizopl/we-star · mono dark</text>
 </svg>

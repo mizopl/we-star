@@ -53,17 +53,17 @@ def render_fig1(dark: bool) -> str:
     W, H = 780, 440
 
     rows = [
-        ("Stage 1: PyMatching CorrMWPM (RL_OPT)", 2.2113, 0.0132, "0 labels", "base"),
-        ("Stage 2: + Acq5 & Stationary Spitz DEM", 2.1389, 0.0129, "0 labels", "base"),
-        ("Unmodified C++ Tesseract (36.2k sub.)", 1.7964, 0.0690, "0 labels", "base"),
+        ("PyMatching CorrMWPM (Static RL_OPT)", 2.2113, 0.0132, "0 labels", "base"),
+        ("+ 10k-Block Spitz Covariance DEM", 2.1389, 0.0129, "0 labels", "base"),
+        ("Tesseract A* Decoder (36.2k sub.)", 1.7964, 0.0690, "0 labels", "base"),
         ("Shipped Libra 100x (Google Anchor)", 1.7113, 0.0107, "0 labels · anchor", "anchor"),
-        ("Stage 4: M=36 ExactHyper + CZ |2>", 1.7093, 0.0107, "0 labels (v1.0.1)", "hollow"),
-        ("Stage 8: EBP M=1 Nishimori-Ridge", 1.6841, 0.0106, "Unsup. DEM* (-2,174)", "hollow"),
-        ("Stage 8: EBP 5-Arm tanh-Cons.", 1.6675, 0.0105, "Unsup. DEM* (-3,575)", "strong_hollow"),
-        ("Stage 6: M=36 SeamConv + Gallager-EM", 1.6640, 0.0105, "CV 3-seed (v1.0.1)", "mid"),
-        ("Stage 8: Pure EBP-Only Cal (0 St6)", 1.6598, 0.0105, "CV 3-seed (-4,283)", "mid"),
-        ("Stage 8: Bayes Fusion (EBP + St6)", 1.6012, 0.0102, "CV 3-seed (-10,085)", "hero"),
-        ("Stage 7: Fixed-Rule Handoff (co-res.)", 1.5988, 0.0102, "CV 3-seed (-10,409)", "hero"),
+        ("36-Matcher Free-Energy + Ancilla |2>", 1.7093, 0.0107, "0 labels", "hollow"),
+        ("EBP Single-Pass (Temp.+Timelike)", 1.6841, 0.0106, "Unsup. DEM* (-2,174)", "hollow"),
+        ("EBP 5-Config tanh-Margin Avg.", 1.6675, 0.0105, "Unsup. DEM* (-3,575)", "strong_hollow"),
+        ("36-Matcher Neural+EM (MWPM)", 1.6640, 0.0105, "CV 3-seed (-4,200)", "mid"),
+        ("Pure EBP Calibrated (No MWPM)", 1.6598, 0.0105, "CV 3-seed (-4,283)", "mid"),
+        ("Log-Odds Fusion (5-Cfg EBP+MWPM)", 1.6012, 0.0102, "CV 3-seed (-10,085)", "hero"),
+        ("Threshold Fallback (3-Cfg EBP->MWPM)", 1.5988, 0.0102, "CV 3-seed (-10,409)", "hero"),
         ("Ref: AlphaQubit 1 (Nature 2025, TPU)", 1.4300, 0.0300, "TPU 2e9 pretrain", "ref"),
     ]
 
@@ -81,8 +81,8 @@ def render_fig1(dark: bool) -> str:
         f'  <rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
         f'  <text x="36" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 SURFACE CODE · 1,300,000 SCORED SHOTS (STRICT 2-FOLD CV)</text>',
         f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ZENODO 13273331 · v2.0</text>',
-        f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">8-Stage Ablation Ladder: From Static Matching to EBP + MWPM Fusion</text>',
-        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Unsup.-DEM* EBP 5-arm (1.6675e-3) cuts -3,575 errs vs Libra; Stage 7/8 fusion reaches 1.5988-1.6012e-3 (39-40% of Libra-to-AQ1 gap).</text>',
+        f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">Ablation Ladder: Static Matching to Hypergraph EBP + MWPM Fusion</text>',
+        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Unsup.-DEM* 5-config EBP (1.6675e-3) cuts -3,575 errs vs Libra; EBP+MWPM fusion reaches 1.5988-1.6012e-3 (39-40% of Libra-to-AQ1 gap).</text>',
         f'  <line x1="36" y1="60" x2="{W - 36}" y2="60" stroke="{c["rule"]}" stroke-width="0.8"/>',
     ]
 
@@ -148,7 +148,7 @@ def render_fig1(dark: bool) -> str:
 
     # Legend + footer
     lines.append(f'  <line x1="36" y1="{H - 22}" x2="{W - 36}" y2="{H - 22}" stroke="{c["rule"]}" stroke-width="0.7"/>')
-    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.5">◎ Stage 7/8 fusion · ○ Unsup. DEM (*global scalars on {{8}} mod 10; F0 Odd untouched=1.5986/1.6686) · □ Libra · ◇ AlphaQubit 1.</text>')
+    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.3">◎ EBP+MWPM fusion · ○ Unsup. DEM (*scalars on 10% Even val; Fold 0 Odd: fusion=1.5986, 5-cfg EBP=1.6686) · □ Libra · ◇ AlphaQubit 1.</text>')
     lines.append(f'  <text x="{W - 36}" y="{H - 9}" fill="{c["muted"]}" font-size="6.7" text-anchor="end">mizopl/we-star · mono {theme}</text>')
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
@@ -164,9 +164,9 @@ def render_fig3(dark: bool) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="\'JetBrains Mono\',\'SF Mono\',Menlo,Monaco,Consolas,monospace">',
         f'  <rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
         f'  <text x="36" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 · COMPLEMENTARITY, SATURATION &amp; DOCUMENTED FALSIFICATIONS</text>',
-        f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ANTI-HYPE AUDIT · v2.0</text>',
+        f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ABLATIONS &amp; NEGATIVE CONTROLS · v2.0</text>',
         f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">EBP ⊥ MWPM Orthogonality and Five Controlled Falsifications</text>',
-        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Left: EBP+MWPM fusion cuts -5,885 (Bayes) to -6,209 (Handoff) errs vs St6 then saturates near 1.600e-3. Right: 5 rejected models.</text>',
+        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Left: EBP+MWPM fusion cuts -5,885 (log-odds) to -6,209 (fallback) errs vs 36-matcher MWPM then saturates near 1.600e-3. Right: 5 rejected models.</text>',
         f'  <line x1="36" y1="60" x2="{W - 36}" y2="60" stroke="{c["rule"]}" stroke-width="0.8"/>',
     ]
 
@@ -178,12 +178,12 @@ def render_fig3(dark: bool) -> str:
 
     bars_a = [
         ("Libra 100x", 1.7113, "anchor", "218,634 errs"),
-        ("Unsup. EBP 5-arm*", 1.6675, "hollow", "-3,575 vs Libra"),
-        ("Stage 6 (MWPM)", 1.6640, "mid", "-4,200 vs Libra"),
-        ("Pure EBP (0 St6)", 1.6598, "mid", "beats St6 solo"),
-        ("St7 Bayes Fuse", 1.6017, "hero", "-9,928 vs Libra"),
-        ("St8 Bayes Fuse", 1.6012, "hero", "-10,085 (flat)"),
-        ("St7 Handoff", 1.5988, "hero", "-10,409 (Z=1.444)"),
+        ("Unsup. 5-Cfg EBP*", 1.6675, "hollow", "-3,575 vs Libra"),
+        ("36-Matcher Neural", 1.6640, "mid", "-4,200 vs Libra"),
+        ("Pure EBP (No MWPM)", 1.6598, "mid", "beats MWPM solo"),
+        ("3-Cfg Log-Odds", 1.6017, "hero", "-9,928 vs Libra"),
+        ("5-Cfg Log-Odds", 1.6012, "hero", "-10,085 (flat)"),
+        ("3-Cfg Fallback", 1.5988, "hero", "-10,409 (Z=1.444)"),
     ]
     ax0, ax1 = px1 + 106.0, px1 + 272.0
     amin, amax = 1.55, 1.74
@@ -218,7 +218,7 @@ def render_fig3(dark: bool) -> str:
     lines.append(f'  <rect x="{px1 + 12}" y="{py1 + 264}" width="{pw1 - 24}" height="30" rx="3" fill="{c["box"]}" stroke="{c["rule"]}" stroke-width="0.8"/>')
     lines.append(f'  <text x="{px1 + 20}" y="{py1 + 276}" fill="{c["ink"]}" font-size="6.5" font-weight="700">Key finding:</text>')
     lines.append(f'  <text x="{px1 + 65}" y="{py1 + 276}" fill="{c["soft"]}" font-size="6.4">Fusing EBP (1.660) + MWPM (1.664) drops -0.065e-3,</text>')
-    lines.append(f'  <text x="{px1 + 20}" y="{py1 + 288}" fill="{c["soft"]}" font-size="6.4">then Stage 8 hits hard ~1.600e-3 ceiling (Δ = -0.0006e-3 vs St7).</text>')
+    lines.append(f'  <text x="{px1 + 20}" y="{py1 + 288}" fill="{c["soft"]}" font-size="6.4">then 5-cfg fusion hits ~1.600e-3 floor (Δ = -0.0006e-3 vs 3-cfg).</text>')
 
     # === PANEL B (Right): 5 Controlled Falsifications ===
     px2, py2, pw2, ph2 = 396.0, 72.0, 348.0, 304.0
@@ -227,11 +227,11 @@ def render_fig3(dark: bool) -> str:
     lines.append(f'  <text x="{px2 + 12}" y="{py2 + 29}" fill="{c["muted"]}" font-size="6.4">Every negative control logged and kept out of promoted heads</text>')
 
     fals = [
-        ("1. WillowAQ2FE Transformer (1xT4)", "21.97e-3 (r90 = 49.2% err)", "512k Stim DEM + 3 hw epochs -> raw-syndrome compute wall"),
-        ("2. Proposal-Free 3D BiAQ2PredPost", "10.41e-3 (logit decay 0.632^(r/5))", "Local Pred/Post BCE converged, global parity collapsed"),
-        ("3. 1-Jet Sensitivity + Escape Feats", "1.6942 vs base 1.6900 (+0.0042)", "Tuning-slice gain reversed on 130k val & shuffled control"),
-        ("4. Phase-3 Binary PredPost Head", "1.7042 vs 1.7033 (+66 errs F0)", "Auxiliary binary loss diluted rare decision boundary"),
-        ("5. Dyadic 4D V-Cycle Coarsening", "1.7181e-3 on X Even-Tune", "Temporal coarsening blurred 1-round diagonal CZ hooks"),
+        ("1. Raw-Syndrome Transformer (1x T4)", "21.97e-3 (r90 = 49.2% err)", "512k Stim DEM + 3 hw epochs -> raw-syndrome compute wall"),
+        ("2. Matching-Free 3D Neural Decoder", "10.41e-3 (logit decay 0.632^(r/5))", "Local next-round BCE converged, global parity collapsed"),
+        ("3. 1st-Order Weight-Perturbation Feats", "1.6942 vs base 1.6900 (+0.0042)", "Tuning-slice gain reversed on 130k val & shuffled control"),
+        ("4. Aux. Next-Round Stabilizer Head", "1.7042 vs 1.7033 (+66 errs, Fold 0)", "Auxiliary binary loss diluted rare decision boundary"),
+        ("5. Multigrid Spacetime Coarsening", "1.7181e-3 on X-basis Even fold", "Temporal coarsening blurred 1-round diagonal CZ hooks"),
     ]
 
     for i, (title, stat, detail) in enumerate(fals):
@@ -247,7 +247,7 @@ def render_fig3(dark: bool) -> str:
         lines.append(f'  <text x="{px2 + 34}" y="{y + 36.0:.1f}" fill="{c["muted"]}" font-size="6.1">{esc(detail)}</text>')
 
     lines.append(f'  <line x1="36" y1="{H - 22}" x2="{W - 36}" y2="{H - 22}" stroke="{c["rule"]}" stroke-width="0.7"/>')
-    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.7">⊗ Blocked by blind validation or scaling ceiling · Zero leaked test labels; full logs in HISTORY_ABLATION.tsv.</text>')
+    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.4">⊗ Rejected by blind val or scaling ceiling · *Global scalars on 10% Even val (Fold 0 Odd untouched = 1.6686) · Full logs in HISTORY_ABLATION.tsv.</text>')
     lines.append(f'  <text x="{W - 36}" y="{H - 9}" fill="{c["muted"]}" font-size="6.7" text-anchor="end">mizopl/we-star · mono {theme}</text>')
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
