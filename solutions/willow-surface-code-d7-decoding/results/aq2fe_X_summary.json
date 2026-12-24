@@ -1,0 +1,41 @@
+{
+  "args": {
+    "bundle_dir": "/content/d7_bundle",
+    "mode": "fold",
+    "fold": 0,
+    "basis": "X",
+    "dim": 192,
+    "layers": 4,
+    "heads": 6,
+    "stage_a_steps": 2000,
+    "stage_a_bs": 256,
+    "stage_b_epochs": 3,
+    "stage_b_bs": 64,
+    "rounds": "10,13,30,50,70,90",
+    "out_json": "/content/aq2fe_X_summary.json",
+    "save_ckpt": "/content/aq2fe_X_ckpt.pt",
+    "input_urls": "",
+    "signed_urls": "/content/signed_urls.json",
+    "key_prefix": "aq2fe_X",
+    "grad_accum_long": true
+  },
+  "amp_dtype": "torch.float16",
+  "stage_a_zeroshot_eps": 0.02342450414382291,
+  "stage_a_zeroshot_errs": [
+    4361,
+    9379,
+    11429,
+    12004,
+    12208
+  ],
+  "stage_b_best_va_eps": 0.02172465112947919,
+  "stage_b_ev_eps": 0.021973745604427664,
+  "stage_b_ev_errs": [
+    3947,
+    9001,
+    11058,
+    11996,
+    12309
+  ],
+  "stage_b_ev_tot": 48311
+}

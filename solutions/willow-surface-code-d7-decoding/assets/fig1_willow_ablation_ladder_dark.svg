@@ -1,116 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 640" width="1232" height="640">
-  <rect width="1232" height="640" fill="#0d1117"/>
-
-  <text x="56" y="54" font-family="'Cormorant Garamond', 'Georgia', serif" font-style="italic" font-size="27" fill="#f4f4f5">Willow d=7 Surface-Code Decoding: 6-Stage Ablation Ladder</text>
-  <text x="56" y="79" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" letter-spacing="0.04em" fill="#8b949e">WEIGHTED WLS LOGICAL ERROR PER CYCLE (1,300,000 SCORED SHOTS, ZENODO 13273331) | LOWER IS BETTER</text>
-  <line x1="401.1" y1="130" x2="401.1" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="401.1" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.4</text>
-  <line x1="454.9" y1="130" x2="454.9" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="454.9" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.5</text>
-  <line x1="508.7" y1="130" x2="508.7" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="508.7" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.6</text>
-  <line x1="562.5" y1="130" x2="562.5" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="562.5" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.7</text>
-  <line x1="616.3" y1="130" x2="616.3" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="616.3" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.8</text>
-  <line x1="670.1" y1="130" x2="670.1" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="670.1" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">1.9</text>
-  <line x1="724.0" y1="130" x2="724.0" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="724.0" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">2.0</text>
-  <line x1="777.8" y1="130" x2="777.8" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="777.8" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">2.1</text>
-  <line x1="831.6" y1="130" x2="831.6" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="831.6" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">2.2</text>
-  <line x1="885.4" y1="130" x2="885.4" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="885.4" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">2.3</text>
-  <line x1="939.2" y1="130" x2="939.2" y2="562" stroke="#21262d" stroke-width="1"/>
-  <text x="939.2" y="582" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#8b949e">2.4</text>
-  <text x="654.0" y="604" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" letter-spacing="0.05em" fill="#a1a1aa">WEIGHTED LOGICAL ERROR PER CYCLE  eps_7 (x 10^-3)</text>
-  <line x1="417.2" y1="106" x2="417.2" y2="564" stroke="#fda4af" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.85"/>
-  <text x="423.2" y="116" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#fda4af">AlphaQubit 1 (1.43 +- 0.03, Nature 2025)</text>
-  <line x1="568.6" y1="122" x2="568.6" y2="564" stroke="#e5b84b" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85"/>
-  <text x="574.6" y="132" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#e5b84b">Shipped Libra (1.7113)</text>
-  <text x="344" y="160" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">PyMatching CorrMWPM (SI1000)</text>
-  <line x1="358" y1="156" x2="904.1" y2="156" stroke="#a1a1aa" stroke-width="1.4" opacity="0.55"/>
-  <line x1="896.7" y1="156" x2="911.6" y2="156" stroke="#a1a1aa" stroke-width="2.2"/>
-  <line x1="896.7" y1="152" x2="896.7" y2="160" stroke="#a1a1aa" stroke-width="1.3"/>
-  <line x1="911.6" y1="152" x2="911.6" y2="160" stroke="#a1a1aa" stroke-width="1.3"/>
-  <circle cx="904.1" cy="156" r="3.8" fill="#a1a1aa"/>
-  <text x="964" y="160" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">2.3348</text>
-  <text x="1022" y="160" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">1 matcher | 0 labels</text>
-  <text x="344" y="203" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">Stage 1: PyMatching CorrMWPM (RL_OPT)</text>
-  <line x1="358" y1="199" x2="837.7" y2="199" stroke="#a1a1aa" stroke-width="1.4" opacity="0.55"/>
-  <line x1="830.6" y1="199" x2="844.8" y2="199" stroke="#a1a1aa" stroke-width="2.2"/>
-  <line x1="830.6" y1="195" x2="830.6" y2="203" stroke="#a1a1aa" stroke-width="1.3"/>
-  <line x1="844.8" y1="195" x2="844.8" y2="203" stroke="#a1a1aa" stroke-width="1.3"/>
-  <circle cx="837.7" cy="199" r="3.8" fill="#a1a1aa"/>
-  <text x="964" y="203" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">2.2113</text>
-  <text x="1022" y="203" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">1 matcher | 0 labels</text>
-  <text x="344" y="246" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#a1a1aa">Stage 2: + Acq5 &amp; Stationary Spitz DEM</text>
-  <line x1="358" y1="242" x2="798.7" y2="242" stroke="#93c5fd" stroke-width="1.4" opacity="0.55"/>
-  <line x1="791.8" y1="242" x2="805.7" y2="242" stroke="#93c5fd" stroke-width="2.2"/>
-  <line x1="791.8" y1="238" x2="791.8" y2="246" stroke="#93c5fd" stroke-width="1.3"/>
-  <line x1="805.7" y1="238" x2="805.7" y2="246" stroke="#93c5fd" stroke-width="1.3"/>
-  <circle cx="798.7" cy="242" r="3.8" fill="#93c5fd"/>
-  <text x="964" y="246" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#93c5fd">2.1389</text>
-  <text x="1022" y="246" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">-6,114 errs | 0 labels</text>
-  <text x="344" y="289" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">Unmodified C++ Tesseract (36.2k sub.)</text>
-  <line x1="358" y1="285" x2="614.4" y2="285" stroke="#a1a1aa" stroke-width="1.4" opacity="0.55"/>
-  <line x1="577.3" y1="285" x2="651.5" y2="285" stroke="#a1a1aa" stroke-width="2.2"/>
-  <line x1="577.3" y1="281" x2="577.3" y2="289" stroke="#a1a1aa" stroke-width="1.3"/>
-  <line x1="651.5" y1="281" x2="651.5" y2="289" stroke="#a1a1aa" stroke-width="1.3"/>
-  <circle cx="614.4" cy="285" r="3.8" fill="#a1a1aa"/>
-  <text x="964" y="289" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="400" fill="#a1a1aa">1.7964</text>
-  <text x="1022" y="289" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">26 runs | RL_OPT prior</text>
-  <text x="344" y="332" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#a1a1aa">Prior-Only 3-Seed (r13-only, 0 scored fit)</text>
-  <line x1="358" y1="328" x2="575.0" y2="328" stroke="#93c5fd" stroke-width="1.4" opacity="0.55"/>
-  <line x1="569.3" y1="328" x2="580.8" y2="328" stroke="#93c5fd" stroke-width="2.2"/>
-  <line x1="569.3" y1="324" x2="569.3" y2="332" stroke="#93c5fd" stroke-width="1.3"/>
-  <line x1="580.8" y1="324" x2="580.8" y2="332" stroke="#93c5fd" stroke-width="1.3"/>
-  <circle cx="575.0" cy="328" r="3.8" fill="#93c5fd"/>
-  <text x="964" y="332" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#93c5fd">1.7233</text>
-  <text x="1022" y="332" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">beats Libra on X (1.8498)</text>
-  <rect x="46" y="355" width="1140" height="32" rx="4" fill="#2c220c" opacity="0.55"/>
-  <text x="344" y="375" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="600" fill="#f4f4f5">Shipped Libra 100x (Google Anchor)</text>
-  <line x1="358" y1="371" x2="568.6" y2="371" stroke="#e5b84b" stroke-width="1.4" opacity="0.55"/>
-  <line x1="562.8" y1="371" x2="574.3" y2="371" stroke="#e5b84b" stroke-width="2.2"/>
-  <line x1="562.8" y1="367" x2="562.8" y2="375" stroke="#e5b84b" stroke-width="1.3"/>
-  <line x1="574.3" y1="367" x2="574.3" y2="375" stroke="#e5b84b" stroke-width="1.3"/>
-  <circle cx="568.6" cy="371" r="3.8" fill="#e5b84b"/>
-  <text x="964" y="375" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="600" fill="#e5b84b">1.7113</text>
-  <text x="1022" y="375" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">100x | 218,634 errs</text>
-  <text x="344" y="418" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#a1a1aa">Stage 3: + M=36 ExactHyper Free Energy</text>
-  <line x1="358" y1="414" x2="568.3" y2="414" stroke="#6ee7b7" stroke-width="1.4" opacity="0.55"/>
-  <line x1="562.5" y1="414" x2="574.0" y2="414" stroke="#6ee7b7" stroke-width="2.2"/>
-  <line x1="562.5" y1="410" x2="562.5" y2="418" stroke="#6ee7b7" stroke-width="1.3"/>
-  <line x1="574.0" y1="410" x2="574.0" y2="418" stroke="#6ee7b7" stroke-width="1.3"/>
-  <circle cx="568.3" cy="414" r="3.8" fill="#6ee7b7"/>
-  <text x="964" y="418" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#6ee7b7">1.7107</text>
-  <text x="1022" y="418" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">0 labels | matches Libra</text>
-  <text x="344" y="461" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#a1a1aa">Stage 4: + Non-Concurrent CZ |2&gt; &amp; Ancilla</text>
-  <line x1="358" y1="457" x2="567.5" y2="457" stroke="#6ee7b7" stroke-width="1.4" opacity="0.55"/>
-  <line x1="561.8" y1="457" x2="573.3" y2="457" stroke="#6ee7b7" stroke-width="2.2"/>
-  <line x1="561.8" y1="453" x2="561.8" y2="461" stroke="#6ee7b7" stroke-width="1.3"/>
-  <line x1="573.3" y1="453" x2="573.3" y2="461" stroke="#6ee7b7" stroke-width="1.3"/>
-  <circle cx="567.5" cy="457" r="3.8" fill="#6ee7b7"/>
-  <text x="964" y="461" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#6ee7b7">1.7093</text>
-  <text x="1022" y="461" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">0 labels | 218,698 errs</text>
-  <text x="344" y="504" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#a1a1aa">Stage 5: + 3-Seed SeamConv &amp; Gallager-EM</text>
-  <line x1="358" y1="500" x2="543.3" y2="500" stroke="#6ee7b7" stroke-width="1.4" opacity="0.55"/>
-  <line x1="537.6" y1="500" x2="548.9" y2="500" stroke="#6ee7b7" stroke-width="2.2"/>
-  <line x1="537.6" y1="496" x2="537.6" y2="504" stroke="#6ee7b7" stroke-width="1.3"/>
-  <line x1="548.9" y1="496" x2="548.9" y2="504" stroke="#6ee7b7" stroke-width="1.3"/>
-  <circle cx="543.3" cy="500" r="3.8" fill="#6ee7b7"/>
-  <text x="964" y="504" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="500" fill="#6ee7b7">1.6643</text>
-  <text x="1022" y="504" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">-4,020 errs | no ancilla</text>
-  <rect x="46" y="526" width="1140" height="34" rx="4" fill="#132f28" opacity="0.65"/>
-  <text x="344" y="547" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="700" fill="#f4f4f5">Stage 6: Full 3-Seed Ensemble (Even/Odd CV)</text>
-  <line x1="358" y1="543" x2="543.1" y2="543" stroke="#6ee7b7" stroke-width="2.4" opacity="0.9"/>
-  <line x1="537.5" y1="543" x2="548.8" y2="543" stroke="#6ee7b7" stroke-width="2.2"/>
-  <line x1="537.5" y1="539" x2="537.5" y2="547" stroke="#6ee7b7" stroke-width="1.3"/>
-  <line x1="548.8" y1="539" x2="548.8" y2="547" stroke="#6ee7b7" stroke-width="1.3"/>
-  <circle cx="543.1" cy="543" r="5.0" fill="#6ee7b7"/>
-  <text x="964" y="547" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.2" font-weight="700" fill="#6ee7b7">1.6640</text>
-  <text x="1022" y="547" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.0" fill="#8b949e">-4,200 errs (~10 sigma)</text>
-  <text x="56" y="622" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#8b949e">Honest boundary: Stage 6 cuts -4,200 errors vs Shipped Libra (paired 95% CI [-0.0564, -0.0376]e-3), remaining +0.234e-3 above AlphaQubit 1 (1.43 +- 0.03).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" font-family="'JetBrains Mono','SF Mono',Menlo,Monaco,Consolas,monospace">
+  <rect width="780" height="440" fill="#0d1117"/>
+  <text x="36" y="19" fill="#6e7681" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 SURFACE CODE · 1,300,000 SCORED SHOTS (STRICT 2-FOLD CV)</text>
+  <text x="744" y="19" fill="#6e7681" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ZENODO 13273331 · v2.0</text>
+  <text x="36" y="38" fill="#f4f4f5" font-family="'Cormorant Garamond','Georgia',serif" font-style="italic" font-size="16.0" font-weight="600">8-Stage Ablation Ladder: From Static Matching to EBP + MWPM Fusion</text>
+  <text x="36" y="52" fill="#9ca3af" font-size="7.3">0-label EBP 5-arm (1.6675e-3) beats 100x Libra (-3,575 errs); Stage 7/8 fusion reaches 1.5988-1.6012e-3 (~40% of Libra-to-AQ1 gap).</text>
+  <line x1="36" y1="60" x2="744" y2="60" stroke="#21262d" stroke-width="0.8"/>
+  <line x1="267.5" y1="74" x2="267.5" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="267.5" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.40</text>
+  <line x1="306.4" y1="74" x2="306.4" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="306.4" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.50</text>
+  <line x1="345.4" y1="74" x2="345.4" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="345.4" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.60</text>
+  <line x1="384.3" y1="74" x2="384.3" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="384.3" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.70</text>
+  <line x1="423.3" y1="74" x2="423.3" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="423.3" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.80</text>
+  <line x1="462.2" y1="74" x2="462.2" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="462.2" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">1.90</text>
+  <line x1="501.2" y1="74" x2="501.2" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="501.2" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">2.00</text>
+  <line x1="540.1" y1="74" x2="540.1" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="540.1" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">2.10</text>
+  <line x1="579.1" y1="74" x2="579.1" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="579.1" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">2.20</text>
+  <line x1="618.0" y1="74" x2="618.0" y2="390.0" stroke="#1c2128" stroke-width="0.7"/>
+  <text x="618.0" y="403.0" fill="#6e7681" font-size="6.8" text-anchor="middle">2.30</text>
+  <line x1="388.7" y1="72" x2="388.7" y2="390.0" stroke="#9ca3af" stroke-width="0.9" stroke-dasharray="3,2.5"/>
+  <text x="388.7" y="70" fill="#9ca3af" font-size="6.3" text-anchor="middle">Libra 1.711</text>
+  <line x1="279.2" y1="72" x2="279.2" y2="390.0" stroke="#6e7681" stroke-width="0.85" stroke-dasharray="2,2.5"/>
+  <text x="279.2" y="70" fill="#6e7681" font-size="6.3" text-anchor="middle">AQ1 1.43</text>
+  <line x1="248.0" y1="390.0" x2="618.0" y2="390.0" stroke="#30363d" stroke-width="0.9"/>
+  <text x="433.0" y="416.0" fill="#9ca3af" font-size="7.2" text-anchor="middle">Weighted WLS logical error per cycle ε_7 (× 10⁻³, 95% CI bars; lower is better)</text>
+  <text x="238.0" y="90.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 1: PyMatching CorrMWPM (RL_OPT)</text>
+  <line x1="578.3" y1="88.0" x2="588.6" y2="88.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="578.3" y1="85.0" x2="578.3" y2="91.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="588.6" y1="85.0" x2="588.6" y2="91.0" stroke="#6e7681" stroke-width="0.9"/>
+  <circle cx="583.5" cy="88.0" r="3.1" fill="#6e7681"/>
+  <text x="628.0" y="90.5" fill="#9ca3af" font-size="7.1">2.2113</text>
+  <text x="666.0" y="90.5" fill="#6e7681" font-size="6.4">0 labels</text>
+  <rect x="36" y="103.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="116.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 2: + Acq5 &amp; Stationary Spitz DEM</text>
+  <line x1="550.2" y1="114.0" x2="560.3" y2="114.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="550.2" y1="111.0" x2="550.2" y2="117.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="560.3" y1="111.0" x2="560.3" y2="117.0" stroke="#6e7681" stroke-width="0.9"/>
+  <circle cx="555.3" cy="114.0" r="3.1" fill="#6e7681"/>
+  <text x="628.0" y="116.5" fill="#9ca3af" font-size="7.1">2.1389</text>
+  <text x="666.0" y="116.5" fill="#6e7681" font-size="6.4">0 labels</text>
+  <text x="238.0" y="142.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Unmodified C++ Tesseract (36.2k sub.)</text>
+  <line x1="395.0" y1="140.0" x2="448.7" y2="140.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="395.0" y1="137.0" x2="395.0" y2="143.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="448.7" y1="137.0" x2="448.7" y2="143.0" stroke="#6e7681" stroke-width="0.9"/>
+  <circle cx="421.9" cy="140.0" r="3.1" fill="#6e7681"/>
+  <text x="628.0" y="142.5" fill="#9ca3af" font-size="7.1">1.7964</text>
+  <text x="666.0" y="142.5" fill="#6e7681" font-size="6.4">0 labels</text>
+  <rect x="36" y="155.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="168.5" fill="#f4f4f5" font-size="7.1" font-weight="700" text-anchor="end">Shipped Libra 100x (Google Anchor)</text>
+  <line x1="384.5" y1="166.0" x2="392.9" y2="166.0" stroke="#c9d1d9" stroke-width="1.0"/>
+  <line x1="384.5" y1="163.0" x2="384.5" y2="169.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <line x1="392.9" y1="163.0" x2="392.9" y2="169.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <rect x="385.4" y="162.7" width="6.6" height="6.6" fill="#0d1117" stroke="#f4f4f5" stroke-width="1.25"/>
+  <text x="628.0" y="168.5" fill="#f4f4f5" font-size="7.1" font-weight="700">1.7113</text>
+  <text x="666.0" y="168.5" fill="#6e7681" font-size="6.4">0 labels · anchor</text>
+  <text x="238.0" y="194.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 4: M=36 ExactHyper + CZ |2&gt;</text>
+  <line x1="383.8" y1="192.0" x2="392.1" y2="192.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="383.8" y1="189.0" x2="383.8" y2="195.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="392.1" y1="189.0" x2="392.1" y2="195.0" stroke="#6e7681" stroke-width="0.9"/>
+  <circle cx="387.9" cy="192.0" r="3.6" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.15"/>
+  <text x="628.0" y="194.5" fill="#9ca3af" font-size="7.1">1.7093</text>
+  <text x="666.0" y="194.5" fill="#6e7681" font-size="6.4">0 labels (v1.0.1)</text>
+  <rect x="36" y="207.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="220.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 8: EBP M=1 Nishimori-Ridge</text>
+  <line x1="374.0" y1="218.0" x2="382.3" y2="218.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="374.0" y1="215.0" x2="374.0" y2="221.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="382.3" y1="215.0" x2="382.3" y2="221.0" stroke="#6e7681" stroke-width="0.9"/>
+  <circle cx="378.1" cy="218.0" r="3.6" fill="#0d1117" stroke="#c9d1d9" stroke-width="1.15"/>
+  <text x="628.0" y="220.5" fill="#9ca3af" font-size="7.1">1.6841</text>
+  <text x="666.0" y="220.5" fill="#6e7681" font-size="6.4">0 labels (-2,174)</text>
+  <text x="238.0" y="246.5" fill="#f4f4f5" font-size="7.1" font-weight="700" text-anchor="end">Stage 8: EBP 5-Arm LSE Consensus</text>
+  <line x1="367.6" y1="244.0" x2="375.7" y2="244.0" stroke="#c9d1d9" stroke-width="1.0"/>
+  <line x1="367.6" y1="241.0" x2="367.6" y2="247.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <line x1="375.7" y1="241.0" x2="375.7" y2="247.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <circle cx="371.7" cy="244.0" r="4.5" fill="#0d1117" stroke="#f4f4f5" stroke-width="1.35"/>
+  <circle cx="371.7" cy="244.0" r="1.4" fill="#f4f4f5"/>
+  <text x="628.0" y="246.5" fill="#f4f4f5" font-size="7.1" font-weight="700">1.6675</text>
+  <text x="666.0" y="246.5" fill="#6e7681" font-size="6.4">0 labels (-3,575)</text>
+  <rect x="36" y="259.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="272.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 6: M=36 SeamConv + Gallager-EM</text>
+  <line x1="366.2" y1="270.0" x2="374.4" y2="270.0" stroke="#c9d1d9" stroke-width="1.0"/>
+  <line x1="366.2" y1="267.0" x2="366.2" y2="273.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <line x1="374.4" y1="267.0" x2="374.4" y2="273.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <circle cx="370.3" cy="270.0" r="3.1" fill="#c9d1d9"/>
+  <text x="628.0" y="272.5" fill="#9ca3af" font-size="7.1">1.6640</text>
+  <text x="666.0" y="272.5" fill="#6e7681" font-size="6.4">CV 3-seed (v1.0.1)</text>
+  <text x="238.0" y="298.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Stage 8: Pure EBP-Only Cal (0 St6)</text>
+  <line x1="364.6" y1="296.0" x2="372.7" y2="296.0" stroke="#c9d1d9" stroke-width="1.0"/>
+  <line x1="364.6" y1="293.0" x2="364.6" y2="299.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <line x1="372.7" y1="293.0" x2="372.7" y2="299.0" stroke="#c9d1d9" stroke-width="0.9"/>
+  <circle cx="368.7" cy="296.0" r="3.1" fill="#c9d1d9"/>
+  <text x="628.0" y="298.5" fill="#9ca3af" font-size="7.1">1.6598</text>
+  <text x="666.0" y="298.5" fill="#6e7681" font-size="6.4">CV 3-seed (-4,283)</text>
+  <rect x="36" y="311.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="324.5" fill="#f4f4f5" font-size="7.1" font-weight="700" text-anchor="end">Stage 8: Bayes Fusion (EBP + St6)</text>
+  <line x1="341.9" y1="322.0" x2="349.8" y2="322.0" stroke="#f4f4f5" stroke-width="1.4"/>
+  <line x1="341.9" y1="319.0" x2="341.9" y2="325.0" stroke="#f4f4f5" stroke-width="0.9"/>
+  <line x1="349.8" y1="319.0" x2="349.8" y2="325.0" stroke="#f4f4f5" stroke-width="0.9"/>
+  <circle cx="345.8" cy="322.0" r="5.2" fill="none" stroke="#f4f4f5" stroke-width="1.15"/>
+  <circle cx="345.8" cy="322.0" r="2.7" fill="#f4f4f5"/>
+  <text x="628.0" y="324.5" fill="#f4f4f5" font-size="7.1" font-weight="700">1.6012</text>
+  <text x="666.0" y="324.5" fill="#6e7681" font-size="6.4">CV 3-seed (-10,085)</text>
+  <text x="238.0" y="350.5" fill="#f4f4f5" font-size="7.1" font-weight="700" text-anchor="end">Stage 7: Fixed-Rule Handoff (co-res.)</text>
+  <line x1="340.9" y1="348.0" x2="348.9" y2="348.0" stroke="#f4f4f5" stroke-width="1.4"/>
+  <line x1="340.9" y1="345.0" x2="340.9" y2="351.0" stroke="#f4f4f5" stroke-width="0.9"/>
+  <line x1="348.9" y1="345.0" x2="348.9" y2="351.0" stroke="#f4f4f5" stroke-width="0.9"/>
+  <circle cx="344.9" cy="348.0" r="5.2" fill="none" stroke="#f4f4f5" stroke-width="1.15"/>
+  <circle cx="344.9" cy="348.0" r="2.7" fill="#f4f4f5"/>
+  <text x="628.0" y="350.5" fill="#f4f4f5" font-size="7.1" font-weight="700">1.5988</text>
+  <text x="666.0" y="350.5" fill="#6e7681" font-size="6.4">CV 3-seed (-10,409)</text>
+  <rect x="36" y="363.0" width="708" height="22" fill="#11161d" opacity="0.55"/>
+  <text x="238.0" y="376.5" fill="#9ca3af" font-size="7.1" text-anchor="end">Ref: AlphaQubit 1 (Nature 2025, TPU)</text>
+  <line x1="267.5" y1="374.0" x2="290.8" y2="374.0" stroke="#6e7681" stroke-width="1.0"/>
+  <line x1="267.5" y1="371.0" x2="267.5" y2="377.0" stroke="#6e7681" stroke-width="0.9"/>
+  <line x1="290.8" y1="371.0" x2="290.8" y2="377.0" stroke="#6e7681" stroke-width="0.9"/>
+  <polygon points="279.2,369.8 283.4,374.0 279.2,378.2 275.0,374.0" fill="none" stroke="#9ca3af" stroke-width="1.15"/>
+  <text x="628.0" y="376.5" fill="#9ca3af" font-size="7.1">1.4300</text>
+  <text x="666.0" y="376.5" fill="#6e7681" font-size="6.4">TPU 2e9 pretrain</text>
+  <line x1="36" y1="418" x2="744" y2="418" stroke="#21262d" stroke-width="0.7"/>
+  <text x="36" y="431" fill="#6e7681" font-size="6.7">◎ Stage 7/8 fusion · ○ 0-label EBP/ExactHyper · □ Google Libra anchor · ◇ AlphaQubit 1 ref (gap +0.169e-3 open).</text>
+  <text x="744" y="431" fill="#6e7681" font-size="6.7" text-anchor="end">mizopl/we-star · mono dark</text>
 </svg>

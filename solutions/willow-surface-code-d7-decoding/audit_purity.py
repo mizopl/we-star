@@ -46,6 +46,9 @@ PRODUCTION_SCRIPTS = (
     "colab_run_p1_and_tesseract_h12.py",
     "colab_run_cv_fold_h3.py",
     "assemble_and_eval_cv_h3.py",
+    "stage7_ebp_cv.py",
+    "stage8_cuda_ebp.py",
+    "aq2fe_pretrain.py",
 )
 
 

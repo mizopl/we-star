@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Willow d=7 Surface-Code Evaluator & 3-Vector Crash-Test Harness
-for V26-05 `willow-surface-code-d7-decoding` (Zenodo 13273331, patch `d7_at_q6_7`).
+for `willow-surface-code-d7-decoding` (Zenodo 13273331, patch `d7_at_q6_7`).
 
 Enforces:
   1. Exact 13 scored durations: r10, r30, ..., r250 (r01 and r13 strictly banned from scoring).
