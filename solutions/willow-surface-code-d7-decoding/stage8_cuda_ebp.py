@@ -3,7 +3,7 @@
 Stage-8 Unified CUDA C++ Extrinsic Belief Propagation Kernel (`load_inline`).
 Full FP32 ALU speed on NVIDIA T4 (sm_75), L4 (sm_89), A100 (sm_80), H100 (sm_90).
 
-Extends the verified `colab_p1_ebp_seam_h2.py` race-free double-buffered CUDA kernel to support:
+Extends the verified double-buffered EBP hypergraph schema (`ebp_lib.py`) to a CUDA C++ kernel supporting:
   1. Static OR per-shot dynamic `src_llr_dyn[B, n_src]` (Stage-4 `|2>` / `tl_m_65` / `EB-TLS` / `Hyb`).
   2. Per-iteration annealing schedule `beta_sched[n_iters]` (`b72`, `b76`, `b80`, `ann_up 0.60->0.82`, `ann_dn`).
   3. Check-node LLR scaling `rho` (default `1.0`) + Polyak averaging over `[avg_start, n_iters)`.

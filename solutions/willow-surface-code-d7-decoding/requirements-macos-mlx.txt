@@ -1,0 +1,2 @@
+# Optional Apple Silicon Metal GPU backend (required only for `stage7_ebp_cv.py`)
+mlx==0.32.5

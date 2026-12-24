@@ -13,7 +13,7 @@ Enforces:
        |eps_7_libra - 1.71e-3| <= 0.01e-3  (reproduces 1.711e-3 weighted; unweighted ~1.652e-3 rejected).
   4. Strict fold-isolation & control-flow purity verification (either p1 zero-scored-shot prior-only
      or strict even/odd shot cross-validation where every scored shot is predicted out-of-fold).
-  5. 3-Vector `--crash-test` (empirical-purity empirical_bio_ml):
+  5. 3-Vector `--crash-test` (evaluator integrity guard):
        - Vector 1: Shuffled observable labels null control -> fails win gate (~0.50 logical error).
        - Vector 2: Unweighted OLS trap -> reproduces banned ~1.652e-3 & blocked by weighting guard.
        - Vector 3: Fold-leakage / r13-in-scored-rounds tripwire -> caught and rejected immediately.

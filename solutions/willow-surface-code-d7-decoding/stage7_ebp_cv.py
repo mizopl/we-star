@@ -8,21 +8,20 @@ Stage-7 Production CV Worker (Strict 2-Fold Even/Odd CV, strict leakage-firewall
             Decodes `Odd-Val {9} mod 10` (5k shots/run, for Fold-1 EBP calibration) and
             `Even-Test {0,2,4,6,8} mod 10` (25k shots/run, BLIND!).
 
-3 Orthogonal Metal GPU EBP Arms (T=60, damp=0.5, Nishimori beta=0.80, 0 labels, 0 CU):
-  1. `g_a80`: `Acq5 + StatSpitz` static full-hypergraph EBP
-  2. `g_st4`: `Acq5 + StatSpitz` + exact Stage-4 non-concurrent `|2>`/`T1` `dw` (`w_dw=0.85, agg='mean'`)
-              injected straight into Tanner-graph BP + exact logical-seam features `(seam_len, seam_w_sum,
-              seam_n_neg, n_neg_tot)` extracted from `e0 ^ e1`!
-  3. `g_rl`:  unmodified shipped `RL_OPT_DEM` EBP (cross-prior diversity!)
+3 Orthogonal Metal GPU EBP Arms (T=60, damp=0.5, Nishimori beta=0.80, unsupervised per-fold DEMs):
+  1. `g_a80`: per-10k-shot block + stationary Spitz (2018) covariance DEM static EBP
+  2. `g_st4`: same DEM + Stage-4 non-concurrent `|2>`/`T1` dynamic edge weights (`w_dw=0.85, agg='mean'`)
+              injected directly into Tanner-graph BP + logical-seam geometry `(seam_len, seam_w_sum,
+              seam_n_neg, n_neg_tot)` extracted from `e0 ^ e1`
+  3. `g_rl`:  unmodified shipped `RL_OPT` DEM EBP (cross-prior diversity)
 
 STRICT LEAKAGE FIREWALL:
-  - NEVER opens `sweep_bits.b8`, `obs_flips_actual.b8`, or `obs_flips_predicted.b8`!
-  - `measurements.b8` accessed ONLY via `load_ancilla_measurements_firewall` (`[:, :(48*r+7)//8]`,
-    ZERO access to the final 49 destructive data-qubit readout bits!).
-  - Mandatory runtime `DW-PARITY` (< 1e-5 vs scalar `fast_edge_dw_nc`) and `M4-PARITY` (< 1e-5 vs
-    `pm.decode(return_weight=True)`) assertions + matched `ShufSep` Negative Separator on r10 & r90!
-  - M5 Max hygiene: `mx.set_cache_limit(2 GiB)`, `mx.clear_cache(); gc.collect()`, streamed `src_llr_dyn`
-    in <=512-shot slices, persistent worker pool, per-(fold, basis, r) `.npz` checkpointing.
+  - Never opens `sweep_bits.b8`, `obs_flips_actual.b8`, or `obs_flips_predicted.b8`.
+  - `measurements.b8` accessed only via `load_ancilla_measurements_firewall` (`[:, :(48*r+7)//8]`,
+    zero access to the final 49 destructive data-qubit readout bits).
+  - Runtime `DW-PARITY` (< 1e-5 vs scalar `fast_edge_dw_nc`) and `M4-PARITY` (< 1e-5 vs
+    `pm.decode(return_weight=True)`) assertions + row-shuffled dynamic-leakage control on r10 & r90.
+  - Requires Apple Silicon MLX (`requirements-macos-mlx.txt`). For NVIDIA CUDA, see `stage8_run_cv.py`.
 """
 from __future__ import annotations
 
@@ -46,7 +45,7 @@ import stim
 mx.set_cache_limit(2 * 1024**3)
 
 WS_DIR = pathlib.Path(__file__).resolve().parent
-D7_ROOT = WS_DIR / "data/d7_at_q6_7"
+D7_ROOT = pathlib.Path(os.environ.get("WILLOW_D7_ROOT", str(WS_DIR / "data/d7_at_q6_7")))
 sys.path.insert(0, str(WS_DIR))
 
 from colab_run_cv_fold_h3 import (
@@ -61,16 +60,17 @@ from colab_run_cv_fold_h3 import (
     get_fold_split_indices,
     load_ancilla_measurements_firewall,
 )
-from phase5_ebp_diting.airlock_5e_ebp_acq5_dyn_leakage import (
+from ebp_lib import (
+    _fast_mwpm_gap_self,
     aggregate_dw_to_src_llr,
     compute_dw_tgt_batch,
+    parse_dem_obs_graph,
     precompute_edge_dyn_index,
+    rdir,
+    run_metal_ebp,
+    run_metal_ebp_dyn_chunked,
     verify_dw_parity_once,
 )
-from phase5_ebp_diting.airlock_5f_hmm_em_ebp import run_metal_ebp_dyn_chunked
-from phase5_ebp_diting.airlock_5g_fast_val_and_bench import _fast_mwpm_gap_self
-from phase5_ebp_diting.colab_p1_ebp_seam_h2 import parse_dem_obs_graph, rdir
-from phase5_ebp_diting.local_m5max_metal_ebp_h2 import run_metal_ebp
 
 
 def _mwpm_gap_and_seam_chunk(args):
@@ -168,13 +168,14 @@ def run_metal_ebp_streamed(dets_u8, g, n_iters=60, damp=0.5, prior_scale=0.80, v
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--d7-root", default=str(D7_ROOT))
     ap.add_argument("--fold", type=int, required=True, choices=[0, 1])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vram-gb", type=float, default=3.5)
     ap.add_argument("--w-dw", type=float, default=0.85)
     ap.add_argument("--n-iters", type=int, default=60)
     ap.add_argument("--beta", type=float, default=0.80)
-    ap.add_argument("--out-dir", default=str(WS_DIR / "phase5_ebp_diting/stage7_cv_cache"))
+    ap.add_argument("--out-dir", default=str(WS_DIR / "stage7_cv_cache"))
     ap.add_argument("--rounds", default="")
     ap.add_argument("--bases", default="X,Z")
     args = ap.parse_args()
@@ -210,7 +211,7 @@ def main():
                     continue
 
                 t0 = time.perf_counter()
-                rp = D7_ROOT / b / rn
+                rp = pathlib.Path(args.d7_root) / b / rn
                 V = 48 * r
                 circ = stim.Circuit.from_file(rp / "circuit_ideal.stim")
                 grid_idx, det_ts, _ = exact_detector_grid_map(circ, r)
@@ -265,7 +266,7 @@ def main():
                 seam_w_out = np.zeros(n_ev, dtype=np.float32)
                 seam_nneg_out = np.zeros(n_ev, dtype=np.uint16)
                 nneg_tot_out = np.zeros(n_ev, dtype=np.uint16)
-                # Matched Negative Separator strictly on r in (10, 90) first 1,000 test shots (0 label reads here!)
+                # Row-shuffled dynamic-leakage negative control on r in (10, 90) (zero label reads)
                 g_sep_sub = np.zeros(0, dtype=np.float32)
                 sep_ev_pos = np.zeros(0, dtype=np.int32)
 

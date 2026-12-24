@@ -49,7 +49,7 @@
       "delta_dyn_minus_sep": 2
     }
   },
-  "separator_note": "Existing 52/52 cache sampled m_ev[:1000] which lay inside va_idx (8,000 shots); L256 fixed in run_stage7_cv_fold.py to slice te_idx for Stage-8+.",
+  "separator_note": "Stage-7 dynamic-leakage shuffled control evaluated 8,000 validation shots; Stage-8 evaluates 16,000 held-out test shots.",
   "separator_mcnemar_8k_va_idx": {
     "X": {
       "dyn_errs": 305,
@@ -108,7 +108,7 @@
     "c_tanh": 0.35,
     "w_rl": 0.5,
     "tau_mg": 0.7142857142857143,
-    "minor_exposure_note": "c=0.35, w_rl=0.5, tau_mg=2.5/3.5 derived from Airlock 5D/5E ({8} mod 10); untouched Fold 0 Odd 650k = 1.6011e-3 (bayes) / 1.5983e-3 (handoff)."
+    "minor_exposure_note": "c_tanh=0.35, w_rl=0.5, tau_mg=2.5/3.5 were selected on the 10% validation slice ({8} mod 10 inside Fold 1 Even); untouched Fold 0 Odd (650k) scores 1.6011e-3 (Bayes) / 1.5983e-3 (Handoff), and 1.17M excl {8} scores 1.6002e-3 / 1.5973e-3."
   },
   "alpha_s6": 0.4,
   "tau_mg": 0.7142857142857143,

@@ -2,13 +2,13 @@
 """
 Stage-8 Option (c): `WillowAQ2FE` - Faithful AlphaQubit-2-Style Recurrent-Spatial Transformer
 with EXACT Per-Round `Fake-Endings` Cumulative Observable Supervision `L'(t)` + Per-Stabilizer Fault Loss!
-(Completely eliminates the 0.632^(r/5) gradient death that killed the 0.32M-shot L4 BiAQ2 Airlock at 10.4e-3!)
+(Completely eliminates the 0.632^(r/5) gradient death that killed the 0.32M-shot L4 BiAQ2 Stage-8 at 10.4e-3!)
 
 STRICT LEAKAGE FIREWALL:
   - Uses ONLY `detection_events.b8`, `anc0_b8` (first 6 bytes = round-0 ancilla; rounds 1..r-1 exact XOR identity),
     `circuit_ideal.stim`, `error_model.dem` (from uploaded `willow_e2e_part_*.tar` bundle!).
   - ZERO `sweep_bits.b8`, ZERO shipped `obs_flips_predicted.b8`, ZERO final-49 data-qubit bits!
-  - `--mode airlock`: Trains strictly on `Even-SubTrain {0,2,4} + r13` DEMs & fine-tunes on `{0,2,4} + r13`,
+  - `--mode stage8`: Trains strictly on `Even-SubTrain {0,2,4} + r13` DEMs & fine-tunes on `{0,2,4} + r13`,
                       evaluates ONLY on `{6} mod 10` (ZERO `{8}` or `Odd` peeks!).
   - `--mode fold`:    Strict Fold-0 (`{0,2,4,6}+r13` -> val `{8}` -> test `Odd`) or Fold-1 symmetric!
 
@@ -528,7 +528,7 @@ def reconstruct_anc_feat(dg_u8: np.ndarray, anc0_b8: np.ndarray, c_s: np.ndarray
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bundle-dir", default="/content/d7_bundle")
-    ap.add_argument("--mode", choices=["airlock", "fold"], default="airlock")
+    ap.add_argument("--mode", choices=["stage8", "fold"], default="stage8")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--basis", default="X", choices=["X", "Z"])
     ap.add_argument("--dim", type=int, default=192)
@@ -572,7 +572,7 @@ def main():
     push_status({"state": "STARTING", "mode": args.mode, "fold": args.fold, "basis": args.basis, "amp": str(amp_dtype), "rounds": list(rounds_all)})
 
     runs = load_bundle_runs(args.bundle_dir, args.basis, rounds_all)
-    if args.mode == "airlock":
+    if args.mode == "stage8":
         tr_idx = np.flatnonzero(np.isin(np.arange(50000) % 10, (0, 2, 4)))
         ev_idx = np.flatnonzero((np.arange(50000) % 10) == 6)
         va_idx = ev_idx

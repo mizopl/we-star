@@ -1,16 +1,14 @@
-# Pinned local M1 & Colab environment for V26-05 (willow-surface-code-d7-decoding, empirical_bio_ml empirical-purity)
-# Verified 2026-12-13 on macOS arm64 (/opt/homebrew/bin/python3 3.13.5)
+# Core cross-platform Python environment (Linux/CUDA & macOS) for Willow d=7 decoding
+# For Apple Silicon Metal EBP (`stage7_ebp_cv.py`), also install `requirements-macos-mlx.txt`.
 numpy==2.2.6
 scipy==1.16.3
 stim==1.16.0
 pymatching==2.4.0
-tesseract-decoder==0.1.1.dev20261213003604
 beliefmatching==0.2.0
 mwpf==0.2.19
 sinter==1.16.0
 ldpc==2.4.1
 torch==2.14.1
-mlx==0.32.5
 frozendict==2.5.1
 scikit-learn==1.7.2
 lightgbm==4.7.0

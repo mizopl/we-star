@@ -58,8 +58,8 @@ def render_fig1(dark: bool) -> str:
         ("Unmodified C++ Tesseract (36.2k sub.)", 1.7964, 0.0690, "0 labels", "base"),
         ("Shipped Libra 100x (Google Anchor)", 1.7113, 0.0107, "0 labels · anchor", "anchor"),
         ("Stage 4: M=36 ExactHyper + CZ |2>", 1.7093, 0.0107, "0 labels (v1.0.1)", "hollow"),
-        ("Stage 8: EBP M=1 Nishimori-Ridge", 1.6841, 0.0106, "0 labels (-2,174)", "hollow"),
-        ("Stage 8: EBP 5-Arm LSE Consensus", 1.6675, 0.0105, "0 labels (-3,575)", "strong_hollow"),
+        ("Stage 8: EBP M=1 Nishimori-Ridge", 1.6841, 0.0106, "Unsup. DEM* (-2,174)", "hollow"),
+        ("Stage 8: EBP 5-Arm tanh-Cons.", 1.6675, 0.0105, "Unsup. DEM* (-3,575)", "strong_hollow"),
         ("Stage 6: M=36 SeamConv + Gallager-EM", 1.6640, 0.0105, "CV 3-seed (v1.0.1)", "mid"),
         ("Stage 8: Pure EBP-Only Cal (0 St6)", 1.6598, 0.0105, "CV 3-seed (-4,283)", "mid"),
         ("Stage 8: Bayes Fusion (EBP + St6)", 1.6012, 0.0102, "CV 3-seed (-10,085)", "hero"),
@@ -82,7 +82,7 @@ def render_fig1(dark: bool) -> str:
         f'  <text x="36" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 SURFACE CODE · 1,300,000 SCORED SHOTS (STRICT 2-FOLD CV)</text>',
         f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ZENODO 13273331 · v2.0</text>',
         f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">8-Stage Ablation Ladder: From Static Matching to EBP + MWPM Fusion</text>',
-        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">0-label EBP 5-arm (1.6675e-3) beats 100x Libra (-3,575 errs); Stage 7/8 fusion reaches 1.5988-1.6012e-3 (~40% of Libra-to-AQ1 gap).</text>',
+        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Unsup.-DEM* EBP 5-arm (1.6675e-3) cuts -3,575 errs vs Libra; Stage 7/8 fusion reaches 1.5988-1.6012e-3 (39-40% of Libra-to-AQ1 gap).</text>',
         f'  <line x1="36" y1="60" x2="{W - 36}" y2="60" stroke="{c["rule"]}" stroke-width="0.8"/>',
     ]
 
@@ -148,7 +148,7 @@ def render_fig1(dark: bool) -> str:
 
     # Legend + footer
     lines.append(f'  <line x1="36" y1="{H - 22}" x2="{W - 36}" y2="{H - 22}" stroke="{c["rule"]}" stroke-width="0.7"/>')
-    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.7">◎ Stage 7/8 fusion · ○ 0-label EBP/ExactHyper · □ Google Libra anchor · ◇ AlphaQubit 1 ref (gap +0.169e-3 open).</text>')
+    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.5">◎ Stage 7/8 fusion · ○ Unsup. DEM (*global scalars on {{8}} mod 10; F0 Odd untouched=1.5986/1.6686) · □ Libra · ◇ AlphaQubit 1.</text>')
     lines.append(f'  <text x="{W - 36}" y="{H - 9}" fill="{c["muted"]}" font-size="6.7" text-anchor="end">mizopl/we-star · mono {theme}</text>')
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
@@ -166,7 +166,7 @@ def render_fig3(dark: bool) -> str:
         f'  <text x="36" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 · COMPLEMENTARITY, SATURATION &amp; DOCUMENTED FALSIFICATIONS</text>',
         f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ANTI-HYPE AUDIT · v2.0</text>',
         f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">EBP ⊥ MWPM Orthogonality and Five Controlled Falsifications</text>',
-        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Left: orthogonal graph paradigms cut -6,209 errs on fusion then saturate at ~1.600e-3. Right: all 5 rejected models incl. WillowAQ2FE.</text>',
+        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Left: EBP+MWPM fusion cuts -5,885 (Bayes) to -6,209 (Handoff) errs vs St6 then saturates near 1.600e-3. Right: 5 rejected models.</text>',
         f'  <line x1="36" y1="60" x2="{W - 36}" y2="60" stroke="{c["rule"]}" stroke-width="0.8"/>',
     ]
 
@@ -178,7 +178,7 @@ def render_fig3(dark: bool) -> str:
 
     bars_a = [
         ("Libra 100x", 1.7113, "anchor", "218,634 errs"),
-        ("0-lbl EBP 5-arm", 1.6675, "hollow", "-3,575 vs Libra"),
+        ("Unsup. EBP 5-arm*", 1.6675, "hollow", "-3,575 vs Libra"),
         ("Stage 6 (MWPM)", 1.6640, "mid", "-4,200 vs Libra"),
         ("Pure EBP (0 St6)", 1.6598, "mid", "beats St6 solo"),
         ("St7 Bayes Fuse", 1.6017, "hero", "-9,928 vs Libra"),
@@ -229,7 +229,7 @@ def render_fig3(dark: bool) -> str:
     fals = [
         ("1. WillowAQ2FE Transformer (1xT4)", "21.97e-3 (r90 = 49.2% err)", "512k Stim DEM + 3 hw epochs -> raw-syndrome compute wall"),
         ("2. Proposal-Free 3D BiAQ2PredPost", "10.41e-3 (logit decay 0.632^(r/5))", "Local Pred/Post BCE converged, global parity collapsed"),
-        ("3. 1-Jet Dual + U0 Escape (Even-Val)", "1.6942 vs Arm0 1.6900 (+0.0042)", "Tune mirage reversed on blind 130k Even-Val & Shuffled Sep"),
+        ("3. 1-Jet Sensitivity + Escape Feats", "1.6942 vs base 1.6900 (+0.0042)", "Tuning-slice gain reversed on 130k val & shuffled control"),
         ("4. Phase-3 Binary PredPost Head", "1.7042 vs 1.7033 (+66 errs F0)", "Auxiliary binary loss diluted rare decision boundary"),
         ("5. Dyadic 4D V-Cycle Coarsening", "1.7181e-3 on X Even-Tune", "Temporal coarsening blurred 1-round diagonal CZ hooks"),
     ]

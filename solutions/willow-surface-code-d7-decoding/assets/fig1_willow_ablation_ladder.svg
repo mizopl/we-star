@@ -3,7 +3,7 @@
   <text x="36" y="19" fill="#71717a" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 SURFACE CODE · 1,300,000 SCORED SHOTS (STRICT 2-FOLD CV)</text>
   <text x="744" y="19" fill="#71717a" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ZENODO 13273331 · v2.0</text>
   <text x="36" y="38" fill="#18181b" font-family="'Cormorant Garamond','Georgia',serif" font-style="italic" font-size="16.0" font-weight="600">8-Stage Ablation Ladder: From Static Matching to EBP + MWPM Fusion</text>
-  <text x="36" y="52" fill="#52525b" font-size="7.3">0-label EBP 5-arm (1.6675e-3) beats 100x Libra (-3,575 errs); Stage 7/8 fusion reaches 1.5988-1.6012e-3 (~40% of Libra-to-AQ1 gap).</text>
+  <text x="36" y="52" fill="#52525b" font-size="7.3">Unsup.-DEM* EBP 5-arm (1.6675e-3) cuts -3,575 errs vs Libra; Stage 7/8 fusion reaches 1.5988-1.6012e-3 (39-40% of Libra-to-AQ1 gap).</text>
   <line x1="36" y1="60" x2="744" y2="60" stroke="#e4e4e7" stroke-width="0.8"/>
   <line x1="267.5" y1="74" x2="267.5" y2="390.0" stroke="#f1f5f9" stroke-width="0.7"/>
   <text x="267.5" y="403.0" fill="#71717a" font-size="6.8" text-anchor="middle">1.40</text>
@@ -75,15 +75,15 @@
   <line x1="382.3" y1="215.0" x2="382.3" y2="221.0" stroke="#71717a" stroke-width="0.9"/>
   <circle cx="378.1" cy="218.0" r="3.6" fill="#ffffff" stroke="#3f3f46" stroke-width="1.15"/>
   <text x="628.0" y="220.5" fill="#52525b" font-size="7.1">1.6841</text>
-  <text x="666.0" y="220.5" fill="#71717a" font-size="6.4">0 labels (-2,174)</text>
-  <text x="238.0" y="246.5" fill="#18181b" font-size="7.1" font-weight="700" text-anchor="end">Stage 8: EBP 5-Arm LSE Consensus</text>
+  <text x="666.0" y="220.5" fill="#71717a" font-size="6.4">Unsup. DEM* (-2,174)</text>
+  <text x="238.0" y="246.5" fill="#18181b" font-size="7.1" font-weight="700" text-anchor="end">Stage 8: EBP 5-Arm tanh-Cons.</text>
   <line x1="367.6" y1="244.0" x2="375.7" y2="244.0" stroke="#3f3f46" stroke-width="1.0"/>
   <line x1="367.6" y1="241.0" x2="367.6" y2="247.0" stroke="#3f3f46" stroke-width="0.9"/>
   <line x1="375.7" y1="241.0" x2="375.7" y2="247.0" stroke="#3f3f46" stroke-width="0.9"/>
   <circle cx="371.7" cy="244.0" r="4.5" fill="#ffffff" stroke="#18181b" stroke-width="1.35"/>
   <circle cx="371.7" cy="244.0" r="1.4" fill="#18181b"/>
   <text x="628.0" y="246.5" fill="#18181b" font-size="7.1" font-weight="700">1.6675</text>
-  <text x="666.0" y="246.5" fill="#71717a" font-size="6.4">0 labels (-3,575)</text>
+  <text x="666.0" y="246.5" fill="#71717a" font-size="6.4">Unsup. DEM* (-3,575)</text>
   <rect x="36" y="259.0" width="708" height="22" fill="#fafafa" opacity="0.55"/>
   <text x="238.0" y="272.5" fill="#52525b" font-size="7.1" text-anchor="end">Stage 6: M=36 SeamConv + Gallager-EM</text>
   <line x1="366.2" y1="270.0" x2="374.4" y2="270.0" stroke="#3f3f46" stroke-width="1.0"/>
@@ -125,6 +125,6 @@
   <text x="628.0" y="376.5" fill="#52525b" font-size="7.1">1.4300</text>
   <text x="666.0" y="376.5" fill="#71717a" font-size="6.4">TPU 2e9 pretrain</text>
   <line x1="36" y1="418" x2="744" y2="418" stroke="#e4e4e7" stroke-width="0.7"/>
-  <text x="36" y="431" fill="#71717a" font-size="6.7">◎ Stage 7/8 fusion · ○ 0-label EBP/ExactHyper · □ Google Libra anchor · ◇ AlphaQubit 1 ref (gap +0.169e-3 open).</text>
+  <text x="36" y="431" fill="#71717a" font-size="6.5">◎ Stage 7/8 fusion · ○ Unsup. DEM (*global scalars on {8} mod 10; F0 Odd untouched=1.5986/1.6686) · □ Libra · ◇ AlphaQubit 1.</text>
   <text x="744" y="431" fill="#71717a" font-size="6.7" text-anchor="end">mizopl/we-star · mono light</text>
 </svg>

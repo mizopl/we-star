@@ -1,6 +1,4 @@
 {
-  "bet_id": "stage8_cv_v2",
-  "run_id": "stage8_optA_wave1_v2",
   "separator_te_idx": {
     "f0_X_r10": {
       "n": 2000,
@@ -428,5 +426,6 @@
         "b_ci95_high": 0.0017226482963955375
       }
     }
-  }
+  },
+  "global_hparam_disclosure": "Global scalar hyperparameters (beta_X/Z, w_tlm, c_tanh, w_rl, tau_mg) were selected on the 10% validation slice ({8} mod 10 inside Fold 1 Even); Fold 0 Odd (650k) and 1.17M excl {8} are strictly untouched."
 }
