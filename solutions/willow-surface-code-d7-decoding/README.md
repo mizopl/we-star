@@ -48,7 +48,7 @@ Standard matching (`PyMatching`, `Libra`) assumes a static `2`-detector noise gr
     <img alt="Per-round drift gains and 36-matcher error anatomy" src="./assets/fig2_willow_per_round_and_error_anatomy_light.svg" width="880">
   </picture>
   <br>
-  <em><b>Figure 2: Per-Round Drift &amp; 36-Matcher Error Anatomy</b> (<a href="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">Dark</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">Light</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy.png">PNG</a>). Largest gains at <code>Z/r90</code>, <code>Z/r210</code>; <code>85.19%</code> of errors non-unanimous.</em>
+  <em><b>Figure 2: Per-Round Gains, Stability &amp; Error Anatomy</b> (<a href="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">Dark</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">Light</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy.png">PNG</a>). Fusion beats Libra on <code>25/26</code> runs (<code>Z/r210: -1,004</code>); <code>85.19%</code> of errors non-unanimous.</em>
 </p>
 
 <p align="center">

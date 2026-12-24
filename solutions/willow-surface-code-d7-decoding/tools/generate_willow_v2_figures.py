@@ -3,6 +3,7 @@
 
 Outputs:
   - assets/fig1_willow_ablation_ladder_{dark,light}.svg (+ .svg & .png)
+  - assets/fig2_willow_per_round_and_error_anatomy_{dark,light}.svg (+ .svg & .png)
   - assets/fig3_willow_negative_controls_and_falsifications_{dark,light}.svg (+ .svg & .png)
 """
 from __future__ import annotations
@@ -154,6 +155,150 @@ def render_fig1(dark: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_fig2(dark: bool) -> str:
+    """Pure-monochrome Figure 2: Per-round Log-Odds Fusion error deltas vs Libra + Seed/Fold stability & 36-matcher anatomy."""
+    c = palette(dark)
+    theme = "dark" if dark else "light"
+    W, H = 780, 420
+
+    rounds = [10, 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250]
+    dx = [+13, -69, -161, -348, -278, -255, -294, -274, -464, -624, -398, -678, -445]
+    dz = [-7, -200, -134, -228, -726, -190, -356, -547, -596, -690, -1004, -562, -570]
+
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="\'JetBrains Mono\',\'SF Mono\',Menlo,Monaco,Consolas,monospace">',
+        f'  <rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
+        f'  <text x="36" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.10em">WILLOW d=7 · PER-ROUND ERROR REDUCTIONS &amp; STABILITY (1.3M SHOTS)</text>',
+        f'  <text x="{W - 36}" y="19" fill="{c["muted"]}" font-size="7.0" letter-spacing="0.08em" text-anchor="end">ZENODO 13273331 · v2.0</text>',
+        f'  <text x="36" y="38" fill="{c["ink"]}" font-family="\'Cormorant Garamond\',\'Georgia\',serif" font-style="italic" font-size="16.0" font-weight="600">Per-Round Gains Over Libra, Seed/Fold Stability &amp; Error Anatomy</text>',
+        f'  <text x="36" y="52" fill="{c["soft"]}" font-size="7.3">Log-odds fusion beats shipped 100x Libra on 25/26 runs (-4,275 X, -5,810 Z = -10,085 errs); largest drops occur in high-drift Z runs.</text>',
+        f'  <line x1="36" y1="60" x2="{W - 36}" y2="60" stroke="{c["rule"]}" stroke-width="0.8"/>',
+    ]
+
+    # === PANEL A (Left): Per-round deltas ===
+    px1, py1, pw1, ph1 = 36.0, 72.0, 412.0, 314.0
+    lines.append(f'  <rect x="{px1}" y="{py1}" width="{pw1}" height="{ph1}" rx="4" fill="{c["panel"]}" stroke="{c["axis"]}" stroke-width="0.85"/>')
+    lines.append(f'  <text x="{px1 + 12}" y="{py1 + 17}" fill="{c["ink"]}" font-size="7.4" font-weight="700">A. ERROR DELTA PER 50k-SHOT RUN (FUSION - LIBRA)</text>')
+    lines.append(f'  <text x="{px1 + 12}" y="{py1 + 29}" fill="{c["muted"]}" font-size="6.3">Negative = fewer errors (5-config EBP + 36-matcher MWPM log-odds fusion)</text>')
+
+    ax_l, ax_r = px1 + 44.0, px1 + pw1 - 14.0
+    ay_t, ay_b = py1 + 42.0, py1 + 266.0
+    v_top, v_bot = 100.0, -1100.0
+
+    def sy(v: float) -> float:
+        return ay_t + (v_top - v) / (v_top - v_bot) * (ay_b - ay_t)
+
+    y0 = sy(0.0)
+    for tick in (0, -200, -400, -600, -800, -1000):
+        ty = sy(float(tick))
+        sw = "1.0" if tick == 0 else "0.65"
+        sc = c["ink"] if tick == 0 else c["grid"]
+        lines.append(f'  <line x1="{ax_l:.1f}" y1="{ty:.1f}" x2="{ax_r:.1f}" y2="{ty:.1f}" stroke="{sc}" stroke-width="{sw}"/>')
+        lines.append(f'  <text x="{ax_l - 6:.1f}" y="{ty + 2.5:.1f}" fill="{c["muted"]}" font-size="6.2" text-anchor="end">{tick:+d}</text>')
+
+    step = (ax_r - ax_l) / len(rounds)
+    bw = 8.2
+    for i, (r, vx, vz) in enumerate(zip(rounds, dx, dz)):
+        cx = ax_l + (i + 0.5) * step
+        # X bar (left): outlined light/hollow bar
+        yx = sy(float(vx))
+        rx_y = min(y0, yx)
+        rx_h = max(1.2, abs(yx - y0))
+        lines.append(f'  <rect x="{cx - bw - 1.0:.1f}" y="{rx_y:.1f}" width="{bw:.1f}" height="{rx_h:.1f}" rx="1" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="0.95"/>')
+        # Z bar (right): solid ink bar
+        yz = sy(float(vz))
+        rz_y = min(y0, yz)
+        rz_h = max(1.2, abs(yz - y0))
+        lines.append(f'  <rect x="{cx + 1.0:.1f}" y="{rz_y:.1f}" width="{bw:.1f}" height="{rz_h:.1f}" rx="1" fill="{c["ink"]}" opacity="0.86"/>')
+        # Round label
+        lines.append(f'  <text x="{cx:.1f}" y="{ay_b + 12:.1f}" fill="{c["soft"]}" font-size="6.2" text-anchor="middle">{r}</text>')
+
+    # Callout annotations for peak drift runs
+    cx_90 = ax_l + 4.5 * step + 5.0
+    cx_210 = ax_l + 10.5 * step + 5.0
+    lines.append(f'  <text x="{cx_90:.1f}" y="{sy(-726) + 10:.1f}" fill="{c["ink"]}" font-size="6.1" font-weight="700" text-anchor="middle">Z/r90: -726</text>')
+    lines.append(f'  <text x="{cx_210:.1f}" y="{sy(-1004) + 10:.1f}" fill="{c["ink"]}" font-size="6.1" font-weight="700" text-anchor="middle">Z/r210: -1,004</text>')
+
+    lines.append(f'  <text x="{(ax_l + ax_r)/2:.1f}" y="{ay_b + 25:.1f}" fill="{c["muted"]}" font-size="6.4" text-anchor="middle">Surface-code memory rounds r (50,000 shots per run)</text>')
+    # Inline monochrome legend inside Panel A bottom-left
+    lg_x, lg_y = ax_l + 4.0, py1 + 299.0
+    lines.append(f'  <rect x="{lg_x:.1f}" y="{lg_y - 6.5:.1f}" width="7.5" height="7.5" rx="1" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="0.95"/>')
+    lines.append(f'  <text x="{lg_x + 11:.1f}" y="{lg_y:.1f}" fill="{c["soft"]}" font-size="6.3">X basis (-4,275 errs; 12/13 runs)</text>')
+    lines.append(f'  <rect x="{lg_x + 178:.1f}" y="{lg_y - 6.5:.1f}" width="7.5" height="7.5" rx="1" fill="{c["ink"]}" opacity="0.86"/>')
+    lines.append(f'  <text x="{lg_x + 189:.1f}" y="{lg_y:.1f}" fill="{c["soft"]}" font-size="6.3">Z basis (-5,810 errs; 13/13 runs)</text>')
+
+    # === PANEL B1 (Top-Right): Seed & Fold Stability ===
+    px2, py2, pw2, ph2 = 460.0, 72.0, 284.0, 184.0
+    lines.append(f'  <rect x="{px2}" y="{py2}" width="{pw2}" height="{ph2}" rx="4" fill="{c["panel"]}" stroke="{c["axis"]}" stroke-width="0.85"/>')
+    lines.append(f'  <text x="{px2 + 12}" y="{py2 + 17}" fill="{c["ink"]}" font-size="7.3" font-weight="700">B1. SEED &amp; HOLDOUT STABILITY (ε_7 × 10⁻³)</text>')
+    lines.append(f'  <text x="{px2 + 12}" y="{py2 + 29}" fill="{c["muted"]}" font-size="6.2">5-config EBP + 36-matcher MWPM log-odds fusion</text>')
+
+    stab_rows = [
+        ("Shipped Libra (Anchor)", 1.7113, "anchor"),
+        ("Seed 101 (Full 1.3M)", 1.6021, "seed"),
+        ("Seed 202 (Full 1.3M)", 1.6012, "seed"),
+        ("Seed 303 (Full 1.3M)", 1.6014, "seed"),
+        ("Fold 0 Odd (650k clean)", 1.5986, "fold"),
+        ("1.17M Non-Val Holdout", 1.5998, "fold"),
+        ("3-Seed Ensemble (1.3M)", 1.6012, "hero"),
+    ]
+    bx0, bx1 = px2 + 122.0, px2 + pw2 - 44.0
+    bmin, bmax = 1.585, 1.725
+
+    def sbx(v: float) -> float:
+        return bx0 + (v - bmin) / (bmax - bmin) * (bx1 - bx0)
+
+    for tick in (1.60, 1.64, 1.68, 1.72):
+        tx = sbx(tick)
+        lines.append(f'  <line x1="{tx:.1f}" y1="{py2 + 38}" x2="{tx:.1f}" y2="{py2 + 162}" stroke="{c["grid"]}" stroke-width="0.65"/>')
+        lines.append(f'  <text x="{tx:.1f}" y="{py2 + 174}" fill="{c["muted"]}" font-size="6.0" text-anchor="middle">{tick:.2f}</text>')
+
+    for i, (lbl, v, kind) in enumerate(stab_rows):
+        y = py2 + 46 + i * 18.0
+        vx = sbx(v)
+        bold = kind in ("hero", "fold")
+        col = c["ink"] if bold else c["soft"]
+        wt = ' font-weight="700"' if kind == "hero" else ""
+        lines.append(f'  <text x="{bx0 - 6:.1f}" y="{y + 2.2:.1f}" fill="{col}" font-size="6.2"{wt} text-anchor="end">{esc(lbl)}</text>')
+        lines.append(f'  <line x1="{bx0:.1f}" y1="{y:.1f}" x2="{vx:.1f}" y2="{y:.1f}" stroke="{c["axis"] if kind == "seed" else col}" stroke-width="{"1.25" if kind == "hero" else "0.85"}"/>')
+        if kind == "hero":
+            lines.append(f'  <circle cx="{vx:.1f}" cy="{y:.1f}" r="4.2" fill="none" stroke="{c["ink"]}" stroke-width="1.1"/>')
+            lines.append(f'  <circle cx="{vx:.1f}" cy="{y:.1f}" r="2.1" fill="{c["ink"]}"/>')
+        elif kind == "anchor":
+            lines.append(f'  <rect x="{vx - 2.8:.1f}" y="{y - 2.8:.1f}" width="5.6" height="5.6" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="1.1"/>')
+        elif kind == "fold":
+            lines.append(f'  <circle cx="{vx:.1f}" cy="{y:.1f}" r="3.0" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="1.15"/>')
+        else:
+            lines.append(f'  <circle cx="{vx:.1f}" cy="{y:.1f}" r="2.4" fill="{c["soft"]}"/>')
+        lines.append(f'  <text x="{bx1 + 6:.1f}" y="{y + 2.2:.1f}" fill="{col}" font-size="6.2"{wt}>{v:.4f}</text>')
+
+    # === PANEL B2 (Bottom-Right): 36-Matcher Error Anatomy ===
+    py3, ph3 = 266.0, 120.0
+    lines.append(f'  <rect x="{px2}" y="{py3}" width="{pw2}" height="{ph3}" rx="4" fill="{c["panel"]}" stroke="{c["axis"]}" stroke-width="0.85"/>')
+    lines.append(f'  <text x="{px2 + 12}" y="{py3 + 17}" fill="{c["ink"]}" font-size="7.3" font-weight="700">B2. 36-MATCHER ERROR ANATOMY (23,538 ERRS)</text>')
+    lines.append(f'  <text x="{px2 + 12}" y="{py3 + 29}" fill="{c["muted"]}" font-size="6.1">200k Even subset (r=10, 50, 90, 210); why non-neural fusion floors</text>')
+
+    bar_x, bar_y, bar_w, bar_h = px2 + 12.0, py3 + 39.0, pw2 - 24.0, 20.0
+    w_nonun = bar_w * 0.8519
+    w_un = bar_w - w_nonun - 2.0
+    lines.append(f'  <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{w_nonun:.1f}" height="{bar_h:.1f}" rx="2" fill="{c["ink"]}" opacity="0.86"/>')
+    lines.append(f'  <rect x="{bar_x + w_nonun + 2.0:.1f}" y="{bar_y:.1f}" width="{w_un:.1f}" height="{bar_h:.1f}" rx="2" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="1.05"/>')
+    lines.append(f'  <text x="{bar_x + w_nonun/2:.1f}" y="{bar_y + 12.5:.1f}" fill="{c["bg"]}" font-size="6.6" font-weight="700" text-anchor="middle">85.19% non-unanimous (20,052)</text>')
+    lines.append(f'  <text x="{bar_x + w_nonun + 2.0 + w_un/2:.1f}" y="{bar_y + 12.5:.1f}" fill="{c["ink"]}" font-size="6.1" font-weight="700" text-anchor="middle">14.8%</text>')
+
+    lines.append(f'  <text x="{px2 + 12}" y="{py3 + 74}" fill="{c["soft"]}" font-size="6.1">• Non-unanimous (85.2%): correct logical class exists inside the</text>')
+    lines.append(f'  <text x="{px2 + 18}" y="{py3 + 85}" fill="{c["soft"]}" font-size="6.1">36-matcher pool; limited by 1-bit shot labels without TPU scale.</text>')
+    lines.append(f'  <text x="{px2 + 12}" y="{py3 + 100}" fill="{c["ink"]}" font-size="6.1">• Unanimous blind spots (14.8%, 3,486): 28% at r=10, 9.8% at r=210;</text>')
+    lines.append(f'  <text x="{px2 + 18}" y="{py3 + 111}" fill="{c["muted"]}" font-size="6.1">high-weight correlated faults outside the 36-matcher candidate basin.</text>')
+
+    # Footer
+    lines.append(f'  <line x1="36" y1="{H - 22}" x2="{W - 36}" y2="{H - 22}" stroke="{c["rule"]}" stroke-width="0.7"/>')
+    lines.append(f'  <text x="36" y="{H - 9}" fill="{c["muted"]}" font-size="6.5">3-seed spread: 1.6012-1.6021e-3 (Δ &lt; 0.001e-3) · Untouched Fold 0 Odd = 1.5986e-3 · XOR 0xFF data-readout invariance: 0/50,000 diffs.</text>')
+    lines.append(f'  <text x="{W - 36}" y="{H - 9}" fill="{c["muted"]}" font-size="6.5" text-anchor="end">mizopl/we-star · mono {theme}</text>')
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
+
 def render_fig3(dark: bool) -> str:
     """Panel A: EBP vs MWPM orthogonality & saturation; Panel B: 5 documented falsifications incl. WillowAQ2FE."""
     c = palette(dark)
@@ -259,6 +404,7 @@ def main() -> int:
 
     for base, fn in [
         ("fig1_willow_ablation_ladder", render_fig1),
+        ("fig2_willow_per_round_and_error_anatomy", render_fig2),
         ("fig3_willow_negative_controls_and_falsifications", render_fig3),
     ]:
         for dark in (False, True):
