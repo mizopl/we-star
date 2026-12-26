@@ -10,6 +10,16 @@
 
 Because biological failure modes look jargon-heavy while their script-breaking mechanics are straightforward, each trap below starts in plain language with a deterministic gate; all database accessions, coordinates, covariates, and exact statistics sit inside collapsible **Expert explanation** dropdowns, backed by a machine-readable JSON fixture and a zero-dependency verifier in [Section 2](#2-sentinel-index-and-reusable-ci-pack).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig_bio_preflight_traps_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig_bio_preflight_traps_light.svg">
+    <img alt="Two-panel pure-monochrome diagram showing the biomedical pre-flight sieve across 7 targets ending in 0 GPU promotions alongside six concrete sentinel signals covering PDB 9ZMO, FinnGen R12 truncation, GSE153960 fibroblast confounding, AlphaGenome 2 UNC13A blind spot, SARM1 7NAL docking failure, and exposure/baseline bounds" src="./assets/fig_bio_preflight_traps_light.svg" width="900">
+  </picture>
+  <br>
+  <sub><b>Figure 1 · Biomedical Pre-Flight Sieve &amp; Six Sentinel Signals (<code>2026-12-26</code>):</b> <b>Panel A:</b> Attrition across <code>7</code> audited targets (<code>8</code> local CPU checks, <code>10–38</code> min each) along execution order <code>M1 -&gt; [1, 2, 3b] -&gt; [3a, 4, 5, 6] -&gt; M2</code>, ending in <code>0 / 7</code> GPU runs promoted. <b>Panel B:</b> Six concrete sentinel signals encoded in <code>2026-12-26_bio_preflight_sentinels.json</code>. (<a href="./assets/fig_bio_preflight_traps_dark.svg">dark</a> · <a href="./assets/fig_bio_preflight_traps_light.svg">light</a>)</sub>
+</p>
+
 On `2026-12-26`, `we*` stopped `7 / 7` targets before launching multi-day compute using six automated traps (`Trap 1–6`) and two manual scoping checks (`M1–M2`; Target #3 triggered one intermediate single-cell follow-up before stopping):
 
 | # | Target Checked | Checks | Outcome | Why We Stopped (1-Line Summary) | Caught By |
@@ -175,6 +185,16 @@ python3 assets/check_bio_preflight_sentinels.py --live   # also verify live RCSB
 **Primary literature DOIs/PMIDs:** `PDB 9ZMO` ([`10.1021/acschembio.6c00795`](https://pubmed.ncbi.nlm.nih.gov/42993808/)); `SARM1` orthosteric base-exchange paradoxical activation ([`10.1021/acsmedchemlett.5c00189`](https://pubmed.ncbi.nlm.nih.gov/40529094/), [`10.1021/acs.jmedchem.6c00352`](https://pubmed.ncbi.nlm.nih.gov/41948869/), [`10.1038/s42004-026-02074-8`](https://pubmed.ncbi.nlm.nih.gov/42156967/), [`10.1038/s41589-025-02009-9`](https://pubmed.ncbi.nlm.nih.gov/40846996/)); `AlphaGenome` ([`10.1038/s41586-025-10014-0`](https://pubmed.ncbi.nlm.nih.gov/41606153/)); Martin-Linares et al. (`bioRxiv` `2026-10-09`, [`10.64898/2026.10.07.757366`](https://doi.org/10.64898/2026.10.07.757366)); *Brain* 2026 spinal/motor-cortex single-nucleus atlas ([`10.1093/brain/awaf426`](https://pubmed.ncbi.nlm.nih.gov/41218062/)); van Rheenen et al. 2021 ALS GWAS (`GCST90027164`, [`10.1038/s41588-021-00973-1`](https://pubmed.ncbi.nlm.nih.gov/34873335/)); Strausz et al. 2024 Lyme GWAS ([`PMID 38503741`](https://pubmed.ncbi.nlm.nih.gov/38503741/)); Jones et al. 2017 mosquito GWAS ([`PMID 28199695`](https://pubmed.ncbi.nlm.nih.gov/28199695/)); Inamdar et al. 2013 *Drosophila* `1-octen-3-ol` ([`PMID 24218591`](https://pubmed.ncbi.nlm.nih.gov/24218591/)); Wålinder et al. 2008 human `1-octen-3-ol` chamber ([`PMID 18706986`](https://pubmed.ncbi.nlm.nih.gov/18706986/)).
 
 **Upstream public database and license terms:** `RCSB PDB`, `UniProt`, `ChEMBL` (CC BY-SA 3.0), `NCBI GEO` / `PubMed` / `ClinVar`, `ENCODE`, `Allen Brain`, `PBMC3k`, `FinnGen R12`, `EMBL-EBI GWAS Catalog` / `Open Targets` (credible sets in the MR manifest), `RDKit` (BSD-3-Clause), `OpenMM` (MIT/LGPL), `AutoDock Vina` (Apache 2.0), `ViennaRNA 2.8.0`, `SpliceAI`, `Pangolin`, and `AlphaGenome` (non-commercial research use only, `https://alphagenome.google/terms`).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig_bio_preflight_obsidian_constellation_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/fig_bio_preflight_obsidian_constellation_light.svg">
+    <img alt="Pure-monochrome Obsidian knowledge constellation across 6,353 nodes illuminating Field Notes 012 and the biology cluster with 81 lit neighbors and 213 rendered links" src="./assets/fig_bio_preflight_obsidian_constellation_light.svg" width="820">
+  </picture>
+  <br>
+  <sub><b>Figure 2 · <code>we*</code> Knowledge Constellation (Obsidian Vault · <code>6,353</code> Nodes):</b> Two-hop illumination anchored on this dispatch and our biology cluster (<code>81</code> lit neighbors, <code>213</code> rendered links), mapping how these seven pre-flight stops connect to our open-science archive. (<a href="./assets/fig_bio_preflight_obsidian_constellation_dark.svg">dark</a> · <a href="./assets/fig_bio_preflight_obsidian_constellation_light.svg">light</a>)</sub>
+</p>
 
 If any gate threshold looks miscalibrated or an open dataset resolves one of the gaps noted above, please open an issue on [`mizopl/we-star`](https://github.com/mizopl/we-star).
 

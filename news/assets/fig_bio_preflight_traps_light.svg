@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 588" width="960" height="588">
+<rect width="960" height="588" fill="#fafaf8"/>
+<text x="36" y="40" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Biomedical Pre-Flight Sieve &amp; Six Concrete Harness Traps (2026-12-26)</text>
+<text x="36" y="61" fill="#4f5765" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.2">Eight local CPU checks (10-38 min each) across 7 biomedical targets: 0 / 7 promoted to GPU; 6 automated traps + 2 manual checks.</text>
+<line x1="36" y1="76" x2="924" y2="76" stroke="#d3d8e1" stroke-width="1"/>
+<rect x="36" y="92" width="408" height="448" rx="6" fill="#ffffff" stroke="#d3d8e1" stroke-width="1"/>
+<text x="54" y="118" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">PANEL A · PRE-FLIGHT SIEVE (7 TARGETS -&gt; 0 GPU)</text>
+<line x1="54" y1="130" x2="426" y2="130" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="54" y="142" width="372" height="58" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="66" y="160" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.6" font-weight="600">Order: M1 -&gt; [1, 2, 3b] -&gt; [3a, 4, 5, 6] -&gt; M2</text>
+<text x="66" y="176" fill="#4f5765" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.2">Stop-compute triage (carries false-negative risk at cutoffs)</text>
+<text x="66" y="191" fill="#4f5765" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.2">0 GPU runs · 4 companion manifests + CI fixture v1.1.0</text>
+<text x="54" y="228" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500">Biomedical targets audited (8 CPU checks)</text>
+<text x="426" y="228" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600" text-anchor="end">7</text>
+<rect x="54" y="235" width="340" height="12" rx="2" fill="none" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="54" y="235" width="340" height="12" rx="2" fill="#1a1e24"/>
+<text x="54" y="261" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2">T1 mRNA · T2 MERFISH · T3-T7 ALS/genomics/docking</text>
+<text x="54" y="290" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500">After M1: Literature &amp; Class-Liability Check</text>
+<text x="426" y="290" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600" text-anchor="end">5</text>
+<rect x="54" y="297" width="340" height="12" rx="2" fill="none" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="54" y="297" width="243" height="12" rx="2" fill="#1a1e24"/>
+<text x="54" y="323" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2">Stopped T4 (SARM1 BEXi) &amp; T5 (Oct 2026 preprint)</text>
+<text x="54" y="352" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500">After Ingestion Gates [Traps 1, 2, 3b]</text>
+<text x="426" y="352" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600" text-anchor="end">4</text>
+<rect x="54" y="359" width="340" height="12" rx="2" fill="none" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="54" y="359" width="194" height="12" rx="2" fill="#6f7989"/>
+<text x="54" y="385" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2">Stopped T6 (FinnGen API/GEO); also T4 (PDB 9ZMO)</text>
+<text x="54" y="414" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500">After Calibration &amp; Scale [Traps 3a, 4, 5, 6]</text>
+<text x="426" y="414" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600" text-anchor="end">1</text>
+<rect x="54" y="421" width="340" height="12" rx="2" fill="none" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="54" y="421" width="49" height="12" rx="2" fill="#6f7989"/>
+<text x="54" y="447" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2">Stopped T1, T2, T3; also T4 (7NAL) &amp; T5 (UNC13A)</text>
+<text x="54" y="476" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500">After M2: Specificity Comparator (Promoted)</text>
+<text x="426" y="476" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600" text-anchor="end">0</text>
+<rect x="54" y="483" width="340" height="12" rx="2" fill="none" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="54" y="509" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2">Stopped T7 (n=6 SOD1/FUS &amp; FTLD-TAU comparators)</text>
+<rect x="460" y="92" width="464" height="448" rx="6" fill="#ffffff" stroke="#d3d8e1" stroke-width="1"/>
+<text x="478" y="118" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">PANEL B · SIX CONCRETE SENTINEL SIGNALS</text>
+<line x1="478" y1="130" x2="906" y2="130" stroke="#d3d8e1" stroke-width="0.9"/>
+<rect x="478" y="142" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="159" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 1</text>
+<text x="894" y="159" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">SURROGATE_TARGET_MISMATCH</text>
+<text x="490" y="176" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">PDB 9ZMO maps to cousin PIP4K2A (P48426), not PIKfyve</text>
+<text x="490" y="191" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">27.3% global ID · 13/26 6A pocket · R197&lt;-&gt;E1938 flip</text>
+<rect x="478" y="207" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="224" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 2</text>
+<text x="894" y="224" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">SILENT_API_TRUNCATION</text>
+<text x="490" y="241" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">FinnGen R12 /api/variant/ masks p &gt;= 0.05 rows to null</text>
+<text x="490" y="256" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">2,296/2,470 null (max p=0.0496) · appendicitis p=2.6e-3</text>
+<rect x="478" y="272" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="289" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 3</text>
+<text x="894" y="289" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">COMPOSITION_CONFOUNDED</text>
+<text x="490" y="306" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">GSE153960 spinal spikes vanish on fibroblast module</text>
+<text x="490" y="321" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">86%-106% CYP1B1 absorbed · GSE64583 iPSC / GSE56504</text>
+<rect x="478" y="337" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="354" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 4</text>
+<text x="894" y="354" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">OOD_REGIME_BLIND_SPOT</text>
+<text x="490" y="371" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">AlphaGenome 2 misses conditional UNC13A rs12973192</text>
+<text x="490" y="386" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">0.9997 Atlas AUROC vs 0.077 &lt; 0.116 · 6/6 tested VUS</text>
+<rect x="478" y="402" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="419" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 5</text>
+<text x="894" y="419" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">SCORER_UNCALIBRATED</text>
+<text x="490" y="436" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">Charge-blind Vina fails native NMN in SARM1 (7NAL)</text>
+<text x="490" y="451" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">NMN 3.61A (#18/35) vs flat neutral #4/35 (#13/35 GBSA)</text>
+<rect x="478" y="467" width="428" height="57" rx="4" fill="#eef0f4" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="490" y="484" fill="#111317" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.8" font-weight="600">TRAP 6</text>
+<text x="894" y="484" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="8.8" text-anchor="end">BELOW_PHYSICAL_SCALE</text>
+<text x="490" y="501" fill="#111317" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="500">Scale bounds &amp; simple baselines stop runs early</text>
+<text x="490" y="516" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.0">1-octen-3-ol 429x-4,720x below limit · 3.94% mean mRNA</text>
+<line x1="36" y1="556" x2="924" y2="556" stroke="#d3d8e1" stroke-width="0.9"/>
+<text x="36" y="574" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.4">mizopl/we-star · Field Notes #012 · check_bio_preflight_sentinels.py --live</text>
+<text x="924" y="574" fill="#4f5765" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.4" text-anchor="end">Pure Monochrome · Adaptive Dark/Light</text>
+</svg>
