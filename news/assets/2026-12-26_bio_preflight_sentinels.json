@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.1.0",
+  "date": "2026-12-26",
+  "source_note": "../2026-12-26_field_notes_seven_bio_preflight_stops_and_six_harness_traps.md",
+  "automated_harness_gates": [
+    {
+      "id": "trap_1_surrogate_structure",
+      "name": "Entity and Binding-Pocket Identity Gate",
+      "failure_codes": [
+        "SURROGATE_TARGET_MISMATCH",
+        "LOCAL_POCKET_DISORDER_WARN"
+      ],
+      "public_target": {
+        "pdb_id": "9ZMO",
+        "ligand_id": "A1C3F",
+        "intended_uniprot_id": "Q9Y2I7",
+        "actual_uniprot_id": "P48426",
+        "doi": "10.1021/acschembio.6c00795",
+        "pmid": "42993808",
+        "live_check_url": "https://data.rcsb.org/rest/v1/core/polymer_entity/9ZMO/1"
+      },
+      "sentinels": {
+        "intended_target": "PIKfyve",
+        "surrogate_protein": "PIP4K2A6mut",
+        "fallback_wt_cryoem_pdb": "7K2V"
+      },
+      "observed_failure": {
+        "global_sequence_identity": 0.273,
+        "pocket_6A_aligned_matches": 13,
+        "pocket_6A_aligned_total": 26,
+        "pocket_6A_identity": 0.5,
+        "first_shell_charge_flips": 1,
+        "hinge_flip_detail": "R197 (+1) vs E1938 (-1) at 3.74 A",
+        "covalent_cys_shift_A": 12.69,
+        "covalent_cys_bfactor_range_A2": [
+          160.0,
+          214.0
+        ]
+      },
+      "assertions": [
+        {
+          "metric": "pocket_6A_identity",
+          "op": ">=",
+          "threshold": 0.85,
+          "override_if": "pdb_entity_uniprot_id == intended_uniprot_id",
+          "on_fail_code": "SURROGATE_TARGET_MISMATCH",
+          "severity": "hard_stop",
+          "scope": "all_3d_structures"
+        },
+        {
+          "metric": "first_shell_6A_charge_flips",
+          "op": "==",
+          "threshold": 0,
+          "on_fail_code": "SURROGATE_TARGET_MISMATCH",
+          "severity": "hard_stop",
+          "scope": "all_3d_structures"
+        },
+        {
+          "metric": "reactive_atom_bfactor_over_median",
+          "op": "<=",
+          "threshold": 2.0,
+          "on_fail_code": "LOCAL_POCKET_DISORDER_WARN",
+          "severity": "warn_escalate_md",
+          "scope": "xray_crystal_only"
+        }
+      ],
+      "manifest_file": null
+    },
+    {
+      "id": "trap_2_api_survivorship_truncation",
+      "name": "API Completeness and Canary Gate",
+      "failure_codes": [
+        "SILENT_API_TRUNCATION",
+        "CANARY_CONTROL_FAIL"
+      ],
+      "public_target": {
+        "endpoint_template": "https://r12.finngen.fi/api/variant/{chr}:{pos}:{ref}:{alt}",
+        "example_variant": "9:27551042:C:T",
+        "example_rsid": "rs2453565",
+        "live_check_url": "https://r12.finngen.fi/api/variant/9:27551042:C:T"
+      },
+      "sentinels": {
+        "positive_controls": [
+          "G6_ALS",
+          "LDL-C"
+        ],
+        "negative_controls": [
+          "K11_APPENDACUT",
+          "H7_MYOPIA"
+        ]
+      },
+      "observed_failure": {
+        "example_rows_total": 2470,
+        "example_rows_non_null": 174,
+        "example_rows_null": 2296,
+        "example_max_non_null_p": 0.049618,
+        "spurious_appendicitis_or": 1.389,
+        "spurious_appendicitis_p": 0.0026,
+        "unbiased_binomial_k_of_11": {
+          "G6_ALS": {
+            "k": 5,
+            "p": 0.000112
+          },
+          "AB1_LYME": {
+            "k": 1,
+            "p": 0.4312
+          },
+          "K11_APPENDACUT": {
+            "k": 2,
+            "p": 0.1019
+          },
+          "H7_MYOPIA": {
+            "k": 0,
+            "p": 1.0
+          }
+        }
+      },
+      "assertions": [
+        {
+          "metric": "api_null_truncation_signature",
+          "op": "==",
+          "threshold": false,
+          "definition": "n_rows >= 20 and null_rate >= 0.10 and max(non_null_pvals) <= 0.05",
+          "on_fail_code": "SILENT_API_TRUNCATION",
+          "severity": "hard_stop",
+          "scope": "statistical_web_apis"
+        },
+        {
+          "metric": "positive_control_passes_expected_direction",
+          "op": "==",
+          "threshold": true,
+          "on_fail_code": "CANARY_CONTROL_FAIL",
+          "severity": "hard_stop",
+          "scope": "well_powered_positive_control"
+        },
+        {
+          "metric": "min_negative_control_fdr",
+          "op": ">=",
+          "threshold": 0.05,
+          "on_fail_code": "CANARY_CONTROL_FAIL",
+          "severity": "hard_stop",
+          "scope": "at_least_2_unrelated_negative_controls"
+        }
+      ],
+      "manifest_file": "2026-12-26_audit_manifests/als_mr_instruments_and_finngen_audit.json"
+    },
+    {
+      "id": "trap_3_composition_and_mixed_geo",
+      "name": "Cell-Type Composition and Per-Sample Metadata Gate",
+      "failure_codes": [
+        "COMPOSITION_CONFOUNDED",
+        "METADATA_SCHEMA_MISMATCH"
+      ],
+      "public_target": {
+        "bulk_geo_id": "GSE153960",
+        "snrna_doi": "10.1093/brain/awaf426",
+        "snrna_pmid": "41218062",
+        "mixed_geo_ids": [
+          "GSE64583",
+          "GSE56504"
+        ]
+      },
+      "sentinels": {
+        "perivascular_meningeal_fibroblast_5gene_module": [
+          "COL1A1",
+          "COL1A2",
+          "COL3A1",
+          "DCN",
+          "LUM"
+        ],
+        "excluded_culture_marker": "mTeSR-1 (iPSC clones in GSE64583)",
+        "mixed_cell_types_in_GSE56504": [
+          "laser-captured motor neurons",
+          "primary fibroblasts"
+        ]
+      },
+      "observed_failure": {
+        "lumbar_cyp1b1_attenuation_pct": 86.2,
+        "lumbar_cyp1b1_adjusted_p": 0.157,
+        "cervical_cyp1b1_attenuation_pct": 105.6,
+        "cervical_cyp1b1_adjusted_p": 0.705,
+        "fibroblast_cyp1b1_within_cell_p": 0.97,
+        "spinal_pericyte_cyp1b1_log2cpm_adj": -4.14,
+        "spinal_pericyte_cyp1b1_nominal_p": 0.013
+      },
+      "assertions": [
+        {
+          "metric": "bulk_effect_retention_after_non_target_compartment_adjustment",
+          "op": ">=",
+          "threshold": 0.5,
+          "on_fail_code": "COMPOSITION_CONFOUNDED",
+          "severity": "hard_stop",
+          "scope": "non_target_compartments_only"
+        },
+        {
+          "metric": "bulk_adjusted_p",
+          "op": "<",
+          "threshold": 0.05,
+          "on_fail_code": "COMPOSITION_CONFOUNDED",
+          "severity": "hard_stop",
+          "scope": "non_target_compartments_only"
+        },
+        {
+          "metric": "per_sample_metadata_allowlist_match_rate",
+          "op": "==",
+          "threshold": 1.0,
+          "on_fail_code": "METADATA_SCHEMA_MISMATCH",
+          "severity": "hard_stop",
+          "scope": "all_geo_samples"
+        }
+      ],
+      "manifest_file": null
+    },
+    {
+      "id": "trap_4_healthy_only_ood_blind_spot",
+      "name": "Disease-State Canary and Baseline-Saturation Gate",
+      "failure_codes": [
+        "OOD_REGIME_BLIND_SPOT",
+        "BASELINE_SATURATED"
+      ],
+      "public_target": {
+        "model_name": "AlphaGenome 2",
+        "package_version": "alphagenome 2.1.0",
+        "track_ontology_id": "CL:0000100",
+        "paper_doi": "10.1038/s41586-025-10014-0",
+        "prior_preprint_doi": "10.64898/2026.10.07.757366"
+      },
+      "sentinels": {
+        "constitutive_benchmark_counts": {
+          "pathogenic_likely_pathogenic": 46,
+          "benign_likely_benign": 210,
+          "uncertain_significance": 98
+        },
+        "disease_state_positive_controls": [
+          "UNC13A rs12973192 (C>G)",
+          "UNC13A rs12608932 (A>C)"
+        ],
+        "non_risk_allele_comparator": "UNC13A rs12973192 (C>T)",
+        "high_basal_usage_comparator": "STMN2 CE2a",
+        "existing_baselines": [
+          "SpliceAI",
+          "Pangolin"
+        ]
+      },
+      "observed_failure": {
+        "atlas_avi_splicing_auroc_all": 0.9997,
+        "atlas_avi_splicing_auroc_hard_noncanonical": 0.9989,
+        "ag2_unc13a_rs12973192_delta": 0.077,
+        "ag2_unc13a_rs12608932_delta": 0.06,
+        "ag2_unc13a_non_risk_ct_delta": 0.116,
+        "unc13a_basal_reference_splice_usage": 0.0005,
+        "stmn2_ce2a_basal_usage_range": [
+          0.035,
+          0.046
+        ],
+        "head_to_head_tested_noncanonical_vus_flagged_by_spliceai": "6/6",
+        "h2h_manifest_note": "In clinvar_als_354_variants_grch38.tsv, is_hard_noncanonical marks labeled PLP/BLB rows; h2h_role=='VUS' marks the 6 head-to-head splicing VUS + 1 3'UTR VUS scored with SpliceAI/Pangolin."
+      },
+      "assertions": [
+        {
+          "metric": "abs_disease_state_positive_minus_abs_non_risk",
+          "op": ">",
+          "threshold": 0.0,
+          "on_fail_code": "OOD_REGIME_BLIND_SPOT",
+          "severity": "hard_stop",
+          "scope": "state_conditional_variant_scans",
+          "definition": "abs(disease_state_positive_score) - abs(non_risk_allele_score)"
+        },
+        {
+          "metric": "disease_state_positive_benign_percentile",
+          "op": ">",
+          "threshold": 95.0,
+          "on_fail_code": "OOD_REGIME_BLIND_SPOT",
+          "severity": "hard_stop",
+          "scope": "state_conditional_variant_scans"
+        },
+        {
+          "metric": "net_new_calibrated_top_k_fraction_over_baselines",
+          "op": ">",
+          "threshold": 0.0,
+          "on_fail_code": "BASELINE_SATURATED",
+          "severity": "hard_stop",
+          "scope": "calibrated_precision_floor"
+        }
+      ],
+      "manifest_file": "2026-12-26_audit_manifests/clinvar_als_354_variants_grch38.tsv"
+    },
+    {
+      "id": "trap_5_uncalibrated_fast_scorer",
+      "name": "Docking Scorer Self-Calibration and Matched-Decoy Gate",
+      "failure_codes": [
+        "SCORER_UNCALIBRATED",
+        "DECOY_INDISTINGUISHABLE"
+      ],
+      "public_target": {
+        "pdb_id": "7NAL",
+        "pocket_name": "SARM1 armadillo-repeat (ARM) domain",
+        "box_center_xyz_A": [
+          226.264,
+          186.562,
+          169.161
+        ],
+        "box_size_xyz_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "panel_box_size_xyz_A": [
+          22.0,
+          22.0,
+          22.0
+        ],
+        "software": [
+          "AutoDock Vina v1.2.5",
+          "RDKit 2026.9.1",
+          "OpenMM 8.6.1"
+        ]
+      },
+      "sentinels": {
+        "native_partner": {
+          "id": "nmn",
+          "formal_charge": -1,
+          "note": "zwitterionic nicotinamide mononucleotide"
+        },
+        "neutral_false_positive": {
+          "id": "pityriacitrin",
+          "formal_charge": 0
+        },
+        "phosphorylated_decoys_q_minus_2": [
+          "ump",
+          "g6p"
+        ],
+        "unique_ligands_in_manifest": 35,
+        "deduplication_note": "Dropped 1 duplicate SMILES row (dec_benzanthracene carried chrysene SMILES) from initial 36-row panel; dec_chrysene retained."
+      },
+      "observed_failure": {
+        "nmn_vina_top1_kcal_mol": -8.676,
+        "nmn_vina_redock_rmsd_A": 3.61,
+        "nmn_modes_below_2_95A": 0,
+        "nmn_total_modes": 20,
+        "pityriacitrin_vina_top1_kcal_mol": -10.071,
+        "pityriacitrin_vina_rank_of_35": 4,
+        "nmn_vina_rank_of_35": 18,
+        "pityriacitrin_gbsa_rank_of_35": 13,
+        "nmn_gbsa_best_kcal_mol": 14.85,
+        "ump_gbsa_kcal_mol": 7.59,
+        "g6p_gbsa_kcal_mol": 9.1
+      },
+      "assertions": [
+        {
+          "metric": "native_coligand_symmetry_corrected_rmsd_A",
+          "op": "<",
+          "threshold": 2.0,
+          "on_fail_code": "SCORER_UNCALIBRATED",
+          "severity": "quarantine_scoring_protocol",
+          "scope": "non_covalent_holo_complexes_with_conserved_waters"
+        },
+        {
+          "metric": "native_coligand_matched_decoy_top_pct",
+          "op": "<=",
+          "threshold": 10.0,
+          "on_fail_code": "SCORER_UNCALIBRATED",
+          "severity": "quarantine_scoring_protocol",
+          "scope": "mw_clogp_charge_matched_decoys"
+        },
+        {
+          "metric": "candidate_matched_decoy_percentile",
+          "op": ">",
+          "threshold": 95.0,
+          "on_fail_code": "DECOY_INDISTINGUISHABLE",
+          "severity": "reject_candidate",
+          "scope": "at_least_20_matched_decoys"
+        }
+      ],
+      "manifest_file": "2026-12-26_audit_manifests/sarm1_7nal_35_unique_ligands_docking_gbsa.tsv"
+    },
+    {
+      "id": "trap_6_scale_and_baseline_headroom",
+      "name": "Physical Scale and Simple-Baseline Headroom Gate",
+      "failure_codes": [
+        "BELOW_PHYSICAL_SCALE",
+        "INSUFFICIENT_HEADROOM"
+      ],
+      "public_target": {
+        "volatile_compound": "1-octen-3-ol",
+        "spatial_datasets": [
+          "Allen Brain 26217x500 (L=25/w=4, L=20/w=5)",
+          "PBMC3k 1000-gene (L=31/w=4, L=24/w=5)"
+        ],
+        "mrna_conditions": [
+          "Q9HD15_CDS",
+          "RBD_CDS",
+          "eGFP_CDS",
+          "RBD_BNT5UTR",
+          "eGFP_BNT5UTR"
+        ],
+        "mrna_software": "ViennaRNA 2.8.0"
+      },
+      "sentinels": {
+        "insect_neurotoxicity_pmid": "24218591",
+        "human_irritation_pmid": "18706986",
+        "merfish_simple_baseline": "expression-weighted bulk bit balancing",
+        "mrna_simple_baseline": "codon-lattice DP + greedy motif repair + 250-step polish"
+      },
+      "observed_failure": {
+        "one_octen_3_ol_upper_bound_ppb": [
+          0.11,
+          1.17
+        ],
+        "margin_below_insect_0_5_ppm": [
+          429.0,
+          4720.0
+        ],
+        "margin_below_human_10_mg_m3": [
+          1636.0,
+          18000.0
+        ],
+        "merfish_qap_delta_error_pct": [
+          0.02,
+          0.11
+        ],
+        "mrna_mean_relative_average_unpaired_prob_headroom_pct": 3.94,
+        "mrna_egfp_headroom_pct": 0.0
+      },
+      "assertions": [
+        {
+          "metric": "upper_bound_exposure_over_active_threshold",
+          "op": ">=",
+          "threshold": 0.1,
+          "on_fail_code": "BELOW_PHYSICAL_SCALE",
+          "severity": "hard_stop",
+          "scope": "check_bioaccumulation_and_reactive_metabolites"
+        },
+        {
+          "metric": "relative_headroom_over_simple_baseline_pct",
+          "op": ">=",
+          "threshold": 5.0,
+          "on_fail_code": "INSUFFICIENT_HEADROOM",
+          "severity": "hard_stop",
+          "scope": "require_meaningful_baseline_error_floor"
+        }
+      ],
+      "manifest_file": null
+    }
+  ],
+  "manual_scoping_checks": [
+    {
+      "id": "M1_literature_and_class_liability",
+      "name": "Last-18-Months Literature, Preprint, and Drug-Class Liability Check",
+      "example_dois": [
+        "10.1021/acsmedchemlett.5c00189",
+        "10.1021/acs.jmedchem.6c00352",
+        "10.1038/s42004-026-02074-8",
+        "10.1038/s41589-025-02009-9",
+        "10.64898/2026.10.07.757366"
+      ],
+      "manifest_file": null
+    },
+    {
+      "id": "M2_mechanism_specificity_comparator",
+      "name": "Genetic Non-Pathology Comparator Check at Mechanistic Readout",
+      "knockdown_datasets_10": [
+        "Appocher-SKNBE2",
+        "Brown-SHSY5Y",
+        "Brown-SKNBE2",
+        "Brown-i3Cortical",
+        "Ferguson-HeLA",
+        "Humphrey-i3Cortical",
+        "Klim-MotorNeuron",
+        "Melamed-SHSY5Y",
+        "Seddighi-i3Cortical",
+        "Vargas-i3LMN"
+      ],
+      "comparators": [
+        "SOD1/FUS genetic non-TDP-43 ALS (n=6 spinal donors)",
+        "FTLD-TAU frontal cortex (n=6 donors)"
+      ],
+      "manifest_file": "2026-12-26_audit_manifests/tdp43_pufa_nvu_gene_panel_grch38.tsv"
+    }
+  ]
+}
