@@ -1,0 +1,46 @@
+{
+  "schema": "willow.v2.2.speed_and_parity_gate.1",
+  "note": "Bit-exact parity gate (0/200,000 prediction diffs vs v2.1 checkpoints) and end-to-end pipeline wall-time comparison on 4 benchmark runs: single-arm M=1 local Apple M5 Max engine (8 CPU MWPM workers) vs v2.1 12-arm comparator sweep (4 workers). Note hardware confounder: the two v2.1 d=3 reference runs used Colab CUDA (pytorch_cuda_fp32) while v2.2 ran on local M5 Max MLX; the same-hardware M5 Max d=5 ratio is 10.86x (91.39s vs 992.8s). The 13.98x ratio is pipeline wall-time reduction, NOT an algorithmic EBP speedup.",
+  "total_shots_verified": 200000,
+  "total_pred_diffs": 0,
+  "total_fast_wall_s": 110.0,
+  "total_v21_ref_wall_s": 1537.6,
+  "aggregate_speedup_x": 13.98,
+  "workers": 8,
+  "eval_every": 6,
+  "runs": {
+    "d3_at_q8_9_X_r30": {
+      "n_shots": 50000,
+      "pred_diffs": 0,
+      "fast_wall_s": 3.36,
+      "v21_ref_wall_s": 75.2,
+      "v21_ref_backend": "pytorch_cuda_fp32",
+      "speedup_x": 22.39
+    },
+    "d3_at_q8_9_Z_r210": {
+      "n_shots": 50000,
+      "pred_diffs": 0,
+      "fast_wall_s": 15.26,
+      "v21_ref_wall_s": 469.6,
+      "v21_ref_backend": "pytorch_cuda_fp32",
+      "speedup_x": 30.78
+    },
+    "d5_at_q8_7_X_r30": {
+      "n_shots": 50000,
+      "pred_diffs": 0,
+      "fast_wall_s": 8.0,
+      "v21_ref_wall_s": 98.7,
+      "v21_ref_backend": "mlx_fp32",
+      "speedup_x": 12.34
+    },
+    "d5_at_q8_7_Z_r210": {
+      "n_shots": 50000,
+      "pred_diffs": 0,
+      "fast_wall_s": 83.39,
+      "v21_ref_wall_s": 894.1,
+      "v21_ref_backend": "mlx_fp32",
+      "speedup_x": 10.72
+    }
+  },
+  "same_hardware_d5_mlx_ratio_x": 10.86
+}

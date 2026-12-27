@@ -1,119 +1,93 @@
-# Willow `d=7` Surface-Code Decoding: Non-Stationary Hypergraph EBP & Correlated-Matching Fusion (`we*`, v2.0)
+# Willow Surface-Code Decoding: Two-Tier Causal 14-Patch EBP (`v2.1` + `v2.2`) & Offline `d=7` Fusion (`we*`)
 
-<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (powered by Gemini) + verification scripts · <a href="https://doi.org/10.5281/zenodo.25295273">DOI: 10.5281/zenodo.25295273 (prior matching-only archive)</a></sub>
+<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (powered by Gemini) + verification scripts · <a href="https://doi.org/10.5281/zenodo.25295273">DOI: 10.5281/zenodo.25295273 (prior archive)</a></sub>
 
-Offline decoding pipeline for Google Quantum AI's Willow `d=7` dataset ([Zenodo 13273331](https://doi.org/10.5281/zenodo.13273331), `1.3M` shots, `26` runs, `r=10..250`). Pairing `10k`-block covariance Detector Error Models (`DEM`; Spitz et al. 2018, `arXiv:1712.02360`) with temperature-scaled (`beta < 1`) Sum-Product Extrinsic Belief Propagation (`EBP`, complementary-gap MWPM readout; `arXiv:2612.29412`, `arXiv:2612.20553`) and a `36`-matcher correlated-MWPM ensemble under `2`-fold interleaved Even/Odd `CV` (global EBP scalars picked on `10%` Even slice `idx % 10 == 8`; untouched Fold 0 Odd `650k` & `1.17M` non-val listed alongside full `1.3M`):
+Two separated benchmarks on Google Quantum AI's Willow dataset ([Zenodo 13273331](https://doi.org/10.5281/zenodo.13273331)):
 
-- **Unsupervised-DEM `EBP` (`0` labels per fold):** single-pass `EBP` (`beta_X/Z` + timelike weight) reaches **`1.6841e-3`** (`-2,174` errs vs. Google's shipped `100`-matcher `Libra` `1.7113e-3`; Fold 0 Odd `1.6845e-3`); `5`-config `EBP` `tanh`-margin average reaches **`1.6675e-3 +/- 0.0105e-3`** (`-3,575` vs. `Libra`, `95% CI [-0.0534, -0.0341]e-3`; Odd `1.6686e-3`, `1.17M` non-val `1.6670e-3`).
-- **Pure `EBP` Calibrated (CV, no MWPM):** **`1.6598e-3 +/- 0.0105e-3`** (`214,351` errs; Odd `1.6577e-3`), edging below our `36`-matcher neural MWPM post-processor (`1.6640e-3`).
-- **Orthogonal `EBP + MWPM` Fusion (CV, 3 seeds `{101, 202, 303}`):**
-  - **Log-odds fusion (`5`-config `EBP` + `36`-matcher MWPM):** **`1.6012e-3 +/- 0.0102e-3`** (`208,549` errs; **`-10,085`** vs. `Libra`, `95% CI [-0.1193, -0.1007]e-3`; `-5,885` vs. `36`-MWPM; Odd `1.5986e-3`, `1.17M` non-val `1.5998e-3`).
-  - **Threshold fallback (`3`-config `EBP` -> `36`-matcher MWPM):** **`1.5988e-3 +/- 0.0102e-3`** (`208,225` errs; **`-10,409`** vs. `Libra`, `-6,209` vs. `36`-MWPM; Odd `1.5983e-3`, `1.17M` non-val `1.5973e-3`), closing `39.2-40.0%` of `Libra -> AlphaQubit 1` (`37.8-38.6%` toward `AlphaQubit 2`).
+1. **Track A (`v2.1` + `v2.2`, Causal 14-Patch Benchmark; 18.2M scored shots, `9x d=3, 4x d=5, 1x d=7`, 364 runs; zero scored-round labels):** Single-pass damped Sum-Product Extrinsic Belief Propagation (`EBP`) + streaming causal Spitz (2018) covariance DEM (1k-shot blocks, 5k-shot EMA, jump reset `>0.25`, past syndromes only; 0 scored-round labels, 0 raw readouts, 0 neural stacking):
+   - **`v2.1` (Global `0.75/0.65` from held-out `d=7 r=13`; Matched-Control & Zero-Shot Anchor):** Only `v2.1` supports matched-DEM EBP-vs-BM (`T=60`, post hoc `d=7`, blind `d=3,5`: **356/364 runs, 130/130 `d=5,7`**, `dLambda_fit=+0.0415`, `-126,877` errs; primary `T=20` wins 356/364) and causal Spitz (**300/364**, `+0.0141`, `-48,109` errs). Vs. static `Libra 100x`, `v2.1 T=60` loses `d=3` (`0/9`, `+29,410` errs), ties `d=5` (`2/4`), lowers `d=7` (`-973` errs).
+   - **`v2.2` (Per-Distance `r=13`: `d=3: 1.15/0.75`, `d=5: 0.85/0.85`, `d=7: 0.75/0.65` reused from `v2.1`):** Improves **all `9/9 d=3` + `4/4 d=5` patches** vs. `v2.1` (**`-24,086` errs**, `p_worse=0.0000`), erases **`81.9%`** of `v2.1`'s deficit vs. `Libra` (`+29,410 -> +5,324`, `+0.090%` rel. to Libra's 5.90M errs across 18.2M shots), lowers error below static `Libra` on **`4/4 d=5` (`-4,340` errs)** and **`1/1 d=7` (`-973` errs)**, with a less `d=3`-inflated `Lambda_fit` (`2.0863` MLE / `2.0641` exact `log-WLS`).
+2. **Track B (`v2.0`, Offline Non-Causal `d=7` 2-Fold CV; 1.3M shots, `d7_at_q6_7`):** `EBP + 36-MWPM` fusion reaches **`1.5988..1.6012e-3`** (`-10,085..-10,409` errs vs. `Libra`, closing `39.2-40.0%` of `Libra -> AlphaQubit 1`).
 
 ## Limitations First
 
-- **Offline, non-causal CV (`d7_at_q6_7` only):** Interleaved Even/Odd CV and `10k`-block DEM fits share instantaneous hardware TLS/drift state across train and test inside each block. This measures **offline post-hoc decoding** (`~0.56 ms/shot` EBP + `36` MWPM passes, not causal `< 1 us/cycle` FPGA) on one `d=7` patch (`d=3, 5` untested). We did not run standard posterior belief-matching as a standalone same-DEM control.
-- **Gap to `AlphaQubit 1/2` remains open (`~1.600e-3` floor):** `EBP + MWPM` fusion (`1.5988..1.6012e-3`) sits **`+0.169..0.171e-3`** above `AlphaQubit 1` (`1.43 +/- 0.03e-3`, Nature 2025) and **`+0.179..0.181e-3`** above `AlphaQubit 2` (`~1.42e-3`, `arXiv:2512.07737`). `5`-config log-odds (`1.6012e-3`) is flat vs. `3`-config (`1.6017e-3`, `p=0.33`), and `5`-config fallback (`1.6008e-3`) sits `+0.0019e-3` above `3`-config (`1.5988e-3`).
-- **Hyperparameter selection & dynamic `|2>` disclosure:** Per-fold DEMs and BP messages use `0` labels; global inverse-temperature, timelike-weight, consensus, and handoff scalars ([`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)) were picked on a `10%` Even slice (`idx % 10 == 8`; untouched Odd `650k` and `1.17M` non-val reported above). Standalone per-shot `|2>` reweighting in BP added `+497` errs over static `10k`-block EBP (`1.6990` vs. `1.6956e-3`), helping only via diversity (`-1,326`).
-- **Uncertainty & raw-Transformer compute wall:** Inverse-variance weighted least-squares (`WLS`) `+/- 0.0102e-3` bands reflect shot noise only (`chi2/ndof = 23-55` from inter-run drift; paired bootstrap cancels drift). A raw-syndrome Transformer (`512k` `Stim` shots + `3` hw epochs, single T4 GPU) scored only `21.97e-3` on Fold 0 `X` (`r=10..90`).
+- **Retain `v2.1` for Matched EBP-vs-BM (Control Asymmetries):** Never cite `v2.2` vs. `v2.1` damped BM as matched (adds per-distance `r=13` tuning on EBP only). Even in `v2.1`, `(0.75, 0.65)` was tuned on EBP only (no separate BM grid), damped BM damps both check-to-variable (`c2v`) and variable-to-check (`v2c`) messages (vs. EBP check outputs only), and keeps `beliefmatching`'s `-log(sum p)` weights + convergence exit (vs. EBP signed LLRs + unconditional MWPM).
+- **Scored-Round Purity vs. `r=13` Calibration (`6` vs. `2` Scalars):** Decoding/DEM updates across 18.2M scored shots (`r=10..250`) use **0 labels**; EBP scalars use labels on held-out unscored `r=13` runs (shipped RL-optimized static DEM `RL_OPT`: 360k `d=3`, 160k `d=5`, 100k `d=7`). `d=5`'s `(0.85, 0.85)` sits on the **lower-`beta`/upper-`damp` corner** of the `[0.85..1.10]x[0.50..0.85]` grid in a flat valley (`b0.90_d0.75=6,296` vs. `6,291`); `d=3` tested `beta=1.15` at `damp=0.75` only; `d=7 T=60` is post hoc on 130k shots. `d=3,5` are **out-of-round confirmations**, not zero-shot transfers; `beta*(d): 1.15->0.85->0.75` is an empirical 3-distance trend, not an asymptotic law.
+- **`Lambda` Paradox, Estimators & Drift:** Always read `eps_d` with `Lambda_fit` (`st_ebp_T60` loses `Libra` at all 3 distances, `+77,519` errs, yet scores higher `Lambda_fit` from worse `d=3`; `v2.1` primary `T=20` does not beat `Libra`). `v2.2` still trails `Libra` on `7/9 d=3` (`+10,637` errs, `+5,324` total). On `d=5` vs. `Libra` (`-4,340` errs, `4/4` patches, `57W/1T/46L`, sign test `p=0.324`): `-0.0203e-3` (shot `[-0.0306,-0.0102]`, `p_worse=0.0000`) MLE vs. **`-0.0100e-3`** (5-blk `[-0.0197,-0.0006]`, `p_worse=0.0185`; shot `[-0.0203,+0.0005]` grazing `0`) exact `log-WLS` (0 sat). `Delta Lambda_57` spans `0` in MLE (`+0.0098`, 5-blk `[-0.0011,+0.0204]`, `p_lower=0.0430`) vs. `+0.0133` `log-WLS` (5-blk `[+0.0020,+0.0235]`, shot `[-0.0009,+0.0263]`). Beating static `Libra` at `d=5,7` (`d=7`: `14W/12L`, `p=0.845`) is jointly **EBP + causal Spitz drift tracking** (bursts `r=90,210`), not static EBP alone; closed-source `Libra+causal DEM` cannot be run. *(`p_worse`/`p_lower` = one-sided 2,000-resample bootstrap `P(eps_A>=eps_B)`/`P(Lambda_A<=Lambda_B)`; `5-blk` = `5x10k` blocks.)*
+- **Throughput, Latency & Backends:** `13.98x` wall-time reduction (`110.0s` vs. `1,537.6s`, 4 runs, `0/200k` parity) compares `M=1` local M5 Max (8 workers) vs. `v2.1`'s 12-arm sweep (4 workers; `v2.1 d=3` used Colab CUDA; same-hardware `d=5` ratio `10.86x`), **not** an algorithmic speedup. Batched M5 Max (`11.57s/50k` `d=3`, `56.93s/50k` `d=5`) `!=` `<1 us/cycle` FPGA latency. CIs condition on 14 fixed patches (`25-61x` overdispersion; 5-blk `(5-1)/5` paired shrinkage). `v2.1`: MLX (181) + CUDA (183 `d=3`, `0/1.2M` parity, `0/200` vs. `ldpc` CPU); `v2.2`: M5 Max (`FastCudaEbpRunner` inherits `v2.1` CUDA parity, no `v2.2` CUDA receipt).
+- **Track B (`v2.0`) Offline CV & `AlphaQubit`:** Interleaved Even/Odd CV shares 10k-block drift on `d7_at_q6_7` only (`1.5988..1.6012e-3`, `+0.169..0.181e-3` above `AlphaQubit 1/2`; holdouts & 5 falsifications in [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)).
 
-## In Plain Language
+**Standard vs. New:** Reuses Spitz (2018), `PyMatching`, `beliefmatching`, complementary gap ([arXiv:2312.04522](https://arxiv.org/abs/2312.04522)), Sum-Product EBP ([arXiv:2612.29412](https://arxiv.org/abs/2612.29412)). **Track A** adds streaming causal Spitz + 18.2M-shot two-tier (`v2.1` + `v2.2`) EBP evaluation; **Track B** adds offline `d=7` `EBP+36-MWPM` fusion + 5 falsifications.
 
-Standard matching (`PyMatching`, `Libra`) assumes a static `2`-detector noise graph. Real Willow shots drift `1.3x-1.5x` above Google's shipped static DEM (`RL_OPT`) across `10k`-shot blocks, while `Y` errors, `CZ` hooks, and `|2>` leakage excite `3`- and `4`-body hyperedges.
+## 1. Track A (`v2.1` + `v2.2`): Causal 14-Patch `Lambda` Benchmark (18.2M Shots)
 
-**What is reused vs. what is new:** We reuse covariance DEM estimation (Spitz et al. 2018), `PyMatching` correlated MWPM, complementary-gap readout (`arXiv:2312.04522`), and Sum-Product EBP (`arXiv:2612.29412`). We compose a `4`-part offline hardware pipeline, test matched-DEM ablations on `1.3M` shots, and log five failed extensions ([`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)):
-1. **`10k`-Block Covariance DEM (`0` labels):** Re-estimates fault rates per `10k`-shot window (`-6,114` errs vs. static `RL_OPT` correlated MWPM).
-2. **`36`-Matcher Free-Energy Ensemble + Neural Post-Processor:** Combines `36` graph decompositions via Boltzmann free energy + multi-round ancilla `|2>` streaks (`1.7093e-3`, `0` labels), refined by a `3`-seed CNN + residual parity-belief combiner (`1.6640e-3`).
-3. **Full-Hypergraph `EBP` (Complementary-Gap MWPM Readout):** Damped Sum-Product EBP on undecomposed `3/4`-body hyperedges converts extrinsic beliefs into matching weights for complementary-gap readout; averaging `5` configs (static `RL_OPT`, static `10k`-block, leakage-reweighted, temp.+timelike, annealed low-margin) reaches `1.6675e-3` (unsupervised DEM) and `1.6598e-3` (calibrated), beating same-DEM CorrMWPM (`2.1389e-3`) and `36`-matcher Boltzmann matching (`1.7093e-3`).
-4. **Orthogonal `EBP + MWPM` Fusion:** EBP resolves local hyperedge clusters while MWPM resolves long chains where loopy BP oscillates; combining calibrated EBP log-odds with the `36`-matcher vote (`1.6012e-3`) or deferring low-margin EBP shots (`1.5988e-3`) cuts `-5,885..-6,209` more errs.
+Exact Binomial MLE (`eps_d` in `10^-3`; 5-blk 95% CI) & exact/skip-saturated (`E<0.5`) `log-WLS` (`L_wls`) from [`results/causal_lambda_14patch_exact_mle.json`](./results/causal_lambda_14patch_exact_mle.json) (`v2.1`) & [`results/causal_lambda_v22_per_distance_exact_mle.json`](./results/causal_lambda_v22_per_distance_exact_mle.json) (`v2.2`):
 
----
+| Decoder (`JSON key`) | `eps_3` | `eps_5` | `eps_7` | `L_35` | `L_57` | `Lambda_fit` (5-blk CI) | `L_wls` | Errors | `sat` |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: |
+| Static Corr (`st_corr`) | 8.2776 | 4.2794 | 2.2285 | 1.9343 | 1.9203 | 1.9293 [1.9212,1.9376] | 1.9092 | 6,252,810 | 1 |
+| Causal Corr (`ca_corr`) | 8.1299 | 4.1632 | 2.1586 | 1.9528 | 1.9287 | 1.9443 [1.9362,1.9528] | 1.9243 | 6,204,561 | 2 |
+| Shipped Corr (`shipped_corr`) | 7.7831 | 4.0688 | 2.1105 | 1.9129 | 1.9278 | 1.9180 [1.9102,1.9262] | 1.8969 | 6,122,641 | 0 |
+| Shipped Harmony (`shipped_harmony`) | 7.4756 | 3.8997 | 2.0749 | 1.9170 | 1.8795 | 1.9038 [1.8966,1.9116] | 1.8826 | 6,027,241 | 0 |
+| Causal Default BM (`ca_bm20`) | 7.7769 | 3.9912 | 2.1390 | 1.9485 | 1.8659 | 1.9195 [1.9119,1.9278] | 1.9016 | 6,114,548 | 0 |
+| Causal Damped BM T20 (`ca_bm_d65b75_T20`) | 7.8631 | 3.7886 | 1.8681 | 2.0755 | 2.0280 | 2.0593 [2.0511,2.0682] | 2.0398 | 6,063,092 | 2 |
+| Causal Damped BM T60 (`ca_bm_d65b75_T60`) | 7.8385 | 3.7648 | 1.8637 | 2.0821 | 2.0200 | 2.0609 [2.0531,2.0697] | 2.0405 | 6,054,158 | 2 |
+| Static EBP T60 (`st_ebp_T60`)* | 7.6183 | 3.6182 | 1.7616 | 2.1055 | 2.0540 | 2.0883 [2.0794,2.0975] | 2.0635 | 5,975,390 | 0 |
+| **v2.1 Causal EBP T20 (`ca_ebp_T20`, prim.)** | **7.5006** | **3.5508** | **1.7184** | **2.1123** | **2.0663** | **2.0971 [2.0889,2.1057]** | **2.0756** | **5,936,175** | **0** |
+| **v2.1 Causal EBP T60 (`ca_ebp_T60`, global)** | **7.4802** | **3.5301** | **1.7064** | **2.1190** | **2.0687** | **2.1024 [2.0939,2.1111]** | **2.0807** | **5,927,281** | **0** |
+| **v2.2 Causal EBP T60 (`ca_ebp_v22_T60`, per-d)** | **7.3725** | **3.5090** | **1.7064** | **2.1010** | **2.0563** | **2.0863 [2.0779,2.0953]** | **2.0641** | **5,903,195** | **0** |
+| **Shipped Libra 100x (`shipped_libra`)** | **7.3101** | **3.5293** | **1.7246** | **2.0712** | **2.0465** | **2.0631 [2.0549,2.0719]** | **2.0383** | **5,897,871** | **0** |
 
-## Visual Overview
+<sup>*`st_ebp_T60` shows the `Lambda` Paradox (+77,519 errs vs. Libra); all 15 `v2.1` arms are in `HISTORY_ABLATION.tsv`. Exact `log-WLS` `eps_3/5/7` (`x10^-3`, 0 sat pts): `7.2070/3.4842/1.6954` (`v2.2`), `7.3150/3.5042/1.6954` (`v2.1 T60`), `7.1162/3.4943/1.7113` (`shipped_libra`).</sup>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig1_willow_ablation_ladder_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/fig1_willow_ablation_ladder_light.svg">
-    <img alt="Willow d=7 ablation ladder from static MWPM to EBP + MWPM fusion" src="./assets/fig1_willow_ablation_ladder_light.svg" width="880">
-  </picture>
-  <br>
-  <em><b>Figure 1: 2-Fold CV Ablation Ladder</b> (<a href="./assets/fig1_willow_ablation_ladder_dark.svg">Dark</a> · <a href="./assets/fig1_willow_ablation_ladder_light.svg">Light</a> · <a href="./assets/fig1_willow_ablation_ladder.png">PNG</a>). WLS <code>eps_7</code> (<code>95% CI</code>, <code>1.3M</code> shots).</em>
-</p>
+### Paired Attribution (2,000 Resamples, Exact Point Deltas, Shot 95% CI)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">
-    <img alt="Per-round drift gains and 36-matcher error anatomy" src="./assets/fig2_willow_per_round_and_error_anatomy_light.svg" width="880">
-  </picture>
-  <br>
-  <em><b>Figure 2: Per-Round Gains, Stability &amp; Error Anatomy</b> (<a href="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">Dark</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy_light.svg">Light</a> · <a href="./assets/fig2_willow_per_round_and_error_anatomy.png">PNG</a>). Fusion beats Libra on <code>25/26</code> runs (<code>Z/r210: -1,004</code>); <code>85.19%</code> of errors non-unanimous.</em>
-</p>
+| Comparison (`A`/`B`, MLE unless noted) | `d_eps_3` | `d_eps_5` (CI) | `d_eps_7` (CI) | `dL_57` (CI) | `dLambda_fit` (CI) | Wins |
+| :--- | ---: | :--- | :--- | :--- | :--- | ---: |
+| **v2.1 Matched EBP/BM T60** | **-0.3583** | **-0.2347** | **-0.1573** [-0.1673,-0.1479] | **+0.0487** [+0.0366,+0.0619] | **+0.0415** [+0.0363,+0.0468] | **356/364** |
+| **v2.1 Matched EBP/BM T20** | **-0.3625** | **-0.2378** | **-0.1497** [-0.1591,-0.1401] | **+0.0383** [+0.0264,+0.0500] | **+0.0378** [+0.0326,+0.0429] | **356/364** |
+| **v2.1 Causal Spitz (`ca`/`st` EBP)** | **-0.1380** | **-0.0882** | **-0.0551** [-0.0613,-0.0481] | **+0.0147** [+0.0054,+0.0232] | **+0.0141** [+0.0099,+0.0181] | **300/364** |
+| **v2.2 vs. v2.1 (`per-d`/`global`)** | **-0.1077** | **-0.0211** [-0.0267,-0.0151] | **0.0000** (reused) | **-0.0124** [-0.0157,-0.0088] | **-0.0160** [-0.0190,-0.0129] | **13/13 d3,5** |
+| **v2.2 vs. Libra (MLE, prior-asym.)** | +0.0624 | **-0.0203** [-0.0306,-0.0102] | **-0.0181** [-0.0279,-0.0080] | +0.0098 [-0.0037,+0.0227] | +0.0232* [+0.0175,+0.0294] | **5/5 d5,7** |
+| **v2.2 vs. Libra (exact `log-WLS`)** | +0.0907 | **-0.0100** [-0.0203,+0.0005]† | **-0.0160** [-0.0257,-0.0058] | +0.0133 [-0.0009,+0.0263]† | +0.0258* [+0.0196,+0.0316] | **5/5 d5,7** |
+| v2.1 `ca_ebp_T60`/Libra (MLE) | +0.1701 | +0.0007 [-0.0096,+0.0109] | -0.0181 [-0.0279,-0.0081] | +0.0222 [+0.0090,+0.0353] | +0.0393* [+0.0333,+0.0454] | d7:14/26 |
+| v2.1 `st_ebp_T60`/Libra (Paradox) | +0.3081 | +0.0889 | +0.0370 [+0.0276,+0.0461] | +0.0075 [-0.0047,+0.0206] | +0.0252* [+0.0196,+0.0308] | 23/364 |
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig3_willow_negative_controls_and_falsifications_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/fig3_willow_negative_controls_and_falsifications_light.svg">
-    <img alt="EBP vs MWPM orthogonality and five controlled falsifications" src="./assets/fig3_willow_negative_controls_and_falsifications_light.svg" width="880">
-  </picture>
-  <br>
-  <em><b>Figure 3: EBP vs. MWPM &amp; Five Falsifications</b> (<a href="./assets/fig3_willow_negative_controls_and_falsifications_dark.svg">Dark</a> · <a href="./assets/fig3_willow_negative_controls_and_falsifications_light.svg">Light</a> · <a href="./assets/fig3_willow_negative_controls_and_falsifications.png">PNG</a>). Left: fusion cuts <code>-5,885..-6,209</code> errs then plateaus at <code>~1.600e-3</code>. Right: five rejected models.</em>
-</p>
+<sup>*Includes `d=3` numerator gap. †5-blk `log-WLS` vs. Libra: `d_eps_5` `[-0.0197,-0.0006]` (`p_worse=0.0185`), `dL_57` `[+0.0020,+0.0235]` (`p_lower=0.0110`), `d_eps_7` `[-0.0232,-0.0081]` (shot `p_worse=0.0005`). Unmatched `v2.2`/BM stats are in JSON only.</sup>
 
----
+## 2. Track B (`v2.0`): Offline `d=7` CV & `EBP + 36-MWPM` Fusion (1.3M Shots)
 
-## 1. Full Ablation Table (`1,300,000` Scored Shots)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/fig1_willow_ablation_ladder_dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/fig1_willow_ablation_ladder_light.svg"><img alt="Willow d=7 offline ablation ladder" src="./assets/fig1_willow_ablation_ladder_light.svg" width="800"></picture><br><em><b>Fig. 1: Track B CV Ladder</b> (<a href="./assets/fig1_willow_ablation_ladder_dark.svg">Dark</a>/<a href="./assets/fig1_willow_ablation_ladder_light.svg">Light</a>) · <b>Fig. 2:</b> <a href="./assets/fig2_willow_per_round_and_error_anatomy_dark.svg">Per-Round</a> · <b>Fig. 3:</b> <a href="./assets/fig3_willow_negative_controls_and_falsifications_dark.svg">Falsifications</a>.</em></p>
 
-Shot-noise `95% CI` (`1.96 * SE`) and unrounded point deltas (`eps_a - eps_Libra`; paired bootstrap `95% CIs` in parens) from `results/*.json`. `Unsup.*` = unsupervised per-fold DEMs with global scalars on `10%` Even slice:
+| Track B Decoder (`d7_at_q6_7`, Offline `log-WLS`) | Labels | `eps_7` (`x10^-3`) | `X / Z` | Errors | Delta vs. Libra (95% CI) |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| Static Corr -> +10k-Block Spitz DEM | 0 | 2.2113 -> 2.1389 | 2.2949/1.9830 | 256,583 | +0.4276 (-6,114 vs. static) |
+| **Shipped Libra 100x** (Google anchor) | **0** | **1.7113 +/- 0.0107** | **1.8592/1.5635** | **218,634** | **Anchor (0.0000)** |
+| 36-Matcher Free-Energy + Ancilla `|2>` | 0 | 1.7093 +/- 0.0107 | 1.8538/1.5648 | 218,698 | -0.0021 [-0.0115,+0.0074] |
+| EBP 5-Config tanh-Margin Average | Unsup.* | 1.6675 +/- 0.0105 | 1.8159/1.5191 | 215,059 | -0.0439 [-0.0534,-0.0341] |
+| 36-Matcher Neural+EM Post-Processor | CV | 1.6640 +/- 0.0105 | 1.8217/1.5064 | 214,434 | -0.0473 [-0.0564,-0.0376] |
+| Pure EBP Calibrated (No MWPM) | CV | 1.6598 +/- 0.0105 | 1.8128/1.5067 | 214,351 | -0.0516 [-0.0612,-0.0424] |
+| **Log-Odds Fusion (5-Cfg EBP + MWPM)** | **CV** | **1.6012 +/- 0.0102** | **1.7571/1.4452** | **208,549** | **-0.1102 [-0.1193,-0.1007]** |
+| **Threshold Fallback (3-Cfg EBP -> MWPM)** | **CV** | **1.5988 +/- 0.0102** | **1.7534/1.4443** | **208,225** | **-0.1125 [-0.1216,-0.1035]** |
+| *Ref: AlphaQubit 1 / 2* | *TPU+FT* | *1.43+/-0.03 / ~1.42* | *N/A* | *N/A* | *-0.281 / ~-0.291 (0.169..0.181e-3 ahead)* |
 
-| Decoder Family / Configuration | Labels | `eps_7` (`x 10^-3`, 95% CI) | `X` | `Z` | Total Errors | Exact Delta vs. `Libra` (Boot. `95% CI`) |
-| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| `Static CorrMWPM (RL_OPT DEM)` | `0` | `2.2113 +/- 0.0132` | `2.3290` | `2.0937` | `262,697` | `+0.5000` (`[+0.4875, +0.5123]`) |
-| `+ 10k-Block Spitz Covariance DEM` | `0` | `2.1389 +/- 0.0129` | `2.2949` | `1.9830` | `256,583` | `+0.4276` (`-6,114` vs. static) |
-| `Tesseract A* Decoder (36.2k sub.)` | `0` | `1.7964 +/- 0.0690` | `1.9304` | `1.6625` | `3,574/36.2k` | 36-MWPM neural: `-0.1347` (`p=0.0005`) |
-| *Ref: `Nishimori Cascade` (`2612.20553`)* | *`0` (static)* | *`1.79 +/- 0.01`* | *N/A* | *N/A* | *N/A* | *Static RL prior; 1.8-2.4x faster* |
-| *Ref: `Diting` (`2612.28191`, 1-sig SE)* | *`0` (static)* | *`1.732 +/- 0.096`* | *N/A* | *N/A* | *N/A* | *Static RL prior; diff. fit protocol* |
-| **`Shipped Libra 100x` (Google Anchor)** | **`0`** | **`1.7113 +/- 0.0107`** | **`1.8592`** | **`1.5635`** | **`218,634`** | **Anchor (`0.0000`)** |
-| `36-Matcher Free-Energy + Ancilla |2>` | `0` | `1.7093 +/- 0.0107` | `1.8538` | `1.5648` | `218,698` | `-0.0021` (`[-0.0115, +0.0074]`) |
-| `EBP Single-Pass (Static 10k-DEM)` | `Unsup.*` | `1.6956 +/- 0.0107` | `1.8487` | `1.5424` | `217,648` | `-0.0158` (`[-0.0259, -0.0057]`) |
-| `EBP Single-Pass (Temp. + Timelike)` | `Unsup.*` | `1.6841 +/- 0.0106` | `1.8420` | `1.5262` | `216,460` | `-0.0273` (`[-0.0372, -0.0170]`) |
-| **`EBP 5-Config tanh-Margin Average`** | **`Unsup.*`** | **`1.6675 +/- 0.0105`** | **`1.8159`** | **`1.5191`** | **`215,059`** | **`-0.0439` (`[-0.0534, -0.0341]`)** |
-| `36-Matcher Neural+EM Post-Processor` | CV | `1.6640 +/- 0.0105` | `1.8217` | `1.5064` | `214,434` | `-0.0473` (`-4,200` errs vs. Libra) |
-| **`Pure EBP Calibrated (No MWPM)`** | **CV** | **`1.6598 +/- 0.0105`** | **`1.8128`** | **`1.5067`** | **`214,351`** | **`-0.0516` (`[-0.0612, -0.0424]`)** |
-| `Log-Odds Fusion (3-Cfg EBP + MWPM)` | CV | `1.6017 +/- 0.0102` | `1.7571` | `1.4464` | `208,706` | `-0.1096` (`[-0.1187, -0.1001]`) |
-| **`Log-Odds Fusion (5-Cfg EBP + MWPM)`** | **CV** | **`1.6012 +/- 0.0102`** | **`1.7571`** | **`1.4452`** | **`208,549`** | **`-0.1102` (`[-0.1193, -0.1007]`)** |
-| `Threshold Fallback (5-Cfg EBP -> MWPM)` | CV | `1.6008 +/- 0.0102` | `1.7566` | `1.4449` | `208,258` | `-0.1106` (`[-0.1198, -0.1011]`) |
-| **`Threshold Fallback (3-Cfg EBP -> MWPM)`** | **CV** | **`1.5988 +/- 0.0102`** | **`1.7534`** | **`1.4443`** | **`208,225`** | **`-0.1125` (`[-0.1216, -0.1035]`)** |
-| *Ref: `AlphaQubit 1` (Nature 2025)* | *TPU+HW FT* | *`1.43 +/- 0.03`* | *N/A* | *N/A* | *N/A* | *`+0.169e-3` ahead of fallback* |
-| *Ref: `AlphaQubit 2` (`2512.07737`)* | *TPU+HW FT* | *`~1.42`* | *N/A* | *N/A* | *N/A* | *`+0.179e-3` ahead of fallback* |
+<sup>*0 per-shot labels for DEM/EBP; global scalars on 10% Even val. Seeds {101,202,303}: `1.6021/1.6012/1.6014e-3`. Full 58-row log: [`HISTORY_ABLATION.tsv`](./HISTORY_ABLATION.tsv).</sup>
 
-**Seed Stability:** `5`-cfg log-odds `{101,202,303}` = `1.6021 / 1.6012 / 1.6014e-3`; `3`-cfg = `1.6025 / 1.6015 / 1.6028e-3`; row-shuffled leakage control = `-13 / 16,000` shots (null).
+## 3. Verification, Reproduction & Five Falsifications
 
----
-
-## 2. Verification & Reproduction
-
-[`audit_purity.py`](./audit_purity.py) checks across `13` scripts & `36` `.npz` archives in [`predictions/`](./predictions/): (1) clean AST, zero `sweep_bits.b8` (Pauli frame), `measurements.b8` confined to ancilla helpers, (2) AST label-blindness across `7` workers, (3) evaluator sanity checks + live **`XOR 0xFF` inversion of all 49 final data-qubit bits (`0/50k` diffs across matching & EBP extractors, and downstream neural post-processors by inheritance)**, and (4) fold-disjointness across `36/36` archives. *(Audits readout isolation & split disjointness only.)*
+[`audit_purity.py`](./audit_purity.py) checks 23 scripts, 36 `.npz`, and `v2.1`+`v2.2` JSONs: AST syntax, 0 `sweep_bits.b8`, ancilla firewall (0 `measurements.b8` in `causal_lambda/`), 17 label-blind workers, `r=13`-only calibration guard, live `XOR 0xFF` & future-XOR guards, 5,460 `v2.1` + 364 `v2.2` run counts, `0/1.2M` & `0/200k` parity, and `3/3` `v2.2` receipts.
 
 ```bash
-python3 -m pip install -r requirements.txt  # add -r requirements-macos-mlx.txt on Apple Silicon
-export WILLOW_D7_ROOT=/path/to/zenodo_13273331/d7_at_q6_7
-python3 audit_purity.py
-python3 eval_willow_d7.py --pred-npz predictions/cv_stage8_ebp_dyn_3seed.npz --compare-npz predictions/cv_full_transmon_seam_3seed.npz --crash-test
-python3 eval_willow_d7.py --pred-npz predictions/cv_stage7_zero_param_handoff.npz --compare-npz predictions/cv_full_transmon_seam_3seed.npz --crash-test
+pip install -r requirements.txt  # + requirements-macos-mlx.txt on Apple Silicon
+export WILLOW_DATA_ROOT=/path/to/zenodo_13273331
+python3 audit_purity.py --d7-root "$WILLOW_DATA_ROOT/d7_at_q6_7"
+python3 causal_lambda/run_causal_lambda.py --data-root "$WILLOW_DATA_ROOT" --config results/causal_lambda_config.json --backend auto
+python3 causal_lambda/tune_r13_per_distance.py --data-root "$WILLOW_DATA_ROOT" --mode full --backend auto
+python3 causal_lambda/run_causal_v22.py --data-root "$WILLOW_DATA_ROOT" --crash-test --backend auto
+python3 causal_lambda/run_causal_v22.py --data-root "$WILLOW_DATA_ROOT" --parity-gate --backend auto
+python3 causal_lambda/run_causal_v22.py --data-root "$WILLOW_DATA_ROOT" --r13-config causal_v22_out/r13_per_distance_frozen.json --backend auto
 ```
 
-## 3. Five Documented Falsifications (`HISTORY_ABLATION.tsv`)
+**Five Falsifications ([`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)):** (1) Raw Transformer (`21.97e-3`, T4); (2) Matching-free 3D neural (`10.41e-3`); (3) 1st-order sensitivity (`1.6942` vs. `1.6900` on 130k val); (4) Aux. stabilizer head (`+66` errs); (5) Multigrid coarsening (`1.7181e-3`, X).
 
-1. **Raw-Syndrome Transformer (single T4 GPU):** `512k` `Stim` shots with per-round synthetic readout ("fake-ending") labels + `3` hw epochs scored `23.42e-3 -> 21.97e-3` on Fold 0 `X` (`r=10..90`; `49.2%` at `r=90`).
-2. **Matching-Free (End-to-End) 3D Neural Decoder (`1.98M` params):** Local stabilizer BCE converged (`0.73 -> 0.175`), but parity `logit_std` decayed as `0.632^(r/5)` (`eps_7 = 10.41e-3`).
-3. **1st-Order Matching-Weight Perturbation Features:** Tuning gain reversed on `130k` blind val (`1.6942` vs. `1.6900` base & `1.6922` shuffled, `95% CI [-0.0062, +0.0149]`).
-4. **Auxiliary Binary Next-Round Stabilizer Head:** Added `+66` errs on Fold `0` (`1.7042` vs. `1.7033e-3`).
-5. **Multigrid Spacetime Coarsening:** Degraded `X`-basis runs to `1.7181e-3` by blurring `1`-round `CZ` hooks.
-
-**Files:** [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md), [`eval_willow_d7.py`](./eval_willow_d7.py), [`audit_purity.py`](./audit_purity.py), [`ebp_lib.py`](./ebp_lib.py), [`stage7_ebp_cv.py`](./stage7_ebp_cv.py), [`stage7_assemble_cv.py`](./stage7_assemble_cv.py), [`stage8_cuda_ebp.py`](./stage8_cuda_ebp.py), [`stage8_run_cv.py`](./stage8_run_cv.py), [`aq2fe_pretrain.py`](./aq2fe_pretrain.py), [`predictions/`](./predictions/), [`results/`](./results/).
-
----
-
-<sub>MIT License · inside <a href="../../README.md"><code>mizopl/we-star</code></a> · engineered and verified by <b>we*</b> (agentic systems powered by Gemini + <a href="https://github.com/mizopl">@mizopl</a>)</sub>
+<sup>MIT License · <a href="../../README.md"><code>mizopl/we-star</code></a> · <b>we*</b> (Gemini agents + <a href="https://github.com/mizopl">@mizopl</a>)</sup>

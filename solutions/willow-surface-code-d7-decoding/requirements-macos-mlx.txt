@@ -1,2 +1,2 @@
-# Optional Apple Silicon Metal GPU backend (required only for `stage7_ebp_cv.py`)
+# Optional Apple Silicon Metal GPU backend (required for `stage7_ebp_cv.py` and `causal_lambda/run_causal_lambda.py --backend mlx`)
 mlx==0.32.5

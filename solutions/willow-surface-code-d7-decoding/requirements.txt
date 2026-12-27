@@ -1,5 +1,5 @@
-# Core cross-platform Python environment (Linux/CUDA & macOS) for Willow d=7 decoding
-# For Apple Silicon Metal EBP (`stage7_ebp_cv.py`), also install `requirements-macos-mlx.txt`.
+# Core cross-platform Python environment (Linux/CUDA & macOS) for Willow surface-code decoding (v2.1)
+# For Apple Silicon Metal EBP (`stage7_ebp_cv.py`, `causal_lambda/run_causal_lambda.py --backend mlx`), also install `requirements-macos-mlx.txt`.
 numpy==2.2.6
 scipy==1.16.3
 stim==1.16.0
@@ -9,6 +9,7 @@ mwpf==0.2.19
 sinter==1.16.0
 ldpc==2.4.1
 torch==2.14.1
+ninja>=1.11
 frozendict==2.5.1
 scikit-learn==1.7.2
 lightgbm==4.7.0

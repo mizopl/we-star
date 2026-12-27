@@ -1,0 +1,40 @@
+{
+  "schema": "willow.v2.2.crash_test.1",
+  "note": "3-vector verification: (1) Label-Blind-Decode-AST (static AST check confirming zero label/readout tokens in decode path), (2) Causal-Leakage (runtime bit-flipping of all future shots t>=2000 gives 0.0 LLR/W/pred diff on past blocks while future block 3 shifts >5.0), and (3) Determinism (0 diffs across repeated runs).",
+  "status": "PASS",
+  "vectors": [
+    "Label-Blind-Decode-AST",
+    "Causal-Leakage",
+    "Determinism"
+  ],
+  "checks": {
+    "d3_at_q8_9_X_r30": {
+      "beta": 1.15,
+      "damp": 0.75,
+      "t_cut": 2000,
+      "label_blind_decode_path": true,
+      "causal_llr_max_diff": 0.0,
+      "causal_W_max_diff": 0.0,
+      "causal_pred_diffs": 0,
+      "det_llr_max_diff": 0.0,
+      "det_W_max_diff": 0.0,
+      "det_pred_diffs": 0,
+      "non_trivial_block0_to_block1_llr_shift": 2.269603,
+      "future_block3_llr_shift_under_mutation": 5.160545
+    },
+    "d5_at_q8_7_Z_r30": {
+      "beta": 0.85,
+      "damp": 0.85,
+      "t_cut": 2000,
+      "label_blind_decode_path": true,
+      "causal_llr_max_diff": 0.0,
+      "causal_W_max_diff": 0.0,
+      "causal_pred_diffs": 0,
+      "det_llr_max_diff": 0.0,
+      "det_W_max_diff": 0.0,
+      "det_pred_diffs": 0,
+      "non_trivial_block0_to_block1_llr_shift": 2.14227,
+      "future_block3_llr_shift_under_mutation": 5.074535
+    }
+  }
+}
