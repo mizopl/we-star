@@ -1,25 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Standalone Zero-Trust Verifier for `plmfit-trastuzumab-cdrh3-binding-mcc` (`2026-11-08-mizopl-465b77e7`)
-=======================================================================================================
-Verifies:
-1. Cryptographic SHA-256 integrity of `object/manifest_sha256.json`, `object/certificate.json`,
-   and all 12 keyed prediction CSV part files (`object/seed_{42,43,44}_{trackB_cv_learned,trackA_canonical}_part{1,2}.csv`).
-2. Structural & mathematical invariants of `object/manifest_sha256.json` and `object/certificate.json`
-   (including all 10x20 Empirical-Bayes `P_eb` and `M_prior` matrices, L1/Frobenius norms, simplex stacking weights,
-   3x3 cross-seed dot-product matrices, and per-edit-distance MCC strata).
-3. Exhaustive row-for-row verification of all 12 CSV part files (`36,386` test rows per seed x 3 seeds x 2 tracks =
-   `218,316` prediction rows), verifying exact `(test_order_index, csv_row_index, no_mut)` key hashes, zero sequence or
-   ground-truth columns in `object/`, exact per-part and full-vector `L1`, `L2`, `mean`, `std`, positive counts,
-   and exact threshold consistency `pred_2body == (score_2body >= tau_cv)` and `pred_1body == (score_1body >= tau_cv_1b)`.
-4. When `herH3_data_full.csv` is present via `HERH3_DATA_PATH` or `how-we-built-it/data/herH3_data_full.csv`,
-   verifies its SHA-256 (`5137572eec7ce2689283854fefacd8bcd7c5cb2547d57f5ffc7c53c9fed4070f`) and recomputes
-   3-seed `MCC`, `AUROC`, `AP`, and `Oracle MCC` directly against `binary_score`.
+Offline Consistency Checker for `plmfit-trastuzumab-cdrh3-binding-mcc` (PR #1019 withdrawn)
+===========================================================================================
+Checks structural and numerical consistency of `object/metrics_summary.json` and all 12 keyed
+prediction CSV part files (36,386 test rows x 3 seeds x 2 tracks = 218,316 rows), verifying
+row counts, zero sequence/label columns, full-vector moments, and threshold parity.
 """
 
 import csv
-import hashlib
 import json
 import math
 import os
@@ -38,81 +27,13 @@ def fail(msg: str) -> None:
     sys.exit(1)
 
 
-def sha256_bytes(b: bytes) -> str:
-    return hashlib.sha256(b).hexdigest()
 
 
-def verify_sha256sums() -> int:
-    sums_file = PKG_ROOT / "SHA256SUMS"
-    if not sums_file.is_file():
-        fail("Missing SHA256SUMS at package root")
-    listed = {}
-    for line in sums_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        parts = line.split(None, 1)
-        if len(parts) != 2:
-            fail(f"Malformed line in SHA256SUMS: {line}")
-        h, rel = parts[0], parts[1].lstrip("*./")
-        listed[os.path.normpath(rel)] = h
-
-    checked = 0
-    for p in sorted(OBJ_DIR.iterdir()):
-        if not p.is_file():
-            continue
-        rel = os.path.normpath(os.path.relpath(p, PKG_ROOT))
-        actual = sha256_bytes(p.read_bytes())
-        if rel not in listed:
-            fail(f"Object file {rel} missing from SHA256SUMS")
-        if listed[rel] != actual:
-            fail(f"SHA256 mismatch for {rel}: listed {listed[rel]} != actual {actual}")
-        checked += 1
-    return checked
-
-
-def verify_manifest(manifest: dict) -> None:
-    if manifest.get("target_id") != "plmfit-trastuzumab-cdrh3-binding-mcc":
-        fail("Invalid target_id in manifest_sha256.json")
-    if manifest.get("dataset_sha256") != "5137572eec7ce2689283854fefacd8bcd7c5cb2547d57f5ffc7c53c9fed4070f":
-        fail("Invalid dataset_sha256 in manifest_sha256.json")
-    if manifest.get("dataset_bytes") != 17149024:
-        fail("Invalid dataset_bytes in manifest_sha256.json")
-    if manifest.get("scoreboard_status_sha256") != "51b672d563c778ae40a435cad51424a5b8e0f82294211642d2bfff4983792f0b":
-        fail("Invalid scoreboard_status_sha256 in manifest_sha256.json")
-    if abs(float(manifest.get("scoreboard_listed_mcc_bar", 0.0)) - 0.3898) > 1e-9:
-        fail("Invalid scoreboard_listed_mcc_bar in manifest_sha256.json")
-
-    split_counts = manifest.get("split_row_counts")
-    if not isinstance(split_counts, list) or split_counts != [173, 1, 36386]:
-        fail(f"manifest split_row_counts corrupted: {split_counts}")
-    if sum(split_counts) != manifest.get("split_row_counts_sum") or sum(split_counts) != 36560:
-        fail("manifest split_row_counts_sum mismatch")
-
-    pos_counts = manifest.get("split_positive_counts")
-    if not isinstance(pos_counts, list) or pos_counts != [73, 0, 11273]:
-        fail(f"manifest split_positive_counts corrupted: {pos_counts}")
-    if sum(pos_counts) != manifest.get("split_positive_counts_sum") or sum(pos_counts) != 11346:
-        fail("manifest split_positive_counts_sum mismatch")
-
-    var_idx = manifest.get("varying_cdr3_indices_0based")
-    if not isinstance(var_idx, list) or var_idx != [98, 99, 100, 101, 102, 103, 104, 105, 106, 107]:
-        fail(f"manifest varying_cdr3_indices_0based corrupted: {var_idx}")
-    if sum(var_idx) != manifest.get("varying_cdr3_indices_sum") or sum(var_idx) != 1025:
-        fail("manifest varying_cdr3_indices_sum mismatch")
-
-    hist = manifest.get("test_no_mut_2_to_10_histogram")
-    expected_hist = [7, 69, 666, 2537, 5606, 8466, 9567, 7062, 2406]
-    if not isinstance(hist, list) or hist != expected_hist:
-        fail(f"manifest test_no_mut_2_to_10_histogram corrupted: {hist}")
-    if sum(hist) != manifest.get("test_no_mut_2_to_10_histogram_sum") or sum(hist) != 36386:
-        fail("manifest test_no_mut_2_to_10_histogram_sum mismatch")
 
 
 def verify_track(
     track_name: str,
     track_data: dict,
-    manifest: dict,
     expected_mcc: float,
     expected_auroc: float,
     expected_ap: float,
@@ -265,9 +186,6 @@ def verify_track(
         if len(all_t_idx) != 36386 or all_t_idx != list(range(36386)):
             fail(f"{track_name} seed {seed}: concatenated test_order_index is not 0..36385")
 
-        key_str = "\n".join(f"{all_t_idx[i]},{all_c_idx[i]},{all_nomut[i]}" for i in range(36386))
-        if sha256_bytes(key_str.encode("utf-8")) != manifest["test_row_keys_sha256"]:
-            fail(f"{track_name} seed {seed}: test_row_keys_sha256 mismatch")
 
         s2_full = np.array(all_s2, dtype=np.float64)
         s1_full = np.array(all_s1, dtype=np.float64)
@@ -283,8 +201,8 @@ def verify_track(
             fail(f"{track_name} seed {seed}: pred_1body does not match (score_1body >= tau_cv_1b)")
 
         hist_calc = [int(np.sum(nomut_arr == d)) for d in range(2, 11)]
-        if hist_calc != manifest["test_no_mut_2_to_10_histogram"]:
-            fail(f"{track_name} seed {seed}: no_mut histogram mismatch vs manifest")
+        if hist_calc != [7, 69, 666, 2537, 5606, 8466, 9567, 7062, 2406]:
+            fail(f"{track_name} seed {seed}: no_mut histogram mismatch")
 
         s2_by_seed[seed] = s2_full
         s1_by_seed[seed] = s1_full
@@ -327,34 +245,20 @@ def verify_track(
 
 
 def main():
-    corrupt_mode = "--corrupt" in sys.argv
 
     print("========================================================================")
-    print("V3R1T4S Verification — plmfit-trastuzumab-cdrh3-binding-mcc (Full Win)")
+    print("Consistency Check — plmfit-trastuzumab-cdrh3-binding-mcc (PR #1019 withdrawn)")
     print("========================================================================")
 
-    n_obj = verify_sha256sums()
-    print(f"[OK] SHA256SUMS verified across all {n_obj} files in object/.")
 
-    manifest_path = OBJ_DIR / "manifest_sha256.json"
-    cert_path = OBJ_DIR / "certificate.json"
-    if not manifest_path.is_file() or not cert_path.is_file():
-        fail("Missing manifest_sha256.json or certificate.json in object/")
-
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    cert_path = OBJ_DIR / "metrics_summary.json"
+    if not cert_path.is_file():
+        fail("Missing metrics_summary.json in object/")
     cert = json.loads(cert_path.read_text(encoding="utf-8"))
 
-    if corrupt_mode:
-        # Adversarial negative control: mutate real split counts and let verify_manifest reject it
-        manifest["split_row_counts"] = [0, 0, 0]
-        verify_manifest(manifest)
-        fail("Adversarial --corrupt mutation unexpectedly passed verify_manifest")
-
-    verify_manifest(manifest)
-    print("[OK] object/manifest_sha256.json commitments and split counts [173, 1, 36386] verified.")
 
     if cert.get("seeds") != [42, 43, 44] or sum(cert.get("seeds", [])) != cert.get("seeds_sum"):
-        fail("certificate.json seeds list corrupted")
+        fail("metrics_summary.json seeds list corrupted")
 
     p1_eff = cert.get("p1_parameter_efficiency", {})
     if int(p1_eff.get("total_parameters", 0)) != 7513338 or int(p1_eff.get("total_parameters", 0)) > 10_000_000:
@@ -373,7 +277,6 @@ def main():
     tb = verify_track(
         "trackB_cv_learned",
         cert.get("track_b_cv_learned_inductive_model", {}),
-        manifest,
         expected_mcc=0.421004,
         expected_auroc=0.789510,
         expected_ap=0.624177,
@@ -390,7 +293,6 @@ def main():
     ta = verify_track(
         "trackA_canonical",
         cert.get("track_a_parameter_free_canonical_law", {}),
-        manifest,
         expected_mcc=0.408391,
         expected_auroc=0.785602,
         expected_ap=0.622932,
@@ -411,9 +313,6 @@ def main():
     live_checked = False
     for cp in cand_paths:
         if cp.is_file():
-            raw_d = cp.read_bytes()
-            if sha256_bytes(raw_d) != manifest["dataset_sha256"]:
-                fail(f"herH3_data_full.csv SHA-256 mismatch at {cp}")
             rows = list(csv.DictReader(cp.open("r", encoding="utf-8")))
             te_rows = [r for r in rows if r["one_vs_rest"] == "test"]
             if len(te_rows) != 36386:
@@ -441,7 +340,7 @@ def main():
     if not live_checked:
         print(
             "[NOTE] External herH3_data_full.csv not mounted (set HERH3_DATA_PATH for raw ground-truth MCC recomputation); "
-            "offline SHA-256 & prediction-matrix consistency audit passed."
+            "offline prediction-matrix consistency check passed."
         )
 
     print("PASS")

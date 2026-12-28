@@ -1,15 +1,5 @@
 # Functional-Distance Stratification on Replogle K562 Perturbations
 
-<p align="center">
-  <a href="./assets/we_star_constellation_dark.svg">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-      <img alt="Obsidian vault constellation for this package" src="./assets/we_star_constellation_light.svg" width="240">
-    </picture>
-  </a>
-</p>
-
 ## Summary and Scope
 
 On the `replogle_k562_essential` CRISPRi benchmark (Ahlmann-Eltze, Huber, and Anders, *Nature Methods* 22, 1657-1661, 2025; [`const-ae/linear_perturbation_prediction-Paper`](https://github.com/const-ae/linear_perturbation_prediction-Paper), commit `bfa6eeea2bd145a1af2ec0127a2e808cc38456a9`), the error reduction of a graph-resolvent model (`hollow_loo_dual_lens`) over the paper's self-trained linear baseline (`lpm_selftrained`, `K = 10` PCA, `lambda = 0.1`) is largest in close functional neighborhoods and narrows monotonically for out-of-distribution perturbations.
@@ -29,7 +19,7 @@ Plain-text top-1,000 gene predictions for all `677` held-out perturbations (`see
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | Panel A (`seeds 1..2`, `n = 262`) | `mean` baseline | `4.1935` | `3.8211` | `0.4079` | `0.4214` |
 | Panel A (`seeds 1..2`, `n = 262`) | `lpm_selftrained` (linear re-run) | `4.0970` | `3.8056` | `0.4355` | `0.4265` |
-| Panel A (`seeds 1..2`, `n = 262`) | `lens1_only` / `lens2_only` | `4.0589` / `3.4629` | `3.6681` / `3.2403` | `0.4623` / `0.5830` | `0.4782` / `0.6050` |
+| Panel A (`seeds 1..2`, `n = 262`) | `lens1_only` (cis knockdown) / `lens2_only` (co-expression graph) | `4.0589` / `3.4629` | `3.6681` / `3.2403` | `0.4623` / `0.5830` | `0.4782` / `0.6050` |
 | Panel A (`seeds 1..2`, `n = 262`) | **`hollow_loo_dual_lens`** | **`3.3203`** | **`3.0443`** | **`0.6206`** | **`0.6450`** |
 | 5-Seed (`seeds 1..5`, `n = 677`) | `lpm_selftrained` / `mean` | `4.1680` / `4.2498` | `3.8714` / `3.8724` | `0.4371` / `0.4130` | `0.4350` / `0.4236` |
 | 5-Seed (`seeds 1..5`, `n = 677`) | **`hollow_loo_dual_lens`** | **`3.3323`** | **`3.0859`** | **`0.6333`** | **`0.6663`** |

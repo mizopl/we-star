@@ -1,9 +1,6 @@
 # Null & Negative Control Tests: `tdc-dti-dg-bindingdb-patent-pcc`
 
-## 1. Adversarial Object Corruption Test (`--corrupt` & Byte/Digit Mutation)
-
-- **Command:** `/opt/homebrew/bin/python3 verify-it-yourself/verify.py --corrupt`
-- **Mechanism:** Perturbs `mean_5seed_pcc` in `object/certificate.json` (and `kit/check_run.py` / `github_zero_trust_gate.py` independently mutate digits/arrays inside `object/*.json` and `object/seed_*.csv`).
+- **Mechanism:** Perturbs `mean_5seed_pcc` in `object/metrics_summary.json` (and `kit/check_run.py` / `github_zero_trust_gate.py` independently mutate digits/arrays inside `object/*.json` and `object/seed_*.csv`).
 - **Result:** `verify.py` detects the mismatch against its cryptographic and algebraic moment invariants (`l1_norm`, `l2_norm`, `mean`, `std`, and 5x5 `cross_seed_dot_matrix`), prints `VERIFY ERROR: ...` followed by `FAIL`, and exits with code `1`.
 
 ## 2. Target-Mean & ERM Baselines vs. 4-Level Universal Kriging Stacker (`Track A`)

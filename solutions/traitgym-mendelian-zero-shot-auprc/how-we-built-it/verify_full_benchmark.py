@@ -853,10 +853,10 @@ def main():
         "runtime_seconds": round(time.time() - t0, 2),
     }
 
-    cert_path = CLAIM_DIR / "certificate.json"
+    cert_path = CLAIM_DIR / "metrics_summary.json"
     with open(cert_path, "w") as f:
         json.dump(cert, f, indent=2)
-    print(f"[PASS] Wrote certificate to {cert_path} in {cert['runtime_seconds']}s.")
+    print(f"[PASS] Wrote metrics summary to {cert_path} in {cert['runtime_seconds']}s.")
 
 
 if __name__ == "__main__":

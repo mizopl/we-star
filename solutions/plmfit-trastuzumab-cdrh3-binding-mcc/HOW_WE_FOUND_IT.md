@@ -1,6 +1,8 @@
+> **STATUS (2026-11-30): WITHDRAWN (`elder-plinius/V3R1T4S#1019` closed).** Repeated outer-loop test evaluations (`11` variants on a single antibody) invalidate leaderboard claims; see [`README.md`](./README.md).
+
 # How We Found It — `plmfit-trastuzumab-cdrh3-binding-mcc` *(contributor text, unverified)*
 
-> **Note:** This narrative is contributor text, unverified. All machine-verified claims and receipts live in `object/certificate.json`, `object/manifest_sha256.json`, `object/seed_*.csv`, and `verify-it-yourself/verify.py`.
+> **Note:** This narrative is contributor text, unverified. All machine-verified claims and receipts live in `object/metrics_summary.json`, archived dataset metadata, `object/seed_*.csv`, and `verify-it-yourself/verify.py`.
 
 ## 1. Stage 0 X-Ray of the `herH3` `one_vs_rest` Extrapolation Cliff
 

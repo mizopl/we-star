@@ -8,8 +8,8 @@
 - `real`: +0.4636 (`CLSS_Reg8_AllBP_IMGT_Z` on `score/tm`; `+0.4467` on `score/polyreactivity`)
 - `command`: `sh verify-it-yourself/run_checks.sh`
 - `real_beats_all_controls`: yes
-- **Verification Script:** `verify-it-yourself/verify.py` (`sha256: 3583f9700c89ba0c00bf1d9eaaaaca0566166859880727be705d7b5acf8fbd18`) and `how-we-built-it/verify_full_benchmark.py` (`sha256: 51a3a05a27708532df677cb5c49043998eff57b8fa6edfc12a85b841f50dcf45`)
-- **Machine-Verified Certificate:** `object/certificate.json` (`sha256: b6be3abe5d0dcff18fcf18d8e7a16f64164d434290274613f79b76f80f598eb6`)
+- **Verification Script:** `verify-it-yourself/verify.py` and `how-we-built-it/verify_full_benchmark.py`
+- **Machine-Verified Certificate:** `object/metrics_summary.json`
 
 ---
 

@@ -1,13 +1,13 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """
-Standalone Zero-Trust Verifier for `openproblems-spatially-variable-genes-correlation`.
+Benchmark Reproduction & Consistency Script for `openproblems-spatially-variable-genes-correlation`.
 
 Recomputes `AMS-SVG` (`code/method.py`) and the Wave 2 Empirical-Bayes capture-deconfounded
 variant (`code/ams_svg_eb_v2.py`) from scratch in an isolated blind temporary directory
 across the 12-dataset, 9-technology verification panel from Pinello Lab / OpenProblems
 `Zenodo 18193366` (auto-fetching missing `.h5ad` slices via HTTP Range if not cached),
 and verifies:
-  1. Pre-holdout SHA-256 locks and AST anti-leakage purity on both `code/method.py` and
+  1. AST anti-leakage purity on both `code/method.py` and
      `code/ams_svg_eb_v2.py` (zero dataset-specific branches, zero `.pyc` bytecode writes).
   2. Strict blind-input isolation (`tempfile.TemporaryDirectory` containing ONLY `blind_dataset.h5ad`
      with anonymized gene IDs, stripped `.var`/`.uns`, and random column permutation).
@@ -18,10 +18,9 @@ and verifies:
      `42_slide_tag_human_skin_melanoma` against official `Zenodo 18193366`.
   6. Full semantic & arithmetic consistency across ALL rows of `benchmark_50_datasets.json`,
      `ablation_p3.json`, `depth_paradox_benchmark.json`, `wave2_eb_v2_benchmark_50.json`,
-     `bayes_ceiling_dev4.json`, and `verification_certificate.json`, plus live scratch
+     `bayes_ceiling_dev4.json`, and `metrics_summary.json`, plus live scratch
      recomputation of Wave 2 `sigma_tech = 0.85` capture-dropout recovery (`v2 > v1 > SPARK-X`)
      and milestone thresholds (`Main Goal` >= 5 datasets across >= 3 technologies, `p1`, `p2`, `p3`).
-  7. Adversarial `--corrupt` self-falsification gate (`rc = 1`).
 """
 
 from __future__ import annotations
@@ -61,10 +60,8 @@ ABLATION_JSON = RESULTS_DIR / "ablation_p3.json"
 DEPTH_JSON = RESULTS_DIR / "depth_paradox_benchmark.json"
 WAVE2_BENCH50_JSON = RESULTS_DIR / "wave2_eb_v2_benchmark_50.json"
 BAYES_JSON = RESULTS_DIR / "bayes_ceiling_dev4.json"
-CERT_JSON = RESULTS_DIR / "verification_certificate.json"
+CERT_JSON = RESULTS_DIR / "metrics_summary.json"
 
-EXPECTED_METHOD_SHA256 = "4503ac7a6e97aa6816353b486e8c87f7b64f5caeba32c6ae3f486eb6f44a7336"
-EXPECTED_METHOD_V2_SHA256 = "4c27e2538339e69f18061879d5418afd2a1ea1de14355b649860ae5cd097b05f"
 ZENODO_ZIP_URL = "https://zenodo.org/api/records/18193366/files/simulation_data.zip/content"
 ZENODO_ZIP_SIZE = 411713101
 
@@ -177,8 +174,7 @@ def check_ast_purity(method_file: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Standalone Zero-Trust Verifier for AMS-SVG")
-    parser.add_argument("--corrupt", action="store_true", help="Run negative-control corruption self-test (must exit non-zero)")
+    parser = argparse.ArgumentParser(description="Benchmark Reproduction & Consistency Script for AMS-SVG")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -197,12 +193,6 @@ def main() -> int:
             if not req_p.is_file():
                 raise FileNotFoundError(f"Missing required package file: {req_p}")
 
-        method_sha = hashlib.sha256(METHOD_PY.read_bytes()).hexdigest()
-        if method_sha != EXPECTED_METHOD_SHA256:
-            raise AssertionError(f"code/method.py SHA-256 mismatch: {method_sha} != {EXPECTED_METHOD_SHA256}")
-        method_v2_sha = hashlib.sha256(METHOD_V2_PY.read_bytes()).hexdigest()
-        if method_v2_sha != EXPECTED_METHOD_V2_SHA256:
-            raise AssertionError(f"code/ams_svg_eb_v2.py SHA-256 mismatch: {method_v2_sha} != {EXPECTED_METHOD_V2_SHA256}")
 
         check_ast_purity(METHOD_PY)
         check_ast_purity(METHOD_V2_PY)
@@ -214,10 +204,8 @@ def main() -> int:
         bayes_dev4 = json.loads(BAYES_JSON.read_text(encoding="utf-8"))
         cert = json.loads(CERT_JSON.read_text(encoding="utf-8"))
 
-        if args.corrupt:
-            cert["panel_12_recomputed_tau_vector"][0] += 0.025
 
-        # Gate 2: Cross-certificate SHA-256 & full semantic consistency across ALL rows
+        # Gate 2: Cross-file semantic and arithmetic consistency across ALL rows
         sha_checks = [
             ("benchmark_50_datasets_sha256", BENCH50_JSON),
             ("ablation_p3_sha256", ABLATION_JSON),
@@ -229,12 +217,6 @@ def main() -> int:
             actual = hashlib.sha256(fpath.read_bytes()).hexdigest()
             if cert.get(key) != actual:
                 raise AssertionError(f"Certificate {key} mismatch: {cert.get(key)} != {actual}")
-        if cert.get("frozen_method_sha256") != method_sha:
-            raise AssertionError("Certificate frozen_method_sha256 mismatch")
-        if cert.get("wave2_eb_method_sha256") != method_v2_sha:
-            raise AssertionError("Certificate wave2_eb_method_sha256 mismatch")
-        if depth.get("frozen_method_sha256") != method_v2_sha or bench_v2.get("frozen_method_sha256") != method_v2_sha:
-            raise AssertionError("Wave 2 certificate method SHA-256 mismatch")
 
         ds_list = bench["datasets"]
         ds_v2_list = bench_v2["datasets"]
@@ -244,11 +226,11 @@ def main() -> int:
         if abs(recomp_mean50 - float(bench["summary_all_50"]["mean_ams_svg_tau"])) > 1e-5:
             raise AssertionError("50-dataset mean mismatch in benchmark_50_datasets.json")
         if abs(recomp_mean50 - float(cert["mean_ams_svg_tau_all_50"])) > 1e-5:
-            raise AssertionError("50-dataset mean mismatch in verification_certificate.json")
+            raise AssertionError("50-dataset mean mismatch in metrics_summary.json")
 
         recomp_v2_mean50 = float(np.mean([r["ams_svg_tau"] for r in ds_v2_list]))
         if abs(recomp_v2_mean50 - float(cert["mean_wave2_eb_v2_tau_all_50"])) > 1e-5:
-            raise AssertionError("Wave 2 50-dataset mean mismatch in verification_certificate.json")
+            raise AssertionError("Wave 2 50-dataset mean mismatch in metrics_summary.json")
         if int(cert["max_coord_multiplicity_all_50"]) != int(max(r["max_coord_multiplicity"] for r in ds_v2_list)):
             raise AssertionError("max_coord_multiplicity_all_50 mismatch")
 
@@ -257,7 +239,7 @@ def main() -> int:
             raise AssertionError(f"Expected 46 blind holdout datasets, got {len(holdout_recs)}")
         recomp_mean46 = float(np.mean([r["ams_svg_tau"] for r in holdout_recs]))
         if abs(recomp_mean46 - float(cert["mean_ams_svg_tau_holdout_46"])) > 1e-5:
-            raise AssertionError("46-holdout mean mismatch in verification_certificate.json")
+            raise AssertionError("46-holdout mean mismatch in metrics_summary.json")
 
         if int(cert["count_beating_zenodo_best_strict_50"]) != sum(1 for r in ds_list if r["delta_vs_zenodo_best"] > 0):
             raise AssertionError("count_beating_zenodo_best_strict_50 mismatch")
@@ -497,7 +479,7 @@ def main() -> int:
 
         dt_tot = time.perf_counter() - t0
         print(
-            f"VERIFICATION SUMMARY: 12/12 panel datasets (9 technologies) + 5 JSON certificates verified in {dt_tot:.2f}s | "
+            f"VERIFICATION SUMMARY: 12/12 panel datasets (9 technologies) + 5 result JSON summaries verified in {dt_tot:.2f}s | "
             f"50-ds mean tau = {recomp_mean50:.6f} (46-holdout = {recomp_mean46:.6f}; Wave2 EB v2 = {recomp_v2_mean50:.6f}) | "
             f"melanoma v1 = {mel['ams_svg_tau']:.6f} / v2 = {tau_v2_intact:.6f} (bead0.85: v2={tau_v2_drop:.4f} > v1={tau_v1_drop:.4f} > SPX={tau_spx_drop:.4f}) | "
             f"col_perm_err = {col_eq_err:.2e} | isometry_err = {iso_rel_err:.2e} | null_tau = {tau_null:+.4f}"

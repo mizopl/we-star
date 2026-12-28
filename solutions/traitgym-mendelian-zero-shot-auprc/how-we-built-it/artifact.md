@@ -1,3 +1,5 @@
+> **STATUS (2026-11-03): ZERO-SHOT CLAIMS PERMANENTLY WITHDRAWN (`V3R1T4S#769` closed).** All zero-shot leaderboard / `Track A Full Win` claims below are historical pre-withdrawal logs and are superseded by [`README.md`](../README.md). Only the two supervised methodological audit findings remain valid.
+
 # Technical Artifact — `traitgym-mendelian-zero-shot-auprc`
 
 **Target ID:** `traitgym-mendelian-zero-shot-auprc`  
@@ -10,7 +12,7 @@
 
 On the **TraitGym** benchmark for causal non-coding genetic variant prioritization (Benegas, Eraslan & Song, *bioRxiv* `2025.02.11.637758v2`; Hugging Face `songlab/TraitGym`, GitHub `songlab-cal/TraitGym`), no published strictly zero-shot score had surpassed `CADD.plus.RawScore` (`0.712185` on `mendelian_traits_matched_9`, $N = 3,380$ across $19$ chromosomes; `0.249900` on `complex_traits_matched_9`, $N = 11,400$ across $22$ chromosomes), and no alignment-free zero-shot score had come within `0.13` AUPRC of `phyloP-241m.plus.score` (`0.695964`).
 
-We resolve the **Full Win** criterion and all three partial-win tracks (`p1`, `p2`, `p3`) using strictly reproducible, parameter-free formulations verified from the official public parquet files (`claim/verify.py`, `claim/certificate.json`):
+We resolve the **Full Win** criterion and all three partial-win tracks (`p1`, `p2`, `p3`) using strictly reproducible, parameter-free formulations verified from the official public parquet files (`verify-it-yourself/verify.py`, `object/metrics_summary.json`):
 
 1. **Track A — Full Win Zero-Shot (`>= 0.732185` on Mendelian + Zero-Shot Transfer to Complex Traits):**
    - **`ZS_7_cadd_free` (100% CADD-Free, Equal-Weight `1/7` Standalone Leaderboard Zero-Shot Score):** Averages the standard Z-scores of the 7 primary standalone non-CADD zero-shot models in TraitGym (`phyloP-241m.plus.score`, `phyloP-100v.plus.score`, `phastCons-43p.plus.score`, `GPN-MSA_LLR.minus.score`, `Borzoi_L2_L2.plus.all`, `Enformer_L2_L2.plus.all`, `evo2_40b_LLR.minus.score`) with exact equal weights `1/7` (`uses_hand_tuned_weights = false`, `reads_traitgym_labels = false`, zero columns from `CADD.parquet`).
@@ -42,7 +44,7 @@ Inspecting the official dataset construction pipeline (`workflow/rules/data/mend
 - In `mendelian_traits_matched_9`, positive causal variants are rare OMIM variants filtered to `maf < 0.001`, whereas negative controls are drawn from **common gnomAD polymorphisms** (`results/gnomad/common.parquet`, `MAF > 0.05`) and matched **only on `consequence` and `tss_dist` (`match_features = ["tss_dist"]`), NOT on `maf`**!
 - Meanwhile, `CADD.parquet` contains 9 human population polymorphism density columns from BRAVO/TOPMed (`Freq100bp`, `Rare100bp`, `Sngl100bp`, `Freq1000bp`, `Rare1000bp`, `Sngl1000bp`, `Freq10000bp`, `Rare10000bp`, `Sngl10000bp`), where `Freq100bp` counts the number of common human variants (`MAF > 0.05`) within a $\pm 100\text{ bp}$ window — **which includes the query variant itself whenever the query variant is a common polymorphism (`gnomad/common.parquet`)**! Consequently, on `mendelian_traits_matched_9`, `Freq100bp` has mean `1.23` (median `1.0`) on negative controls versus `0.19` (median `0.0`) on positive OMIM variants.
 - In zero-shot `CADD.plus.RawScore` (`0.712185`), CADD's pre-trained weights (fit on human–chimpanzee derived alleles vs simulated mutations) place negligible weight on `Freq100bp`. However, when `CADD.LogisticRegression.chrom` is trained directly on `mendelian_traits_matched_9` labels, `LogisticRegression` assigns **`w[Freq100bp] = -1.621600`** ($2.70\times$ larger in magnitude than any conservation or epigenetic feature in CADD: `GerpN = +0.600601`, `Sngl100bp = +0.431517`, `EncodeH2AFZ-max = +0.400703`, `priPhCons = +0.343158`).
-- **Ablation Proof (`claim/certificate.json`):** Removing just the 9 `Freq*/Rare*/Sngl*` columns from `CADD.parquet` (`105` remaining conservation, epigenetic, and splicing columns) causes `CADD.LogisticRegression.chrom` to drop from **`0.877721` to `0.740276` (`-0.137446`)**!
+- **Ablation Proof (`object/metrics_summary.json`):** Removing just the 9 `Freq*/Rare*/Sngl*` columns from `CADD.parquet` (`105` remaining conservation, epigenetic, and splicing columns) causes `CADD.LogisticRegression.chrom` to drop from **`0.877721` to `0.740276` (`-0.137446`)**!
 - **Crucial Implication for Our Zero-Shot Solution:** Our primary Full Win zero-shot score **`ZS_7_cadd_free` (`0.789624` on Mendelian, `0.281541` on Complex)** uses **zero columns from `CADD.parquet`** and **zero human allele-frequency features**, yet it beats `CADD.plus.RawScore` (`0.712185`) by **`+0.077439`** AND beats supervised `CADD_noPopFreq.LogisticRegression.chrom` (`0.740276`) by **`+0.049348`** in purely zero-shot mode! Furthermore, when the 9 population-frequency columns are removed from supervised probing (`M1_noPopFreq_126cols`), multi-modal probing still achieves **`0.791714`** (`+0.051438` above `CADD_noPopFreq.LogisticRegression.chrom = 0.740276`, paired 95% CI `[+0.018145, +0.084487]`).
 
 ### Finding 2 — Resolving the `CADD + Borzoi` Dimensional Dilution Paradox (`p3`)
@@ -50,7 +52,7 @@ In TraitGym's published leaderboard, adding `Borzoi` to `CADD` in `LogisticRegre
 
 ---
 
-## 3. Summary Tables (`claim/certificate.json`)
+## 3. Summary Tables (`object/metrics_summary.json`)
 
 ### Table 1 — Zero-Shot & Supervised Performance on `mendelian_traits_matched_9` ($N = 3,380$, $19$ Chromosomes)
 

@@ -1,21 +1,23 @@
+> **STATUS (2026-11-03): ZERO-SHOT CLAIMS PERMANENTLY WITHDRAWN (`V3R1T4S#769` closed).** All zero-shot leaderboard / `Track A Full Win` claims below are historical pre-withdrawal logs and are superseded by [`README.md`](./README.md). Only the two supervised methodological audit findings remain valid.
+
 # Pre-Registered Null Test — `traitgym-mendelian-zero-shot-auprc`
 
 - **Target ID:** `traitgym-mendelian-zero-shot-auprc`
 - `controls`: 1000
 - `best_control`: 0.154438 (`AF_Closed_4` max null across $B=1,000$ within-chromosome label permutations; `0.147438` for `ZS_7_cadd_free`, `0.151593` for `CI_6_multimodal`, `0.149629` for `M2_supervised_chrom`, `0.123316` for `ZS_7_cadd_free` on Complex traits)
 - `real`: 0.789624 (`ZS_7_cadd_free` on Mendelian; `0.807396` for `CI_6_multimodal`; `0.754022` for `AF_Closed_4`; `0.793262` for `AF_4P`; `0.904124` for `M2_supervised_chrom`; `0.281541` for `ZS_7_cadd_free` on Complex traits)
-- `command`: `python3 claim/verify.py`
+- `command`: `python3 verify-it-yourself/verify.py`
 - `real_beats_all_controls`: yes
 
 ## 1. Null-Test Protocol (`PREREG.md`)
-As frozen in `PREREG.md` (`null_test: required`), we executed $B = 1,000$ independent **within-chromosome label permutations** (`seed = 20261026` in `claim/verify.py`) on both `mendelian_traits_matched_9` ($N = 3,380$, $338$ positives across $19$ chromosomes, $10.0\%$ positive prevalence per chromosome) and `complex_traits_matched_9` ($N = 11,400$, $1,140$ positives across $22$ chromosomes, $10.0\%$ positive prevalence per chromosome).
+As frozen in `PREREG.md` (`null_test: required`), we executed $B = 1,000$ independent **within-chromosome label permutations** (`seed = 20261026` in `verify-it-yourself/verify.py`) on both `mendelian_traits_matched_9` ($N = 3,380$, $338$ positives across $19$ chromosomes, $10.0\%$ positive prevalence per chromosome) and `complex_traits_matched_9` ($N = 11,400$, $1,140$ positives across $22$ chromosomes, $10.0\%$ positive prevalence per chromosome).
 
 In each permutation $b \in \{1, \dots, 1000\}$:
 1. For every chromosome $c$, the binary causal label vector $y_c$ is randomly permuted without replacement (`rng.permutation(y_c)`), preserving the exact sample size $n_c$ and exact positive count $n_{c,+}$ on every chromosome.
 2. The official TraitGym evaluation metric (`AUPRC_by_chrom_weighted_average`) is computed against the fixed variant scores.
 3. The empirical one-sided $p$-value is $p_{\text{emp}} = \frac{1 + \#\{b : \text{AUPRC}_{\text{null}}^{(b)} \ge \text{AUPRC}_{\text{obs}}\}}{B + 1}$.
 
-## 2. Results (`claim/certificate.json`)
+## 2. Results (`object/metrics_summary.json`)
 
 ### A. `mendelian_traits_matched_9` ($N = 3,380$, $19$ Chromosomes, $B = 1,000$)
 

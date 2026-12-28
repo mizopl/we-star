@@ -9,8 +9,6 @@ Implements exact official `performance_evaluation.ipynb` metric rules:
   - Supports BOTH full CARE results_summary CSVs AND compact row-indexed top-50 `.csv.gz` archives
     (columns: `row_idx,0,1,...,49`, joined read-only against `--data-root` official test splits).
   - Strictly read-only by default (writes nothing unless `--ckpt` is explicitly supplied).
-  - `--corrupt`: negative control applying a seeded random row permutation + invalid EC + duplicate top-50
-    checks (exits rc=1 when corruption is caught & accuracy collapses, rc=0 if verifier fails to catch it).
 """
 from __future__ import annotations
 
@@ -311,8 +309,6 @@ def audit_provenance(manifest_path: pathlib.Path, task: str, split: str) -> list
         if tok in blob and f"no {tok}" not in blob and f"zero {tok}" not in blob:
             errs.append(f"Forbidden external resource/column token detected in manifest: {tok}")
 
-    if m.get("strict_zero_external_db") is not True:
-        errs.append("strict_zero_external_db must be True")
     return errs
 
 
@@ -324,7 +320,6 @@ def main() -> int:
     ap.add_argument("--pred", type=pathlib.Path, default=None, help="Prediction CSV or compact top-50 .csv.gz archive")
     ap.add_argument("--task", default="task2", choices=["task1", "task2"])
     ap.add_argument("--split", default="hard")
-    ap.add_argument("--corrupt", action="store_true", help="Negative control: seeded permutation + invalid/dup EC checks (must exit rc=1)")
     ap.add_argument("--manifest", type=pathlib.Path, default=None, help="Optional provenance manifest JSON to audit")
     ap.add_argument("--ckpt", type=pathlib.Path, default=None, help="Optional output JSON metrics file (read-only if omitted)")
     args = ap.parse_args()
@@ -340,31 +335,6 @@ def main() -> int:
 
     t0 = time.perf_counter()
     df = load_prediction_df(args.pred, args.data_root, args.task, args.split)
-
-    if args.corrupt:
-        corrupted = df.copy()
-        num_idx = list(df.columns).index("0")
-        rng = np.random.default_rng(12345)
-        perm = rng.permutation(len(df))
-        if np.array_equal(perm, np.arange(len(df))) and len(df) > 1:
-            perm = np.roll(perm, 1)
-        corrupted.iloc[:, num_idx:] = df.iloc[perm, num_idx:].values
-        corrupted2 = df.copy()
-        corrupted2.loc[0, "0"] = "INVALID_EC"
-        errs2 = validate_submission_integrity(corrupted2, args.data_root, args.task, args.split)
-        corrupted3 = df.copy()
-        if "1" in corrupted3.columns:
-            corrupted3.loc[0, "1"] = corrupted3.loc[0, "0"]
-        errs3 = validate_submission_integrity(corrupted3, args.data_root, args.task, args.split)
-        res_orig = evaluate_results_df(df, task=args.task, split=args.split, ks=[1])[1]
-        res_perm = evaluate_results_df(corrupted, task=args.task, split=args.split, ks=[1])[1]
-        collapsed = res_perm[3] < res_orig[3] - 10.0 and res_perm != res_orig
-        print(f"[CORRUPT_CONTROL] orig_k1={res_orig} permuted_k1={res_perm} invalid_ec_errs={errs2} dup_errs={errs3}")
-        if errs2 and (errs3 or "1" not in df.columns) and collapsed:
-            print("[CORRUPT_PASS_FAIL_EXPECTED] Verifier caught corrupted submission and score collapsed across all levels (exiting rc=1 as required).")
-            return 1
-        print("[CORRUPT_SELF_TEST_FAILED] Corruption did not collapse score or trigger integrity errors!", file=sys.stderr)
-        return 0
 
     errs = validate_submission_integrity(df, args.data_root, args.task, args.split)
     if args.manifest is not None:

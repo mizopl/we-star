@@ -1,19 +1,17 @@
-# Run It Yourself (`2026-10-26-mizopl-5414f5b3`)
+# Run It Yourself — `traitgym-mendelian-zero-shot-auprc` (`V3R1T4S #769` Zero-Shot Withdrawn)
 
-## Option 1: Instant Zero-Dependency Verification (`< 1 second`)
+> **Status (`2026-11-03`):** All zero-shot leaderboard claims (`ZS_7_cadd_free`, `AF_*`) were permanently withdrawn (`elder-plinius/V3R1T4S#769` closed). Only the two supervised methodological audit findings (`Freq100bp` MAF-matching shortcut and `CADD+Borzoi` isotropic L2 weight-norm dilution) remain valid (see [`README.md`](./README.md)).
 
-Requires **only Python 3.8+ standard library** (`json`, `csv`, `math`, `hashlib`, `pathlib`, `sys`). Recomputes exact step-function Average Precision (`AUPRC`) across all 19 Mendelian chromosomes ($N = 3,380$ variants) and all 22 Complex chromosomes ($N = 11,400$ variants) directly from `object/mendelian_zero_shot_predictions.csv` and `object/complex_zero_shot_predictions.csv`, and verifies all `object/certificate.json` invariants:
+## 1. Offline Summary & CSV Consistency Check (`< 1s`, Python 3 Standard Library)
 
-```bash
+```sh
 sh verify-it-yourself/run_checks.sh
 ```
 
-## Option 2: Full End-to-End Reproduction from Raw TraitGym Parquet Files (`~10 minutes`)
+Runs `verify-it-yourself/verify.py` (standard library only: `csv`, `json`, `math`, `sys`, `collections`, `pathlib`), confirming `verdict == "ZERO_SHOT_WITHDRAWN_AUDIT_ONLY"` in `object/metrics_summary.json`, checking internal consistency of archived CSVs, and checking the two retained methodological audit findings (`Freq100bp` drop `0.8777 -> 0.7403`; block-scaled `CADD+Borzoi` `0.7261 -> 0.8857`).
 
-To recompute every baseline, every zero-shot score (`Track A` and `Track B`), every by-chromosome `GridSearchCV` Ridge logistic regression probe (`Track C`), all $1,000$-iteration chromosome block bootstraps (`seed = 42`), and all $1,000$-iteration within-chromosome label permutation null tests directly from the official Hugging Face `songlab/TraitGym` parquet files:
+## 2. Full End-to-End Recomputation from Public `songlab/TraitGym` Parquets
 
-```bash
-pip install numpy pandas pyarrow scikit-learn
-git clone https://huggingface.co/datasets/songlab/TraitGym data/TraitGym
+```sh
 python3 how-we-built-it/verify_full_benchmark.py
 ```

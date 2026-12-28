@@ -991,7 +991,7 @@ if __name__ == "__main__":
         },
     }
 
-    out_json_path = os.path.join(OBJECT_DIR, "certificate_replogle_k562.json")
+    out_json_path = os.path.join(OBJECT_DIR, "metrics_summary_replogle_k562.json")
     with open(out_json_path, "w", encoding="utf-8") as f:
         json.dump(cert, f, indent=2)
         f.write("\n")

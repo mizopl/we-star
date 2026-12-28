@@ -373,7 +373,7 @@ def main():
         "prediction_files_sha256": saved_files,
         "total_runtime_seconds": float(time.time() - t0_all),
     }
-    cert_path = BASE_DIR / "results_certificate.json"
+    cert_path = BASE_DIR / "results_metrics_summary.json"
     cert_path.write_text(json.dumps(cert, indent=2))
     print(f"\nSaved complete certificate to {cert_path}", flush=True)
 

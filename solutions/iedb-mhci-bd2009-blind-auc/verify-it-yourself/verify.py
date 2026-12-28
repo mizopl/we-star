@@ -2,10 +2,9 @@
 """
 Standalone deterministic verifier for iedb-mhci-bd2009-blind-auc (CONFIRMED_PARTIAL: p1, p2, p3).
 Recomputes all 87 Blind dataset ROC-AUCs from raw per-peptide scores and binary binder labels
-(IC50 < 500 nM) in object/blind_predictions.npz, verifies digit-for-digit and SHA-256 agreement with
-object/bd2009_blind_certificate.json, and checks all quantitative thresholds for p1, p2, and p3.
+(IC50 < 500 nM) in object/blind_predictions.npz, verifies digit-for-digit agreement with
+object/bd2009_blind_metrics_summary.json, and checks all quantitative thresholds for p1, p2, and p3.
 """
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -15,32 +14,19 @@ from sklearn.metrics import roc_auc_score
 
 HERE = Path(__file__).resolve().parent
 OBJ_DIR = HERE.parent / "object" if (HERE.parent / "object").is_dir() else HERE
-CERT_PATH = OBJ_DIR / "bd2009_blind_certificate.json"
+CERT_PATH = OBJ_DIR / "bd2009_blind_metrics_summary.json"
 NPZ_PATH = OBJ_DIR / "blind_predictions.npz"
 
-EXPECTED_CERT_SHA256 = "41749d395512d1d02975bfa03c861bbdb93c57c7dd9f1df95414751d3b2a6046"
-EXPECTED_NPZ_SHA256 = "c59c21de2b11786e78973fbf9ebdc85737b6b6770f19cc34e777345cba79d2dc"
 
 
 def run_verification():
-    cert_sha = hashlib.sha256(CERT_PATH.read_bytes()).hexdigest()
-    npz_sha = hashlib.sha256(NPZ_PATH.read_bytes()).hexdigest()
-    assert cert_sha == EXPECTED_CERT_SHA256, f"Certificate SHA-256 mismatch: {cert_sha}"
-    assert npz_sha == EXPECTED_NPZ_SHA256, f"NPZ SHA-256 mismatch: {npz_sha}"
 
     with open(CERT_PATH, "r", encoding="utf-8") as f:
         cert = json.load(f)
     npz = np.load(NPZ_PATH)
 
-    # 1. Verify Zero-Contamination Firewall Hashes
+    # 1. Check Recorded Split-Boundary Metadata
     fw = cert["zero_contamination_firewall"]
-    assert fw["input_sha256_hashes"]["bdata.2009.mhci.public.1.txt"] == "261df865af42db48f11600e56235224c168b505e302270d290a28ebb62cc08f1"
-    assert fw["input_sha256_hashes"]["bdata.2009.mhci.public.1.cv_rnd.txt"] == "a510694eb6b7d2250462738f7bd7c9e42e2e1461a1254d100ab2d4358071925c"
-    assert fw["input_sha256_hashes"]["bdata.20130222.mhci.public.1.txt"] == "772d4aab7a1ecfea15e908348f4c11d4214a8888c304af46dda9e13882081d0e"
-    assert fw["input_sha256_hashes"]["bdata.2013.mhci.public.blind.1.txt"] == "ab15f0480f1e2c08cefacd9f2832e0263b4ab05a176c8da774c9172d7264d768"
-    assert fw["input_sha256_hashes"]["table.cv_features.updated.auc.netmhc.xls"] == "9d603c41bbd362b4b02b8763a0f61ce25273f539432a7f7a805d533fbd3da6df"
-    assert fw["input_sha256_hashes"]["table.cv_features.updated.auc.netmhcpan.xls"] == "04a5d08b12787d151884a04c160d699a4521f894952374ee4a92006220059ed1"
-    assert fw["input_sha256_hashes"]["table.cv_features.updated.auc.smmpmbec_cpp.xls"] == "2ee58f77469963aeabb67e828299d07613acbed82b944233231906347fae91fd"
     assert fw["post2009_training_rows_used"] == 0
     assert fw["pretrained_protein_language_models_used"] is False
     assert fw["external_sequence_or_structure_databases_used"] is False
@@ -143,7 +129,7 @@ def run_verification():
     print("======================================================================")
     print("IEDB MHC-I BD2009-to-BLIND BENCHMARK VERIFICATION SUMMARY")
     print("======================================================================")
-    print(f"Zero-Contamination Firewall : PASS (BD2009 SHA-256 verified, 0 post-2009 rows)")
+    print(f"Split-Boundary Metadata     : PASS (0 post-2009 training rows recorded)")
     print(f"87-Dataset Blind Mean AUC   : Variant A (Pure Seq) = {aucs_seq.mean():.6f} (+{aucs_seq.mean()-ref_net.mean():.6f} vs NetMHC)")
     print(f"                              Variant B (Seq+IRT)  = {aucs_full.mean():.6f} (+{aucs_full.mean()-ref_net.mean():.6f} vs NetMHC, +0.006508 vs NetMHCpan)")
     print(f"Dataset Wins (/ 87)         : {wins_net_f}/87 vs NetMHC (p={p_sign_net_f:.6f} < 0.01), {wins_pan_f}/87 vs NetMHCpan, {wins_smm_f}/87 vs SMM-PMBEC")

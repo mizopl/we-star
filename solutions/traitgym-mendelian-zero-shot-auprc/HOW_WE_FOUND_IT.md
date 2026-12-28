@@ -1,6 +1,8 @@
+> **STATUS (2026-11-03): ZERO-SHOT CLAIMS PERMANENTLY WITHDRAWN (`V3R1T4S#769` closed).** All zero-shot leaderboard / `Track A Full Win` claims below are historical pre-withdrawal logs and are superseded by [`README.md`](./README.md). Only the two supervised methodological audit findings remain valid.
+
 # How We Found It (`contributor text, unverified`): Orthogonal Failure Regimes and Two Hidden Methodological Paradoxes in TraitGym
 
-> **Note:** This file is contributor text, unverified by the mechanical gate (`check_run.py` verifies `object/certificate.json`, `object/mendelian_zero_shot_predictions.csv`, and `object/complex_zero_shot_predictions.csv` via `verify-it-yourself/run_checks.sh`).
+> **Note:** This file is contributor text, unverified by the mechanical gate (`check_run.py` verifies `object/metrics_summary.json`, `object/mendelian_zero_shot_predictions.csv`, and `object/complex_zero_shot_predictions.csv` via `verify-it-yourself/run_checks.sh`).
 
 ## 1. The Central Biological Question
 

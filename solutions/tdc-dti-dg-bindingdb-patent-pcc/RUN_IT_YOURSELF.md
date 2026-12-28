@@ -1,21 +1,19 @@
 # Run It Yourself: TDC DTI Domain-Generalization (`BindingDB_Patent`)
 
-## 1. Standalone Package Verification (`~5 seconds` on CPU)
+## 1. Offline Prediction-Table & Summary Check (`~5 seconds` on CPU)
 
-From the root of this submission package (`2026-10-29-mizopl-d0d5d2a2/`), run:
+From the root of this package, run:
 
 ```sh
 sh verify-it-yourself/run_checks.sh
 ```
 
-What `verify-it-yourself/verify.py` verifies:
-1. Checks `object/manifest_sha256.json`, `object/certificate.json`, and `object/certificate_phase1_cpu_p1_p2.json` for official TDC dataset SHA-256 commitments (`dti_dg_group.zip`: `4708233b8536d856a9ee6522623e4d44bbf7d2efc1c8496e69f6cd2c6482457a`; `train_val.csv`: `1cb713579f1a9f6f5fe0374e8939da8ae0e6b187fd24c0b0197b54c81ec486b6`; `test.csv`: `3124f012b92c8c00de39a82ae0ef9d3dd5cc135732bd8bfd420629e1a13dec31`; download URL: <https://dataverse.harvard.edu/api/access/datafile/4798216>), pre-test `train_val` inner temporal validation progression (`step02`–`step07`), and the 6-run test-evaluation audit.
-2. Reassembles all `40` keyed prediction CSV part files (`object/seed_{1..5}_{track}_part1.csv` rows `0..24,513` + `_part2.csv` rows `24,514..49,027`) for `trackA_strict_train` (claimed primary `p1` model: `0.580 ± 0.003` [`0.57942 ± 0.00299`]), `trackB_trainval_refit` (`0.57106 ± 0.00260`), `erm_baseline` (`0.51310 ± 0.00271`), and `trackF1_bayes_mmse72` (unclaimed exploratory Phase-2 ablation: `0.59996 ± 0.00266`), verifying that every row is keyed by `row_index,Drug_ID,Target_ID,y_pred` in exact official test order (`test_pair_ids_sha256: 0b81510459589882c72484834aec0fac355536645a9b8fd414e1db991d5c51cb`) and verifying per-part SHA-256s, L1/L2 norms, means, standard deviations, and 5x5 cross-seed dot-product matrices.
-3. When official TDC `test.csv` and `train_val.csv` are staged in `TDC_DATA_DIR`, `verify.py` also verifies their SHA-256 hashes and recomputes all 5-seed Pearson correlations (`PCC`), per-year (`2019 / 2020 / 2021`) PCCs, and `Seen-Target` / `Unseen-Target` / `Unseen-Ligand` PCCs directly against `test.csv["Y"]`.
+What `verify-it-yourself/verify.py` checks:
+1. Structural and numerical consistency between `object/metrics_summary.json` and `object/metrics_summary_phase1_cpu_p1_p2.json` (including pre-test `train_val` inner temporal validation progression `step02`–`step07` and the 6-run test-evaluation audit).
+2. Reassembles all `40` keyed prediction CSV part files (`object/seed_{1..5}_{track}_part1.csv` rows `0..24,513` + `_part2.csv` rows `24,514..49,027`) for `trackA_strict_train` (`0.57942 ± 0.00299`), `trackB_trainval_refit` (`0.57106 ± 0.00260`), `erm_baseline` (`0.51310 ± 0.00271`), and `trackF1_bayes_mmse72` (exploratory Phase-2 ablation: `0.59996 ± 0.00266`), verifying row counts, key columns (`row_index,Drug_ID,Target_ID,y_pred`), full-vector `L1`/`L2`/`mean`/`std` moments, and `5x5` cross-seed dot-product matrices.
+3. When official TDC `test.csv` and `train_val.csv` (from <https://dataverse.harvard.edu/api/access/datafile/4798216>) are staged in `TDC_DATA_DIR`, `verify.py` also recomputes all 5-seed Pearson correlations (`PCC`), per-year (`2019 / 2020 / 2021`) PCCs, and `Seen-Target` / `Unseen-Target` / `Unseen-Ligand` PCCs directly against `test.csv["Y"]`.
 
 ### Reassembling a Single 49,028-Row Keyed CSV in Python
-
-Each 49,028-row keyed table (`row_index,Drug_ID,Target_ID,y_pred`) is split into `_part1.csv` (`24,514` rows, `0..24,513`) and `_part2.csv` (`24,514` rows, `24,514..49,027`) so every file stays under `1,000,000` bytes:
 
 ```python
 import pandas as pd

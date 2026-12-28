@@ -1317,12 +1317,12 @@ cert = {
     },
 }
 
-cert_path = os.path.join(obj_dir, "certificate.json")
+cert_path = os.path.join(obj_dir, "metrics_summary.json")
 with open(cert_path, "w") as f:
     json.dump(cert, f, indent=2)
 
 print("=== VERIFICATION COMPLETE ===")
-print(f"Certificate saved to: {cert_path}")
+print(f"Metrics summary saved to: {cert_path}")
 print(f"Predictions saved to: {preds_csv_path} ({len(prediction_rows)} rows)")
 print(f"Wall time: {elapsed_wall}s | CPU time: {elapsed_cpu}s | Unique antibody pairs cached: {len(_DESC_CACHE)}")
 print("Primary Summary:", json.dumps(cert["primary_results_summary"], indent=2))

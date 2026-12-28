@@ -16,7 +16,7 @@ If the observed improvements over `lpm_selftrained` ($L_2 = 4.097028 \to 3.32030
 
 ---
 
-## 2. Results (`object/certificate_replogle_k562.json` $\to$ `null_permutation_controls`)
+## 2. Results (`object/metrics_summary_replogle_k562.json` $\to$ `null_permutation_controls`)
 
 | Metric | Real `hollow_loo_dual_lens` | `lpm_selftrained` Baseline | Uninformative `mean` Baseline | Permuted Target-Label Null (`100` perms $\times 2$ splits = `200` runs) | Null Min $\dots$ Max | $z$-Score (Real vs. Null) | Empirical $p$-Value |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

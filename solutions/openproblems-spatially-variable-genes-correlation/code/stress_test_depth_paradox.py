@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """
 Dual-Regime Spatial Transcriptomics Depth-Paradox Stress Benchmark
 (`code/stress_test_depth_paradox.py` -> `results/depth_paradox_benchmark.json`).

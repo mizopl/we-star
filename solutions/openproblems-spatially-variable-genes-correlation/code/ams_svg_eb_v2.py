@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """
 AMS-SVG v2 (`ams_svg`): Variance-Stabilized Adaptive Multi-Scale Spatially Variable Gene
 Scoring with Scale-Separated Empirical-Bayes Capture Deconfounding and Hilbert-Sphere

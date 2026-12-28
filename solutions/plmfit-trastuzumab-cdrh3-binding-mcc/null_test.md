@@ -1,3 +1,5 @@
+> **STATUS (2026-11-30): WITHDRAWN (`elder-plinius/V3R1T4S#1019` closed).** Repeated outer-loop test evaluations (`11` variants on a single antibody) invalidate leaderboard claims; see [`README.md`](./README.md).
+
 # Pre-Registered Permutation Null Test — `plmfit-trastuzumab-cdrh3-binding-mcc`
 
 - `target_id`: `plmfit-trastuzumab-cdrh3-binding-mcc`
@@ -11,7 +13,7 @@
 
 To confirm that both `Track B` (`trackB_cv_learned`) and `Track A` (`trackA_canonical`) exceed finite-sample label-permutation fluctuations across all `36,386` held-out multi-mutant test rows (`11,273` binders, `25,113` non-binders), we evaluated `B = 500` independent permutations of `binary_score` (`seed = 20261108`) against the 3-seed binary predictions stored in `object/seed_{42,43,44}_{trackB_cv_learned,trackA_canonical}_part{1,2}.csv`.
 
-## 2. Permutation Null Summary (`object/certificate.json` -> `null_permutation_test`)
+## 2. Permutation Null Summary (`object/metrics_summary.json` -> `null_permutation_test`)
 
 | Track | Evaluated Test Rows ($N$) | Observed 3-Seed `MCC` (`real`) | Null Mean `MCC` | Null SD `MCC` | Max Null (`best_control`) | Min Null | $Z$-Score | Controls Beaten | Empirical $p$-Value |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

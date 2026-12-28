@@ -5,7 +5,7 @@
 - **Claim Status:** `CONFIRMED_PARTIAL` (`claim_type: partial_win`, `partial_win: p2, p3`; Full Win, Binding, and `p1` are **not claimed**).
 - **Benchmark Source:** Chungyoun & Gray, *"FLAb: Benchmarking deep learning methods for antibody fitness prediction"*, *bioRxiv* `10.64898/2025.12.27.696706` (Dec 2025); repository `https://github.com/Graylab/FLAb` at commit `e05e3f0135783ffb7de412df6a1467e7a0031911`.
 - **Verification Script:** `how-we-built-it/verify_full_benchmark.py` (`sha256: 51a3a05a27708532df677cb5c49043998eff57b8fa6edfc12a85b841f50dcf45`, `45.95s` wall time across `54,131` unique antibody pairs and `190` upstream FLAb CSVs; offline certificate verifier: `verify-it-yourself/verify.py`, `sha256: 3583f9700c89ba0c00bf1d9eaaaaca0566166859880727be705d7b5acf8fbd18`).
-- **Machine-Verified Certificate:** `object/certificate.json` (`sha256: b6be3abe5d0dcff18fcf18d8e7a16f64164d434290274613f79b76f80f598eb6`)
+- **Machine-Verified Certificate:** `object/metrics_summary.json`
 - **Per-Antibody Score Files (`109,236` Total Rows Across `172` Dataset Evaluations, Zero Sequence Columns):**
   - `object/predictions_tm_polyreactivity.csv` (`4,499` rows across `76` dataset evaluations in `score/tm` [15], `score/polyreactivity` [6], `data/thermostability` [21], `data/polyreactivity` [25], and `data/pharmacokinetics` [9]; `sha256: 63cf82e9994c98a2dd2a69b47ff154b5ea9344fbfca0c4535ab11626ad0d7a9e`)
   - `object/predictions_binding_part1..8.csv` (`104,737` rows across `96` binding dataset evaluations: `16` `score/binding` [`6,959` rows] + `80` `data/binding` [`97,778` rows]; `sha256: 8e748b57...` through `f41772d0...`)
@@ -25,7 +25,7 @@ We evaluate a strictly parameter-free, zero-shot antibody developability scoring
    - **Claimed Partial Win `p2` (Sign Consistency $\ge 80\%$):**
      - The single frozen method **`CLSS_Reg8_AllBP_IMGT_Z`** is positively correlated on **`14/15 = 93.33%`** of `score/tm` datasets, **`16/20 = 80.00%`** of standard `data/thermostability` datasets, **`6/6 = 100.00%`** of `score/polyreactivity` datasets, and **`4/4 = 100.00%`** of untouched `data/expression` datasets (all $\ge 80\%$).
    - **Claimed Partial Win `p3` (Length & Germline Confound Control):**
-     - Full rank-residualized partial Spearman ($\perp L$, $\perp G$, $\perp (L,G)$) and exact $(L, G)$ matched-stratum Spearman ($\bar{\rho}_{\text{matched}}$) across all 12 released models, 9 single descriptors, and 10 CLSS parameter-free methods in `object/certificate.json` (`+0.4308` matched-stratum on `score/tm` and `+0.5262` on `score/polyreactivity` for `CLSS_Reg8_AllBP_IMGT_Z`).
+     - Full rank-residualized partial Spearman ($\perp L$, $\perp G$, $\perp (L,G)$) and exact $(L, G)$ matched-stratum Spearman ($\bar{\rho}_{\text{matched}}$) across all 12 released models, 9 single descriptors, and 10 CLSS parameter-free methods in `object/metrics_summary.json` (`+0.4308` matched-stratum on `score/tm` and `+0.5262` on `score/polyreactivity` for `CLSS_Reg8_AllBP_IMGT_Z`).
 
 ---
 
@@ -107,7 +107,7 @@ $$\text{CLSS\_Reg8\_AllBP\_IMGT\_Z}(H, L) = \frac{1}{8}\Big(z_{\text{fwr\_flex}}
 
 ## 4. Thermostability Universe Definitions (`15`, `20`, `21`, and the `score/tm` plus `data/thermostability` 25-Dataset Union; `p1` Not Claimed)
 
-Because `p1` is a thermostability statement and `CLSS_Reg8_AllBP_IMGT_Z` was defined at `00:13Z` after looking at per-dataset results on `Wittrup2017_CST_Tm` in `score/tm`, **`p1` is not claimed**. For completeness, we report the 4 Thermostability benchmark universe definitions in `object/certificate.json`, labeling the 25-dataset figure as the **`score/tm` plus `data/thermostability` union**:
+Because `p1` is a thermostability statement and `CLSS_Reg8_AllBP_IMGT_Z` was defined at `00:13Z` after looking at per-dataset results on `Wittrup2017_CST_Tm` in `score/tm`, **`p1` is not claimed**. For completeness, we report the 4 Thermostability benchmark universe definitions in `object/metrics_summary.json`, labeling the 25-dataset figure as the **`score/tm` plus `data/thermostability` union**:
 
 | Thermostability Universe (`p1` not claimed) | Datasets ($D$) | Best Single Descriptor | `CLSS_Reg8_AllBP_IMGT_Z` (Unwt / $\sqrt{N}$ / $N$-wt) | `CLSS_Reg7_MW_IMGT_Z` (Exploratory) | `CLSS_EqWt6_IMGT_Z` (Exploratory) |
 |---|---:|---|---:|---:|---:|

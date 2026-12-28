@@ -2,7 +2,7 @@
 """
 Standalone Verifier for `linear-baseline-perturbation-replogle-k562` (Partial Progress `p2` Only).
 Usage:
-  python3 verify-it-yourself/verify.py [path/to/certificate_replogle_k562.json]
+  python3 verify-it-yourself/verify.py [path/to/metrics_summary_replogle_k562.json]
 
 Audits:
   1. Schema & scope integrity (`claim_scope == "PARTIAL_PROGRESS (p2 only)"`, upstream Source Data links + SHA-256,
@@ -17,7 +17,7 @@ Audits:
      - Recomputes every perturbation's top-1,000 gene L2 distance and Pearson delta (`r2_delta`) directly from the
        plain-text predicted expression profiles in `k562_seed{1..5}_{dual,lpm}_predictions.tsv` against
        `k562_seed{1..5}_observed_top1000.tsv`, verifying agreement with `k562_p2_per_perturbation_metrics.tsv` and
-       `certificate_replogle_k562.json`.
+       `metrics_summary_replogle_k562.json`.
   3. Recomputes the `p2` functional-distance quartile stratifications (`Q1_closest` .. `Q4_farthest`), quartile cut points,
      Spearman rank correlations, and paired Wilcoxon tests from `k562_p2_per_perturbation_metrics.tsv` across:
      - Pre-registered hybrid GO + training co-expression distance (`nn_dist`, `seeds = 1..2` Panel A `n = 262` and
@@ -51,11 +51,11 @@ def check_close(actual: float, expected: float, tol: float, label: str) -> None:
 
 def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
-    default_cert = os.path.abspath(os.path.join(here, "..", "object", "certificate_replogle_k562.json"))
+    default_cert = os.path.abspath(os.path.join(here, "..", "object", "metrics_summary_replogle_k562.json"))
     cert_path = sys.argv[1] if len(sys.argv) > 1 else default_cert
 
     if not os.path.exists(cert_path):
-        fail(f"Certificate file not found: {cert_path}")
+        fail(f"Metrics summary JSON not found: {cert_path}")
 
     obj_dir = os.path.dirname(os.path.abspath(cert_path))
 
@@ -63,7 +63,7 @@ def main() -> None:
         with open(cert_path, "r", encoding="utf-8") as f:
             cert = json.load(f)
     except Exception as exc:
-        fail(f"Could not parse JSON certificate: {exc}")
+        fail(f"Could not parse metrics summary JSON: {exc}")
 
     # 1. Verify top-level schema and p2-only scope
     required_keys = [
@@ -82,7 +82,7 @@ def main() -> None:
     ]
     for k in required_keys:
         if k not in cert:
-            fail(f"Missing top-level key in certificate: {k}")
+            fail(f"Missing top-level key in metrics summary: {k}")
 
     if cert["id"] != "linear-baseline-perturbation-replogle-k562":
         fail(f"Unexpected target id: {cert['id']}")
@@ -91,7 +91,7 @@ def main() -> None:
     if cert["pinned_commit"] != "bfa6eeea2bd145a1af2ec0127a2e808cc38456a9":
         fail(f"Unexpected pinned_commit: {cert['pinned_commit']}")
     if "published_source_data_panel_A" in cert or "published_source_data_panel_C" in cert:
-        fail("Copied Source Data tables must not be embedded in certificate; use links + sha256 only")
+        fail("Copied Source Data tables must not be embedded in metrics summary; use links + sha256 only")
 
     # Verify links + sha256 entries
     links = cert["published_source_data_links_and_sha256"]
@@ -201,7 +201,7 @@ def main() -> None:
             check_close(rd_d, float(sub_m.iloc[row_i]["r2_delta_dual"]), 2.5e-3, f"Seed {seed} row {row_i} dual r2_delta")
             check_close(rd_l, float(sub_m.iloc[row_i]["r2_delta_lpm"]), 2.5e-3, f"Seed {seed} row {row_i} lpm r2_delta")
 
-    # 3. Verify Panel A (seeds 1..2, n = 262) and 5-Seed (seeds 1..5, n = 677) aggregate metrics in certificate
+    # 3. Verify Panel A (seeds 1..2, n = 262) and 5-Seed (seeds 1..5, n = 677) aggregate metrics in metrics summary
     pa_df = m_df[m_df["in_panel_a"] == 1].copy()
     rep_pa = cert["reproduction_and_ablation_panel_A_seeds_1_2"]["replogle_k562_essential"]
 
@@ -271,7 +271,7 @@ def main() -> None:
 
     for s_key, sub_df, d_col, q_col in strat_checks:
         if s_key not in p2_cert:
-            fail(f"Missing p2 stratification key in certificate: {s_key}")
+            fail(f"Missing p2 stratification key in metrics summary: {s_key}")
         sc = p2_cert[s_key]
         if sc["n_total"] != len(sub_df):
             fail(f"{s_key}: n_total mismatch ({sc['n_total']} vs {len(sub_df)})")
@@ -366,6 +366,7 @@ def main() -> None:
         f"z_L2={nc['z_score_l2']:.2f}, z_R_delta={nc['z_score_r2_delta']:.2f} (p={nc['empirical_p_l2']:.4f})"
     )
     print("======================================================================")
+    print("PASS")
 
 
 if __name__ == "__main__":

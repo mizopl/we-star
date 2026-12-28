@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """
 AMS-SVG (`ams_svg`): Adaptive Multi-Scale Spatially Variable Gene Scoring.
 

@@ -1,6 +1,6 @@
 # How We Found It (`contributor text, unverified`)
 
-> **Note:** This file is contributor text, unverified by the mechanical gate (`check_run.py` verifies `object/certificate.json`, `object/predictions_tm_polyreactivity.csv`, and `object/predictions_binding_part1..8.csv` via `verify-it-yourself/run_checks.sh`). See [`how-we-built-it/PREREG.md`](how-we-built-it/PREREG.md) for the chronological audit trail of when the single frozen method `CLSS_Reg8_AllBP_IMGT_Z` was defined (`2026-10-26T00:13:00Z`) and frozen (`2026-10-26T00:26:00Z`, commit `654c23f056b932c310723f591bc3fec89102ad73`), and why this package claims **Partial Wins `p2` and `p3`** (`status: CONFIRMED_PARTIAL`; Full Win, Binding, and `p1` are not claimed).
+> **Note:** This file is contributor text, unverified by the mechanical gate (`check_run.py` verifies `object/metrics_summary.json`, `object/predictions_tm_polyreactivity.csv`, and `object/predictions_binding_part1..8.csv` via `verify-it-yourself/run_checks.sh`). See [`how-we-built-it/PREREG.md`](how-we-built-it/PREREG.md) for the chronological audit trail of when the single frozen method `CLSS_Reg8_AllBP_IMGT_Z` was defined (`2026-10-26T00:13:00Z`) and frozen (`2026-10-26T00:26:00Z`, commit `654c23f056b932c310723f591bc3fec89102ad73`), and why this package claims **Partial Wins `p2` and `p3`** (`status: CONFIRMED_PARTIAL`; Full Win, Binding, and `p1` are not claimed).
 
 ## 1. Diagnosing Why Deep Protein Language Models Flip Sign on FLAb (`p3`)
 

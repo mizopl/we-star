@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """
 Controlled Mechanistic Ablation (`p3`) for `openproblems-spatially-variable-genes-correlation`.
 
