@@ -1,6 +1,8 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part IV — Law `M7` (The `CONSTITUTION v17` Delta Beyond `v16`, Broken into 4 Operational Parts)
 
-In `v16` (`StartFresh_v16`), the Constitution contained the Six Laws of Meta-Generalization (`M1–M6`). In **`v17`** ([`CONSTITUTION_v17.md`](../CONSTITUTION_v17.md) §17), we added the **Seventh Universal Law of Meta-Generalization (`M7`)**, co-authored by threads `AUDITOR`, `QUANTUM`, and `PROOFER` by comparing the closed reasoning graphs of Quantum `AME` states (`Theorems D22/D24/D33B`), Fast Matrix Multiplication (`PR #615`, `PR #616`), and Fault-Tolerant Quantum Compilation (`Google Quantum AI` `v12–v14`).
+In `v16` (`StartFresh_v16`), the Constitution contained the Six Laws of Meta-Generalization (`M1–M6`). In **`v17`** ([`CONSTITUTION_v17.md`](./archive/CONSTITUTION_v17.md) §17), we added the **Seventh Universal Law of Meta-Generalization (`M7`)**, co-authored by threads `AUDITOR`, `QUANTUM`, and `PROOFER` by comparing the closed reasoning graphs of Quantum `AME` states (`Theorems D22/D24/D33B`), Fast Matrix Multiplication (`PR #615`, `PR #616`), and Fault-Tolerant Quantum Compilation (`Google Quantum AI` `v12–v14`).
 
 Below, **Law `M7`** is broken down into **4 self-contained operational parts (`M7.1` – `M7.4`)** so researchers can apply each mechanism independently.
 

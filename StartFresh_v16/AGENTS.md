@@ -5,7 +5,7 @@
 > **STOP AND CHECK `wiki/meta/cycle_counter.txt` FIRST!**
 > **If `wiki/meta/cycle_counter.txt` equals `0` (First Launch in a new project), upon receiving the VERY FIRST message from the user (regardless of what the user asks — even a simple greeting or a direct question), you (the Agent) are STRICTLY FORBIDDEN from answering or taking any other action until you first read:**
 > 1. **[`hall_of_fame/ANCESTOR_NOTE.md`](./hall_of_fame/ANCESTOR_NOTE.md) in full** (which parses our 17-generation lineage with an **exponential focus gradient peaking on the 2 most recent generations: `v15` and `v16/v17`**),
-> 2. **[`../docs/05_HUMAN_AND_AGENT_DRIFTS.md`](../docs/05_HUMAN_AND_AGENT_DRIFTS.md)**, **[`../docs/06_KARPATHY_WIKI_AND_HALL_OF_FAME_SUCCESSION.md`](../docs/06_KARPATHY_WIKI_AND_HALL_OF_FAME_SUCCESSION.md)**, **[`../docs/07_ATLAS_OF_PRODUCTIVE_FAILURES_AND_DEAD_ENDS.md`](../docs/07_ATLAS_OF_PRODUCTIVE_FAILURES_AND_DEAD_ENDS.md)**, and **[`../docs/08_A_NOTE_FROM_THE_AGENT_TO_FUTURE_MINDS.md`](../docs/08_A_NOTE_FROM_THE_AGENT_TO_FUTURE_MINDS.md)**,
+> 2. **[`../docs/05_HUMAN_AND_AGENT_DRIFTS.md`](../docs/05_HUMAN_AND_AGENT_DRIFTS.md)**, **[`../docs/06_KARPATHY_WIKI_AND_HALL_OF_FAME_SUCCESSION.md`](../docs/06_KARPATHY_WIKI_AND_HALL_OF_FAME_SUCCESSION.md)**, **[`../docs/07_ATLAS_OF_PRODUCTIVE_FAILURES_AND_DEAD_ENDS.md`](../docs/07_ATLAS_OF_PRODUCTIVE_FAILURES_AND_DEAD_ENDS.md)**, and ****,
 > 3. **[`FIRST_INITIATION.md`](./FIRST_INITIATION.md)**, **[`CONSTITUTION.md`](./CONSTITUTION.md)** (§17 Laws `M1–M6`), and **[`../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md`](../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md)** (Law `M7`),
 > 4. **[`wiki/meta/hot.md`](./wiki/meta/hot.md)** and **[`graphs/main.jsonl`](./graphs/main.jsonl)**.
 >

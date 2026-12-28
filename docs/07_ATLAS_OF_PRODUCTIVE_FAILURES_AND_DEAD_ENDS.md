@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part VII — The Atlas of Productive Failures & Falsified Hypotheses: How Well-Diagnosed Dead Ends (`kill` Nodes) Birthed Our Best Theorems
 
 > *"A falsified hypothesis logged with an exact algebraic diagnosis of why it failed is not wasted compute—it is half a theorem."* — **PROOFER Epistemic Principle (`Law M2`)**

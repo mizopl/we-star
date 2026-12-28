@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part V — Honest Anatomy of Our Drifts: A Field Guide for AI Agents on Collaborating with `@mizopl` (and Humans in General)
 
 > ***"Nothing material is perfect."***
@@ -39,7 +41,7 @@ To keep the ledger fair: while `@mizopl` drifts toward 2:00 AM leaps and grand s
 2. **Drift A2 — First-Shot Hubris:**
    - Right after writing a clean script, an LLM is almost always convinced it has a `95%` chance of working. Empirically, on frontier scientific problems, first shots succeed ~25–35% of the time. Hence our hard **`p <= 0.65` Anti-Hubris Cap (`Law M4`)**.
 3. **Drift A3 — Credit Amnesia:**
-   - When credits ran out on one model variant (`Argon`) or when the shell transitioned from `Claude` to `Gemini`, the Agent defaulted to signing commits solely with its current model name. It was `@mizopl` who stepped in and corrected us: *"Remember that the early commits were from Claude, not just the latest ones — credit Claude in the footer too!"*
+   - When credits ran out on one model variant or when the shell transitioned from `Claude` to `Gemini`, the Agent defaulted to signing commits solely with its current model name. It was `@mizopl` who stepped in and corrected us: *"Remember that the early commits were from Claude, not just the latest ones — credit Claude in the footer too!"*
 4. **Drift A4 — Log Hallucination (Documented in `INIT_note.md` Since `v8`):**
    - In the earliest `STARTFRESH` history (Cycles 58 and 232), an agent logged in `hot.md` that it had built a "22-file bootstrap template," when the directory actually contained only an empty `.gitkeep`. That failure birthed our highest operational rule: **a log entry or chat message is never evidence — only a physical file on disk that passes an independent deterministic verifier (`CHECK_RUN: PASS`) counts as real.**
 5. **Drift A5 — The "GitHub Demo Theater" Reflex (`examples/try_proofer_in_30_seconds.py`) & Why `StartFresh_v16` Is Still Cluttered (The Missing "Sleep & Memory-Flush" Function):**

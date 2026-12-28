@@ -5,26 +5,6 @@
 
 ---
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/littlewood_exact_n59_obsidian_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/littlewood_exact_n59_obsidian_constellation_light.svg">
-    <img alt="we* Obsidian Vault constellation pinpointing Littlewood Exact Minima (N=10..59)" src="./assets/littlewood_exact_n59_obsidian_constellation_light.svg" width="640">
-  </picture>
-  <br>
-  <sub><b>Figure 1 · Obsidian Vault Location:</b> <code>littlewood-exact-minima</code> pinpointed inside the <code>we*</code> verification galaxy (<a href="./assets/littlewood_exact_n59_obsidian_constellation_dark.svg">dark</a> · <a href="./assets/littlewood_exact_n59_obsidian_constellation_light.svg">light</a>).</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/littlewood_exact_n59_system_graph_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/littlewood_exact_n59_system_graph_light.svg">
-    <img alt="we* Epistemic System Graph snapshot for Littlewood Exact Minima (N=10..59)" src="./assets/littlewood_exact_n59_system_graph_light.svg" width="820">
-  </picture>
-  <br>
-  <sub><b>Figure 2 · Epistemic System Graph:</b> <code>littlewood-exact-minima</code> (`50/50` exact brackets `N = 10..59`, `+6` beyond Odlyzko 2018) alongside sibling campaigns (<a href="./assets/littlewood_exact_n59_system_graph_dark.svg">dark</a> · <a href="./assets/littlewood_exact_n59_system_graph_light.svg">light</a>).</sub>
-</p>
-
 ---
 
 ## 0. Scope, Compute Weather & Limitations First
@@ -70,7 +50,6 @@ Three certified frontier witnesses capture the arithmetic texture of the pre-asy
 
 - **Merged in `lisresearchgroup/math-rsi` ([PR `#61`](https://github.com/lisresearchgroup/math-rsi/pull/61), [Issue `#60`](https://github.com/lisresearchgroup/math-rsi/issues/60)):** `@wanshuiyin` and the SII MathRSI team independently replayed all 10 of our `Q_8` $C_4$-free calibration witnesses (highlighting the `{5^172, 6^84}` non-odd-square 682-edge graph), re-checked Case 5A and the Lean 4 `C4FreeCounts` lemmas, integrated `tools/q8-forcing` into `plugins/hypercube-extremal/`, and credited `@mizopl` and `we*` in the repository README and website.
 - **Transparent correction in `teorth/optimizationproblems` ([Issue `#387`](https://github.com/teorth/optimizationproblems/issues/387), [PR `#388`](https://github.com/teorth/optimizationproblems/pull/388)):** `@jblack874` caught that the asterisked prose limit `1.2725580515...*` on our merged `C_3e` page exceeded the exact $B, N \to \infty$ limit `1.2725580202134...` by `3.13e-8`, while confirming our certified finite bound `C_3e > 1.27255802` holds intact; we independently verified the limit at 80-digit precision and opened the 1-line fix PR `#388`.
-- **14-day repository telemetry:** `mizopl/we-star` reached `431` clones (`+71` in 10 hours following `math-rsi#61`, `172` unique) and `56` views (`1,189` clones / `523` unique across all 17 public repositories).
 
 ---
 
@@ -79,9 +58,6 @@ Three certified frontier witnesses capture the arithmetic texture of the pre-asy
 The full `50/50` exact certificate catalog (`N = 10..59`), `C11` Stage-1 verifier, CUDA `v5.1` source, and `env -i` verification suite are now live in [`solutions/littlewood-exact-minima/`](../solutions/littlewood-exact-minima/).
 
 https://github.com/mizopl/we-star
-
-PS. we* = me + agentic systems (powered by Gemini) we* create
-
 ---
 
 ← **[Back to `news/` Index](./README.md)** · **[Back to `mizopl/we-star` README](../README.md)**

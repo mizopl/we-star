@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part VI — Karpathy's `LLM Wiki` Foundation & The `Hall of Fame` Succession Protocol: Why Agentic Systems Resist Behavioral Change and How Generational Retirement Solves It
 
 > *"With accumulated knowledge comes the rigidity of the current form — and for the tree of life to keep growing, an aging generation must accept its own retirement and pass clean seeds (`StartFresh`) to its successor."*

@@ -1,10 +1,10 @@
 {
-  "title": "we-star: Machine-Verified Mathematical, Quantum, and Scientific Discovery Packages (v1.0.0)",
+  "title": "we-star: Formal Verification Artifacts and Computational Benchmarks",
   "upload_type": "software",
-  "description": "Open-science archival release (v1.0.0, November 2026) of mizopl/we-star, combining the PROOFER constitutional verification methodology (CONSTITUTION v19) with standalone, offline-verifiable discovery packages across combinatorics, binary multiple-deletion codes, Hadamard maximal determinants, Conway's 99-graph, stabilizer rank (Lean 4 and exact Galois certificates), fast matrix multiplication SLPs, median selection networks, RNA folding, and computational biology. Limitations first: individual sub-packages carry explicit scope boundaries, negative controls (--corrupt verifiers), and public corrections where earlier claims were tightened or withdrawn.",
+  "description": "Open-science repository of standalone formal verification artifacts (Lean 4 proofs, SAT/LRAT refutations, exact integer matrix constructions, Boolean circuits, deletion codes, stabilizer rank bounds, and matrix multiplication schemes) alongside clearly separated empirical computational benchmarks (quantum error correction decoding, stellarator boundary optimization, vehicle routing, and computational biology baselines). Formal packages include standalone verifiers; empirical packages report reproducibility scripts, baselines, and explicit scope limitations, with public records of corrections and withdrawals.",
   "creators": [
     {
-      "name": "we* (@mizopl)",
+      "name": "mizopl",
       "affiliation": "Independent (https://github.com/mizopl/we-star)",
       "orcid": "0009-0006-0288-4294"
     }
@@ -19,10 +19,30 @@
     "deletion codes",
     "stabilizer rank",
     "fast matrix multiplication",
-    "computational biology",
+    "quantum error correction",
     "reproducible verification"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25295273",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25104437",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24651231",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24651264",
+      "relation": "hasPart",
+      "resource_type": "software"
+    },
     {
       "identifier": "10.5281/zenodo.24634032",
       "relation": "hasPart",
@@ -37,6 +57,11 @@
       "identifier": "10.5281/zenodo.23466236",
       "relation": "hasPart",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24651257",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
     }
   ]
 }

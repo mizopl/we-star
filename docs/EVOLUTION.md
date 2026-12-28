@@ -1,14 +1,6 @@
-# How `we-star` Evolved (`v1` to `v26`)
+# How `we-star` Evolved (`2026-07` to `2026-12`)
 
-This note bridges the frozen October 2026 archive in [`Evolved_Agent_Wiki/`](../Evolved_Agent_Wiki/) (`v9` to `v17`) with how `we-star` works today (`v26`). Each major change came from a specific failure we hit in real runs, not from theory.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/arbor_v26_canopy_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="../assets/arbor_v26_canopy_light.svg">
-    <img alt="we-star evolution tree from v1 to v26" src="../assets/arbor_v26_canopy_light.svg" width="800">
-  </picture>
-</p>
+This note summarizes how the workflow changed after the frozen October 2026 archive in [`Evolved_Agent_Wiki/`](../Evolved_Agent_Wiki/) and [`CONSTITUTION_v19.md`](../CONSTITUTION_v19.md). Each major change came from a specific failure encountered in live runs, not from theory.
 
 ## 1. Foundations (`v1` to `v12`, Jul to Oct 2026)
 
@@ -38,4 +30,4 @@ This note bridges the frozen October 2026 archive in [`Evolved_Agent_Wiki/`](../
 - **What changed:**
   - **Two rooms separated by an airlock:** Free, fast exploration (`<=50`-line toy checks in minutes) during ideation; strict plain-language verification and limitations-first writing at publication time.
   - **Hard epistemic wall:** Lean 4 zero-axiom proofs, SAT/LRAT certificates, and hash manifests are reserved for formal mathematics. Empirical bio/ML notes require pinned environments, multi-seed checks, leakage audits, and explicit limitations instead of hash theater.
-  - **Shrinkage and plain language:** Trimmed the working rule shell down under 26 KB, replaced rigid timers with progress-based checks, and rewrote all 35 public READMEs across 10 repositories (reducing total README volume by ~66%) under one guiding principle: **give more than we take**.
+  - **Shrinkage and plain language:** Trimmed local instruction files, replaced rigid timers with progress-based checks, and rewrote public READMEs across `we-star` (`31` solution packages) and its companion standalone repositories in plain, limitations-first prose.

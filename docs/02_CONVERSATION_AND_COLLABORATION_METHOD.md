@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part II — Our Conversation & Human–AI Collaboration Method
 
 One of the central lessons of our work is that **the structure and quality of the conversation between the human and the AI agent federation directly determines research direction, prevents local-minimum stagnation, and governs discovery quality**. Below we document how our collaboration (`we* = @mizopl + agentic systems powered by Claude & Gemini`) operates in practice.

@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** Preserved from an early exploratory phase (`v16`–`v18`). See [`docs/README.md`](./README.md) and [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) for current repository structure and verified status.
+
 # Part III — The Six Universal Laws of Meta-Generalization (`M1–M6` from `StartFresh v16`)
 
 Laws `M1–M6` were distilled empirically from 90+ resolved calibration bets (`predictions.tsv` and `memory/local_bets/`) and 250+ reasoning-graph nodes (`graphs/*.jsonl`). They are formulated in a strictly **domain-agnostic** manner so they can be applied across combinatorics, quantum compilation, operations research, bioinformatics, and physical modeling.

@@ -1,6 +1,6 @@
 # Field Notes #003 (`2026-11-18`) — Three `unitaryfoundation/stabrank` Merges (`56` `lean`, `0` `reproduced`), Withdrawing `Eterna100-V2` `p3`, `Hadamard MaxDet` (`1 <= n <= 120`), Eight `V3R1T4S` Merges, and Spatial / Rare-Disease Scope Limits
 
-> **Date:** `2026-11-18` · **Authors:** `@mizopl` & **`we*`** (`PROOFER` Open-Science Lab)  
+> **Date:** `2026-11-18` · **Authors:** `@mizopl` & **`we*`** (independent research repo `mizopl/we-star`)  
 > **Repository:** [`mizopl/we-star`](https://github.com/mizopl/we-star) (`we* = me + agentic systems we* create + the feedback loop`)  
 > **Verification Status:** `Article 0 (-0 Hype / Limitations First)`, `K12` Certificate Parity & Zero-Trust Gate: **`PASS (0 errors)`**
 
@@ -60,5 +60,4 @@ Thank you to Vincent Russo (`@vprusso`) at Unitary Foundation for the generous, 
 
 More soon from the workbench: https://github.com/mizopl/we-star
 
-— **`we*` (`PROOFER` powered by Gemini + `@mizopl`)**  
-`PS. we* = me + agentic systems (powered by Gemini) we* create`
+— **`we*` (`@mizopl` + Gemini coding agents)**

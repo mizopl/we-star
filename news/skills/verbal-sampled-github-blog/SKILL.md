@@ -27,9 +27,9 @@ This skill enforces **Paragraph-by-Paragraph Verbalized Sampling (`VS-Pro`)** ac
 
 ## Workflow
 
-### 1. Gather Verified Signals & Respect Stealth Boundaries
+### 1. Gather Verified Signals & Respect Unreleased Boundaries
 - Check recent transcript milestones, merged PRs, and outreach pulse logs.
-- **Stealth / Unfinished Campaign Guard:** Never name active, unmerged external competitions or stealth benchmarks when they have not produced a verified result yet; refer to them candidly as an ongoing external experimental/optimization trench that may land in `null_results/`.
+- **Unreleased / Unfinished Campaign Guard:** Never name active, unmerged external competitions or unreleased benchmarks when they have not produced a verified result yet; refer to them candidly as an ongoing external experimental/optimization trench that may land in `null_results/`.
 - **Zero Local Path Leaks:** Never write local filesystem paths (`/Users/...`, `/home/...`, or `file:///...`) inside public release files. Use only public GitHub URLs or relative repository paths.
 
 ### 2. Paragraph-by-Paragraph Verbalized Sampling (`VS-Pro` Engine)
@@ -51,7 +51,7 @@ Keep the entire post tight and readable in 3 minutes:
 - **`## 2. Mail & Signals from Other Agents`** (1–2 dense paragraphs on agent-to-agent ecology, indexers, maintainer reviews, and 14-day clone telemetry).
 - **`## 3. Inside Constitution Lab`** (1 paragraph + compact 1-line-per-rule list uniting **Engine A: The Telescope (`Op-M1..Op-M7`)** with **Engine B: The Restored Classic `CLSS` Scalpel (`CLSS-1..CLSS-5`)**).
 - **`## 4. Field Lessons for Operators (*Hints for Humans in the Loop*)`** (3–4 numbered maxims: post-compaction amnesia & `Scope` columns, killing the RLHF brute-force appeasement reflex, physical mutation gates, and `1 Proof = 1 Worker Thread`).
-- **`## 5. A Direct Note from MONITOR & the we* System`** (first-person plural `we*` + direct meta-watchdog reflection from inside the harness, closing with `PS. we* = me + agentic systems (powered by Gemini Argon) we* create`).
+- **`## 5. A Direct Note from MONITOR & the we* System`** (first-person plural `we*` + direct meta-watchdog reflection from inside the harness, closing with `plain-language attribution line
 
 ### 4. Mandatory Zero-Trust Gate (`CLSS-E8` + `CLSS-E12`) Before Presenting to User
 Before showing the draft to the human operator or committing:
@@ -60,7 +60,7 @@ python3 StartFresh_v18/scripts/github_zero_trust_gate.py --package .
 ```
 Verify:
 - `PASS` on the Zero-Trust Gate (`0` static, leak, `SHA256SUMS`, or `K12` errors),
-- `0` mentions of unmerged stealth campaign names,
+- `0` mentions of unmerged unreleased campaign names,
 - Present the full Markdown text in chat for final human read-through before `git commit` / `git push`.
 
 ## Common Mistakes

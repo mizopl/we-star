@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 890" width="1380" height="890">
 <rect width="1380" height="890" fill="#0D1117"/>
-<text x="44" y="40" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#F0F4F8">Arbor Linguistica: Language Map Across All 68 Lab Campaigns (v1&#8211;v25)</text>
+<text x="44" y="40" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#F0F4F8">Campaign Language Map Across 68 Lab Runs (Oct&#8211;Dec 2026)</text>
 <text x="44" y="60" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#8B949E">Descriptive map of one lab&#39;s logs: solid circles/stems mark Bicodal PL-surface co-design, dashed diamonds mark 0&#8211;2 turn EN sprints, dotted squares mark Hybrid runs.</text>
 <line x1="44" y1="83.5" x2="66" y2="83.5" stroke="#F0F4F8" stroke-width="2.0"/>
 <circle cx="74.0" cy="83.5" r="4.5" fill="#F0F4F8"/>
@@ -20,12 +20,12 @@
 <text x="1075" y="87" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#8B949E">Double Halo = Tier A / Full / Merged</text>
 <line x1="44" y1="102" x2="1336" y2="102" stroke="#21262D" stroke-width="1"/>
 <line x1="560" y1="114" x2="560" y2="838" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="296" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">ERA I  v1&#8211;v20</text>
+<text x="296" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">Phase 1 (Oct&#8211;Nov)</text>
 <text x="296" y="139" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#6E7681">44 campaigns (10 Bicodal, 2 EN-Auto, 1 Hyb, 31 Early)</text>
 <line x1="935" y1="114" x2="935" y2="838" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="748" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">ERA II  v21&#8211;v23</text>
+<text x="748" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">Phase 2 (mid-Nov)</text>
 <text x="748" y="139" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#6E7681">11 campaigns (4 Bicodal, 6 EN-Auto, 1 Early)</text>
-<text x="1140" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">ERA III  v24&#8211;v25</text>
+<text x="1140" y="124" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#C9D1D9">Phase 3 (late Nov&#8211;Dec)</text>
 <text x="1140" y="139" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#6E7681">13 campaigns (7 Bicodal, 3 EN-Auto, 2 Hyb, 1 Early)</text>
 <text x="44" y="163" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="bold" fill="#F0F4F8">&#9650; BICODAL CANOPY: SOLID STEMS &amp; CIRCLES (PL-SURFACE / EN-THINKING)</text>
 <text x="44" y="522" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="bold" fill="#8B949E">&#9660; ENGLISH AUTONOMOUS (DASHED / DIAMONDS) &amp; HYBRID (DOTTED / SPLIT SQUARES)</text>
@@ -312,22 +312,22 @@
 <text x="417" y="357.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">akkadian-nlp <tspan font-size="9" fill="#6E7681">(4b, 1t)</tspan></text>
 <circle cx="412.0" cy="402.0" r="8.8" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.35"/>
 <circle cx="412.0" cy="402.0" r="5.3" fill="#F0F4F8"/>
-<text x="427" y="405.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">dreval-aml <tspan font-size="9" fill="#6E7681">(2b, 6t)</tspan></text>
+<text x="427" y="405.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">private-bio-1 <tspan font-size="9" fill="#6E7681">(2b, 6t)</tspan></text>
 <circle cx="632.0" cy="196.0" r="12.8" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.35"/>
 <circle cx="632.0" cy="196.0" r="9.3" fill="#F0F4F8"/>
 <text x="650" y="199.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">nist-aes-circuits <tspan font-size="9" fill="#6E7681">(31b, 4t)</tspan></text>
 <circle cx="652.0" cy="252.0" r="8.7" fill="#F0F4F8"/>
-<text x="666" y="255.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">veiled #2 <tspan font-size="9" fill="#6E7681">(24b, 60t)</tspan></text>
+<text x="666" y="255.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">omitted #2 <tspan font-size="9" fill="#6E7681">(24b, 60t)</tspan></text>
 <circle cx="672.0" cy="308.0" r="10.5" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.35"/>
 <circle cx="672.0" cy="308.0" r="7.0" fill="#F0F4F8"/>
-<text x="688" y="311.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">collatz-3x1 <tspan font-size="9" fill="#6E7681">(10b, 1t)</tspan></text>
+<text x="688" y="311.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">private-math-1 <tspan font-size="9" fill="#6E7681">(10b, 1t)</tspan></text>
 <circle cx="692.0" cy="362.0" r="6.5" fill="#F0F4F8"/>
 <text x="705" y="365.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">q8-c4-extremal <tspan font-size="9" fill="#6E7681">(7b, 25t)</tspan></text>
 <circle cx="998.0" cy="192.0" r="12.2" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.35"/>
 <circle cx="998.0" cy="192.0" r="8.7" fill="#F0F4F8"/>
-<text x="1016" y="195.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">etp-magma-677 <tspan font-size="9" fill="#6E7681">(24b, 28t)</tspan></text>
+<text x="1016" y="195.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">private-math-2 <tspan font-size="9" fill="#6E7681">(24b, 28t)</tspan></text>
 <circle cx="1024.0" cy="236.0" r="7.8" fill="#F0F4F8"/>
-<text x="1038" y="239.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">veiled #5 <tspan font-size="9" fill="#6E7681">(16b, 19t)</tspan></text>
+<text x="1038" y="239.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">omitted #5 <tspan font-size="9" fill="#6E7681">(16b, 19t)</tspan></text>
 <circle cx="1050.0" cy="280.0" r="10.2" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.35"/>
 <circle cx="1050.0" cy="280.0" r="6.7" fill="#F0F4F8"/>
 <text x="1066" y="283.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">littlewood-exact <tspan font-size="9" fill="#6E7681">(8b, 19t)</tspan></text>
@@ -372,11 +372,11 @@
 <text x="679" y="749.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">stabrank-w5 <tspan font-size="9" fill="#6E7681">(2b, 0t)</tspan></text>
 <polygon points="674.0,784.9 683.1,794.0 674.0,803.1 664.9,794.0" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.85"/>
 <rect x="688" y="787" width="110" height="13" fill="#0D1117" opacity="0.90"/>
-<text x="690" y="797.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">veiled #3 <tspan font-size="9" fill="#6E7681">(12b, 0t)</tspan></text>
+<text x="690" y="797.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">omitted #3 <tspan font-size="9" fill="#6E7681">(12b, 0t)</tspan></text>
 <rect x="985.9" y="549.9" width="12.3" height="12.3" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.6"/>
 <rect x="985.9" y="549.9" width="6.1" height="12.3" fill="#F0F4F8"/>
 <rect x="1005" y="549" width="162" height="13" fill="#0D1117" opacity="0.90"/>
-<text x="1007" y="559.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">posebusters-redock <tspan font-size="9" fill="#6E7681">(10b, 8t)</tspan></text>
+<text x="1007" y="559.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">private-bio-2 <tspan font-size="9" fill="#6E7681">(10b, 8t)</tspan></text>
 <rect x="1008.6" y="600.6" width="10.7" height="10.7" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.6"/>
 <rect x="1008.6" y="600.6" width="5.4" height="10.7" fill="#F0F4F8"/>
 <rect x="1027" y="599" width="133" height="13" fill="#0D1117" opacity="0.90"/>
@@ -389,8 +389,8 @@
 <text x="1073" y="709.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">hadamard-51 <tspan font-size="9" fill="#6E7681">(3b, 2t)</tspan></text>
 <polygon points="1080.0,748.1 1087.9,756.0 1080.0,763.9 1072.1,756.0" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.85"/>
 <rect x="1093" y="749" width="104" height="13" fill="#0D1117" opacity="0.90"/>
-<text x="1095" y="759.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">veiled #4 <tspan font-size="9" fill="#6E7681">(6b, 0t)</tspan></text>
-<text x="54" y="668" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#6E7681">PRE-TRANSCRIPT EARLY ROOTS (v1&#8211;v20, n=31: ledger &amp; catalog era)</text>
+<text x="1095" y="759.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="10" fill="#F0F4F8">omitted #4 <tspan font-size="9" fill="#6E7681">(6b, 0t)</tspan></text>
+<text x="54" y="668" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#6E7681">PRE-TRANSCRIPT EARLY ROOTS (Oct&#8211;early Nov, n=31: ledger &amp; catalog era)</text>
 <path d="M 86 482 C 74 560, 68 625, 68 692" fill="none" stroke="#6E7681" stroke-width="1.0" opacity="0.5" stroke-dasharray="2 3"/>
 <line x1="68" y1="692" x2="76" y2="696" stroke="#6E7681" stroke-width="0.6" opacity="0.22"/>
 <circle cx="76.0" cy="696.0" r="5.6" fill="#6E7681" opacity="0.72"/>
@@ -487,10 +487,10 @@
 <text x="822" y="561.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#6E7681">fei-c71 (1b, early)</text>
 <path d="M 1085 482 C 1085 523, 1096 784, 1110 804" fill="none" stroke="#6E7681" stroke-width="1" stroke-dasharray="2 3" opacity="0.55"/>
 <circle cx="1110.0" cy="804.0" r="5.3" fill="#6E7681" opacity="0.72"/>
-<text x="1120" y="807.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#6E7681">veiled #6 (10b)</text>
+<text x="1120" y="807.5" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#6E7681">omitted #6 (10b)</text>
 <rect x="724" y="421" width="320" height="36" rx="4" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.2"/>
 <text x="884" y="435.5" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="bold" fill="#F0F4F8">SEQUENTIAL WAVE 1 &#8594; WAVE 2 RETRY (N=1 ANECDOTE)</text>
 <text x="884" y="449.5" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="normal" fill="#8B949E">&#9671; EN 0t (1/7) &#8594; &#9679; PL 19t + hindsight (8/8, Tier A)</text>
 <line x1="44" y1="854" x2="1336" y2="854" stroke="#21262D" stroke-width="1"/>
-<text x="44" y="873" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="normal" fill="#6E7681">we* (mizopl/we-star) &#183; N = 68 campaigns (61 public, 7 veiled) &#183; 835 workspace transcripts &#183; 627 micro-bets &#183; *n=11 includes 0-bet eterna-hard (n=10 with bets)</text>
+<text x="44" y="873" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="normal" fill="#6E7681">we* (mizopl/we-star) &#183; N = 68 campaigns (61 public, 7 omitted) &#183; 835 workspace transcripts &#183; 627 micro-bets &#183; *n=11 includes 0-bet eterna-hard (n=10 with bets)</text>
 </svg>

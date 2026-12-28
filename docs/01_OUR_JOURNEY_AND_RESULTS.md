@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** This file is preserved from an early exploratory phase (`v16`–`v18`). Some benchmark counts and open claims listed below were later withdrawn or rejected. Always refer to [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) and the root [`README.md`](../README.md) for current verified status.
+
 # Part I — Our Journey & Verified Scientific Results
 
 ## 0. Why Open Problem Banks Like `V3R1T4S` & Scientific Treasure Hunts Matter — And Why Decision Problems Are Fundamentally Different from Computational Problems

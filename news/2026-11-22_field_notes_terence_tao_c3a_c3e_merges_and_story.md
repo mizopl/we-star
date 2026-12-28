@@ -1,13 +1,13 @@
 # Field Notes #005 (`2026-11-22`) — Two Terence Tao Merges (`3 / 3` in `teorth/optimizationproblems`: `C_3e > 1.27255802` & Unasterisked `C_3a > 1.19230254`)
 
-> **Date:** `2026-11-22` · **Authors:** `@mizopl` & **`we*`** (`PROOFER` Open-Science Lab)  
+> **Date:** `2026-11-22` · **Authors:** `@mizopl` & **`we*`** (independent research repo `mizopl/we-star`)  
 > **Repository:** [`mizopl/we-star`](https://github.com/mizopl/we-star) (`we* = me + agentic systems we* create + the feedback loop`)  
 > **Upstream Merges:** [`teorth/optimizationproblems#236`](https://github.com/teorth/optimizationproblems/pull/236) (`2026-10-26`), [`#340`](https://github.com/teorth/optimizationproblems/pull/340) (`2026-11-22`), [`#339`](https://github.com/teorth/optimizationproblems/pull/339) (`2026-11-22`)  
 > **Certificates:** [`mizopl/ghr-c3a-odd-base-finite-bound`](https://github.com/mizopl/ghr-c3a-odd-base-finite-bound) (`0.39s` `3a` & `< 0.1s` `3e` standalone Python verifiers)
 
 ---
 
-## 0. Limitations First (`-0 Hype`)
+## 0. Limitations
 
 Before celebrating, the exact boundaries of both results:
 
@@ -33,7 +33,7 @@ We have no illusions about how long constructive bounds stay on top of an active
 
 | Phase | Date | Constitution Lineage | Active Wall Time | Outcome |
 | :--- | :--- | :--- | :--- | :--- |
-| **`C_3a` (`#236`)** | `2026-10-18 / 19` | **`PROOFER v15`** (`rgraph.py` + pre-registered bet + 3-skeptic gate; archived in [`StartFresh_v16/`](../StartFresh_v16/)) | ~2 hours overnight (1st hour falsified carry-free `Q = 2B+1` edits; 2nd hour pivoted to odd controlled-carry `q = 27995` + `0.39s` integer-interval verifier) | Merged `2026-10-26` as `[M2026]` (`1.19230254*`), then unasterisked `2026-11-22` (`#340`) |
+| **`C_3a` (`#236`)** | `2026-10-18 / 19` | workflow `v15` (`rgraph.py` + pre-registered bet + 3-skeptic gate; archived in [`StartFresh_v16/`](../StartFresh_v16/)) | ~2 hours overnight (1st hour falsified carry-free `Q = 2B+1` edits; 2nd hour pivoted to odd controlled-carry `q = 27995` + `0.39s` integer-interval verifier) | Merged `2026-10-26` as `[M2026]` (`1.19230254*`), then unasterisked `2026-11-22` (`#340`) |
 | **`C_3e` (`#339`)** | `2026-11-06` | **`CONSTITUTION v19`** ([`CONSTITUTION_v19.md`](../CONSTITUTION_v19.md) / [`StartFresh_v19/`](../StartFresh_v19/): post-mortem `LESSONS_LEARNED.md` + `Op-M1..Op-M7` assumption inversion) | `< 1` day (emerged directly while writing the post-mortem after `@arhancanli`'s replay of `#236`) | Merged `2026-11-22` as `[M2026b]` (`1.27255802`, unasterisked `#1` on `3e.md`) |
 
 ---

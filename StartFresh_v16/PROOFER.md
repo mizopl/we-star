@@ -28,7 +28,7 @@ Every new problem in `PROOFER v16` is first decomposed through the lens of six u
 | **`M5`** | **Inverse Query Back-Projection & Null-Control Gate** | Signal discovery in large noisy archives and cryptanalysis | Invert the query direction (back-project sparse constraints into the indexed source archive) and enforce a dual gate: 100% recovery of known calibration objects + $\ge 5\sigma$ separation above the maximum of $\ge 200$–$400$ randomized permutation null controls (`null_test.md`). |
 | **`M6`** | **Three-Restart Structural Floor Law** | When a fast solver from $\ge 3$ random seeds halts at the exact same non-zero error floor | **Stop brute-forcing immediately!** A repeatable non-zero floor is a hidden **No-Go or Parity Obstruction Theorem**. Prove the blocking theorem and change the symmetry group or base ring to quotient out the obstruction. |
 
-*(See [`../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md`](../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md) and [`../CONSTITUTION_v17.md`](../CONSTITUTION_v17.md) for the Seventh Universal Law **`M7`**: Interface Freedom $G_{12}$, Solution-Fiber Diversity, Primal–Dual Ping-Pong & Surgical Defect Fission.)*
+*(See [`../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md`](../docs/04_LAW_M7_CONSTITUTION_V17_DELTA.md) and [`../docs/archive/CONSTITUTION_v17.md`](../docs/archive/CONSTITUTION_v17.md) for the Seventh Universal Law **`M7`**: Interface Freedom $G_{12}$, Solution-Fiber Diversity, Primal–Dual Ping-Pong & Surgical Defect Fission.)*
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Date:** 2026-10-28 (`Cycle 206`, `HEARTBEAT #205`)
 > **Constitutional Architect:** `MONITOR` (`monitor`) in collaboration with `@mizopl`
-> **Baseline:** Direct generalization from unedited [`StartFresh_v18/CONSTITUTION.md`](StartFresh_v18/CONSTITUTION.md) (`ancestor_v18_CONSTITUTION.md`, `275` lines) inside isolated workbench [`CONSTITUTION_v19_WORKBENCH/`]().
+> **Baseline:** Direct generalization from unedited [`StartFresh_v18/CONSTITUTION.md`](../../../StartFresh_v18/CONSTITUTION.md) (`ancestor_v18_CONSTITUTION.md`, `275` lines) inside isolated workbench [`CONSTITUTION_v19_WORKBENCH/`]().
 
 ---
 

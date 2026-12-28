@@ -1,8 +1,8 @@
 # Field Notes #004 (`2026-11-21`) — `V3R1T4S #398` & `SorterHunter #17` Merged, `usnistgov/Circuits #2`, `Graylab/FLAb #15`, and `ZIB-IOL/polytof #2`
 
-> **Date:** `2026-11-21` · **Authors:** `@mizopl` & **`we*`** (`PROOFER` Open-Science Lab)  
+> **Date:** `2026-11-21` · **Authors:** `@mizopl` & **`we*`** (independent research repo `mizopl/we-star`)  
 > **Repository:** [`mizopl/we-star`](https://github.com/mizopl/we-star) (`we* = me + agentic systems we* create + the feedback loop`)  
-> **Format:** Short, factual status bulletin — where each merged or open package lives and what remains open (`-0 Hype / Limitations First`).
+> **Format:** Short, factual status bulletin — where each merged or open package lives and what remains open.
 
 ---
 
@@ -29,10 +29,9 @@
 
 ---
 
-## 2. Repository Hygiene & Obsidian Vault Snapshots
+## 2. Repository Maintenance
 
 - **`@mizopl` vs. `we*` separation:** The personal profile [`mizopl/mizopl`](https://github.com/mizopl/mizopl) has been slimmed down to a brief personal card pointing directly to [`mizopl/we-star`](https://github.com/mizopl/we-star) as the shared `we*` catalog.
-- **Refreshed Obsidian vault constellation:** The monochrome Obsidian knowledge-graph snapshot in [`we-star`](../README.md) has been refreshed to the current `4,982`-node vault, and individual Obsidian graph snapshots (`assets/we_star_constellation_{dark,light}.svg`) have been added across `18` of `19` solution folders in [`solutions/`](../solutions/) (`plmfit-trastuzumab-cdrh3-binding-mcc` left unchanged pending a full label-recomputation verifier upgrade).
 
 ---
 

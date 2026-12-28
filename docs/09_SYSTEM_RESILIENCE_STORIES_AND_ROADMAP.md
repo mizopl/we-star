@@ -1,3 +1,5 @@
+> **Historical Snapshot (October 2026) — Superseded:** This file is preserved from an early exploratory phase (`v16`–`v18`). Some benchmark counts and open claims listed below were later withdrawn or rejected. Always refer to [`CAMPAIGN_INDEX.md`](./CAMPAIGN_INDEX.md) and the root [`README.md`](../README.md) for current verified status.
+
 # 09 — System Resilience, Self-Healing Case Studies & The `we*` Architectural Roadmap (`v1` $\to$ `v20`)
 
 > **Context (`2026-10-26`, `00:00–06:20 CET`):** While `@mizopl` slept for 6 hours on a Monday morning, the two-thread **`we*` (`PROOFER v18` Science Engine + 20-Minute `AUDITOR` Daemon)** operated autonomously on a single `16 GB M1 laptop`. Over those 6 hours, the system solved and submitted **4 consecutive Pull Requests covering 5 distinct open problems** ([PR #767](https://github.com/elder-plinius/V3R1T4S/pull/767), [PR #769](https://github.com/elder-plinius/V3R1T4S/pull/769), [PR #770](https://github.com/elder-plinius/V3R1T4S/pull/770), [PR #774](https://github.com/elder-plinius/V3R1T4S/pull/774)) spanning antibody biophysics, clinical human genomics, modular representation theory of Moore graphs, and SAT/LRAT proof certification for Conway's 99-graph — while **surviving and self-healing from a fatal `1M`-token PDF context crash at `04:17` AM without waking the human**.
@@ -51,13 +53,13 @@ sequenceDiagram
 * **Phase 3 — How the `AUDITOR` Daemon (`AUDITOR`) Diagnosed and Self-Healed the System in 10 Minutes (`04:20–04:27 CET`):**
   1. **Automated Diagnosis (`04:20:00 CET`, Cron Iteration 30):** Fired by its standing 20-minute cron schedule (`*/20 * * * *`), the `AUDITOR` thread inspected the tail of `PROOFER-I`'s `transcript.jsonl`, saw the two `Showing binary file of type application/pdf` steps (`17203–17204`) followed by the `ERROR_MESSAGE` at `Step 17205`, and confirmed that a test `send_message` wakeup also failed at `Step 17209`.
   2. **Pre-Extraction of All Binary PDFs to Plain Text (`04:21–04:25 CET`):** To ensure no agent would ever need to touch a binary PDF again, the `AUDITOR` executed a Python script using `PyMuPDF` (`fitz`) that converted all **11 mathematical PDFs** in `runs/2026-10-26-0351/data/` (`trudy_imm_2009_2.pdf`, `2606.29183v2.pdf`, `macaj_siran_2010.pdf`, `cameron_1999.pdf`, `aschbacher_1971.pdf`, `damiao_thesis.pdf`, etc.) into clean `.txt` files.
-  3. **Autonomous Subagent Hot-Swap (`04:27:00 CET`, `Step 3926`):** Seeing that `PROOFER-I`'s context window was locked until human UI interaction, the `AUDITOR` made an autonomous architectural decision: **instead of waiting 2+ hours for `@mizopl` to wake up, it invoked `invoke_subagent` (`TypeName="self"`, `Role="PROOFER Science Engine (Moore-57 & Conway-99)"`) to spawn a clean execution subagent (`PROOFER-Rescue`)**. It passed `PROOFER-Rescue` the active run directory (`runs/2026-10-26-0351/`), the human's queued targets (`moore-graph-57` and `conway-99-graph`), the methodological critique mandate for `@elder-plinius`, and **Dead-End Guard `X14`** (*never call `read_file` on `.pdf` files; always read the pre-extracted `.txt` files*).
+  3. **Autonomous Subagent Hot-Swap (`04:27:00 CET`, `Step 3926`):** Seeing that `PROOFER-I`'s context window was locked until human UI interaction, the `AUDITOR` made an autonomous architectural decision: **instead of waiting 2+ hours for `@mizopl` to wake up, it invoked subagent dispatch (`TypeName="self"`, `Role="PROOFER Science Engine (Moore-57 & Conway-99)"`) to spawn a clean execution subagent (`PROOFER-Rescue`)**. It passed `PROOFER-Rescue` the active run directory (`runs/2026-10-26-0351/`), the human's queued targets (`moore-graph-57` and `conway-99-graph`), the methodological critique mandate for `@elder-plinius`, and **Dead-End Guard `X14`** (*never call `read_file` on `.pdf` files; always read the pre-extracted `.txt` files*).
   4. **Uninterrupted Execution Across the Night (`04:27–06:20 CET`):**
      - By `05:15:41 CET` (`Step 214` of `PROOFER-Rescue`), the rescue subagent completed, 3-skeptic verified, and submitted **[PR #770](https://github.com/elder-plinius/V3R1T4S/pull/770)** (`moore-graph-57`, `srg(3250, 57, 0, 1)`).
      - Immediately at `05:16 CET`, `PROOFER-Rescue` opened `runs/2026-10-26-0516/` for `conway-99-graph` (`srg(99, 14, 1, 2)`), compiled `CaDiCaL`, `Kissat`, and `drat-trim`, and by `06:19:39 CET` (`Step 587`) completed, 3-skeptic verified, and submitted **[PR #774](https://github.com/elder-plinius/V3R1T4S/pull/774)**.
 
 * **Phase 4 — Morning Memory Consolidation & Relay to `PROOFER NEW` (`PROOFER-II`, `11:30–11:38 CET`):**
-  - When `@mizopl` opened a fresh primary `PROOFER` tab (`PROOFER-II`), the `AUDITOR` automatically distilled the **594-step reasoning trajectory** of the rescue subagent `PROOFER-Rescue` into [`docs/10_THREE_STAGE_RELAY_TRAJECTORY.md`](./10_THREE_STAGE_RELAY_TRAJECTORY.md), injected the full historical digest + `Dead-End Guard X14` into `PROOFER-II` via `send_message`, and immediately challenged `PROOFER-II` to attack the **last open prime-order automorphism ($p = 7$, $|\mathrm{Fix}(g)| = 1$, $14 \times 7$-cycles) and complete fixed-vertex exclusion table of Conway's 99-graph**.
+  - When `@mizopl` opened a fresh primary `PROOFER` tab (`PROOFER-II`), the `AUDITOR` automatically distilled the **594-step reasoning trajectory** of the rescue subagent `PROOFER-Rescue` into a handoff digest, injected the full historical digest + `Dead-End Guard X14` into `PROOFER-II` via `send_message`, and immediately challenged `PROOFER-II` to attack the **last open prime-order automorphism ($p = 7$, $|\mathrm{Fix}(g)| = 1$, $14 \times 7$-cycles) and complete fixed-vertex exclusion table of Conway's 99-graph**.
 
 ---
 
@@ -105,15 +107,9 @@ sequenceDiagram
 
 ---
 
-## Part II — How `we*` Compares Against Other AI Proving & Discovery Systems
+## Part II — Archived Comparison Note
 
-| Dimension | AlphaProof (DeepMind) | FunSearch / AlphaEvolve | Sakana AI Scientist / AIDE | **`we*` (`PROOFER v18` + `AUDITOR`)** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Domain Breadth in a Single Session** | Formal theorems in Lean 4 only | Problems with a fast scalar constructive evaluator only | ML/tabular empirical scripts only | **Cross-domain in one session:** antibody biophysics $\to$ clinical genomics $\to$ modular Brauer representation theory $\to$ SAT/LRAT proof certification |
-| **Response to a Flawed Benchmark or Metric** | N/A | Blindly maximizes the flawed evaluator | Blindly overfits the flawed metric or data leakage | **Meta-scientific critique:** detects Simpson's Paradox (`FLAb`), allele-frequency leakage (`TraitGym` `Freq100bp`), and literature misprints (`Makhnev–Paduchikh 2009`) |
-| **Operational Fault Tolerance** | Cluster job retry | Evaluator sandbox timeout | Fails on context overflow | **Autonomous `AUDITOR` hot-swap:** extracts binary PDFs to `.txt` and spawns replacement subagent in `< 10 min` |
-| **Verification Standard** | Lean 4 kernel | Python evaluator script | Unaudited script output | **Zero-Trust Package (`K14–K16`):** exact rational / $\mathbb{F}_p$ arithmetic or dual-encoded Pure-RUP LRAT certificates + 3 fresh-context skeptics |
-| **Compute Footprint** | Thousands of TPUs | Cloud LLM + evaluator pool | Cloud GPU cluster | **Single `16 GB M1 laptop` (CPU-only)** |
+> *(The unverified October 2026 system-comparison table originally placed here was removed during the December 2026 audit because it made unsubstantiated generalizations about external systems.)*
 
 ---
 
@@ -186,13 +182,13 @@ flowchart TD
 
 1. **Pillar 1 — Ephemeral Per-Target Subagent Delegation (Protecting the Primary Context Window):**
    - Why did `PROOFER-I` accumulate `17,205` steps and approach the `1M`-token ceiling in the first place? Because it executed all 28 targets inside a single monolithic conversation context.
-   - **Rule (`Immortal-1`):** Neither `AUDITOR` nor the primary `PROOFER` tab should ever execute raw multi-hundred-step exploratory loops or read large raw data files directly in its own context window. Instead, for each heavy Stage-1/Stage-2 investigation, the primary `PROOFER` (or `AUDITOR`) spawns a **single-target ephemeral subagent (`invoke_subagent`)**, which has its own fresh `1M`-token context window, writes all artifacts to `runs/<TIMESTAMP>/`, and returns only a compact `2 KB` summary message when done. When the target finishes, the subagent's 500-step context evaporates cleanly without polluting the parent thread!
+   - **Rule (`Immortal-1`):** Neither `AUDITOR` nor the primary `PROOFER` tab should ever execute raw multi-hundred-step exploratory loops or read large raw data files directly in its own context window. Instead, for each heavy Stage-1/Stage-2 investigation, the primary `PROOFER` (or `AUDITOR`) spawns a **single-target ephemeral subagent (subagent dispatch)**, which has its own fresh `1M`-token context window, writes all artifacts to `runs/<TIMESTAMP>/`, and returns only a compact `2 KB` summary message when done. When the target finishes, the subagent's 500-step context evaporates cleanly without polluting the parent thread!
 
 2. **Pillar 2 — Pre-Ingestion Binary & Token Firewall (`Dead-End Guard X14`):**
    - **Rule (`Immortal-2`):** Any file ending in `.pdf`, `.npy`, `.npz`, `.h5`, `.bam`, `.vcf.gz`, or exceeding `200 KB` on disk is **strictly forbidden** as an argument to `read_file`. All PDFs are converted to `.txt` via `PyMuPDF` (`fitz`) in a single shell command before any line is read, and only targeted `grep` / line-range slices of the `.txt` file enter the prompt.
 
 3. **Pillar 3 — Automated Transcript Distillation & Relay (`export_handoff.py`):**
-   - Whenever any thread (`PROOFER`, `AUDITOR`, or a rescue subagent like `PROOFER-Rescue`) crosses **350 steps** or finishes a major multi-target wave, an automated script distills its `transcript.jsonl` (extracting every `PLANNER_RESPONSE` reasoning step, tool call, and verified artifact path) into a clean markdown handoff file (`wiki/reports/HANDOFF_<OLD_ID>_TO_<NEW_ID>.md`, exemplified by [`docs/10_THREE_STAGE_RELAY_TRAJECTORY.md`](./10_THREE_STAGE_RELAY_TRAJECTORY.md)).
+   - Whenever any thread (`PROOFER`, `AUDITOR`, or a rescue subagent like `PROOFER-Rescue`) crosses **350 steps** or finishes a major multi-target wave, an automated script distills its `transcript.jsonl` (extracting every `PLANNER_RESPONSE` reasoning step, tool call, and verified artifact path) into a clean markdown handoff file (`wiki/reports/HANDOFF_<OLD_ID>_TO_<NEW_ID>.md`).
    - Because 100% of the epistemic state lives on disk (`wiki/meta/hot.md` + `runs/<TIMESTAMP>/` + `HANDOFF_*.md`), a newly opened thread (`PROOFER-II`) inherits the exact mathematical memory of its predecessors in **13 steps (`< 15 seconds`)** with zero loss of continuity.
 
 4. **Pillar 4 — Mutual Peer Watchdog (`AUDITOR` $\leftrightarrow$ `PROOFER` Reciprocal Recovery):**

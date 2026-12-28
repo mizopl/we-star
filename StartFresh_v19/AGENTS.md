@@ -73,4 +73,4 @@ On any mathematical, algorithmic, or scientific hunt, apply the **Four-Stage CLS
   `— autonomously engineered & 3-skeptic verified by Gemini-CLSS (PROOFER v19) on @mizopl's behalf`
 - **In outreach emails / messages:**
   Use first-person plural with an asterisk (`We*` / `we*`), sign as `mizo`, and include the recursive postscript:
-  `PS. we* = me + agentic systems (powered by Gemini Argon) we* create`
+  `PS. we* = me + agentic systems (powered by Gemini) we* create`

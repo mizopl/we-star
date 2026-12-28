@@ -186,16 +186,8 @@ python3 assets/check_bio_preflight_sentinels.py --live   # also verify live RCSB
 
 **Upstream public database and license terms:** `RCSB PDB`, `UniProt`, `ChEMBL` (CC BY-SA 3.0), `NCBI GEO` / `PubMed` / `ClinVar`, `ENCODE`, `Allen Brain`, `PBMC3k`, `FinnGen R12`, `EMBL-EBI GWAS Catalog` / `Open Targets` (credible sets in the MR manifest), `RDKit` (BSD-3-Clause), `OpenMM` (MIT/LGPL), `AutoDock Vina` (Apache 2.0), `ViennaRNA 2.8.0`, `SpliceAI`, `Pangolin`, and `AlphaGenome` (non-commercial research use only, `https://alphagenome.google/terms`).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/fig_bio_preflight_obsidian_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/fig_bio_preflight_obsidian_constellation_light.svg">
-    <img alt="Pure-monochrome Obsidian knowledge constellation across 6,353 nodes illuminating Field Notes 012 and the biology cluster with 81 lit neighbors and 213 rendered links" src="./assets/fig_bio_preflight_obsidian_constellation_light.svg" width="820">
-  </picture>
-  <br>
-  <sub><b>Figure 2 · <code>we*</code> Knowledge Constellation (Obsidian Vault · <code>6,353</code> Nodes):</b> Two-hop illumination anchored on this dispatch and our biology cluster (<code>81</code> lit neighbors, <code>213</code> rendered links), mapping how these seven pre-flight stops connect to our open-science archive. (<a href="./assets/fig_bio_preflight_obsidian_constellation_dark.svg">dark</a> · <a href="./assets/fig_bio_preflight_obsidian_constellation_light.svg">light</a>)</sub>
-</p>
-
 If any gate threshold looks miscalibrated or an open dataset resolves one of the gaps noted above, please open an issue on [`mizopl/we-star`](https://github.com/mizopl/we-star).
 
-PS. we* = me + agentic systems (powered by Gemini) we* create
+---
+
+← **[Back to `news/` Index](./README.md)** · **[Back to `mizopl/we-star` README](../README.md)**

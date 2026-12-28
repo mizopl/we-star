@@ -440,7 +440,7 @@
 <line x1="652.6" y1="241.5" x2="664.6" y2="241.5" stroke="#F0F4F8" stroke-width="1.8"/>
 <circle cx="658.6" cy="241.5" r="3.8" fill="#F0F4F8"/>
 <text x="835" y="240" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="normal" fill="#8B949E">p = 0.69</text>
-<text x="492" y="269" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="bold" fill="#8B949E">MODERN v21&#8211;v25: EN (n=8) vs Bicodal (n=11)</text>
+<text x="492" y="269" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="bold" fill="#8B949E">LATE NOV&#8211;DEC: EN (n=8) vs Bicodal (n=11)</text>
 <text x="492" y="289" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="normal" fill="#F0F4F8">WIN rate</text>
 <line x1="643.0" y1="280.5" x2="745.8" y2="280.5" stroke="#C9D1D9" stroke-width="1.4" stroke-dasharray="4 3"/>
 <polygon points="692.1,276.0 696.6,280.5 692.1,285.0 687.6,280.5" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.85"/>
@@ -521,7 +521,7 @@
 <circle cx="1103.3" cy="146.0" r="3.5" fill="#F0F4F8"/>
 <circle cx="1103.3" cy="306.4" r="6.7" fill="#F0F4F8"/>
 <circle cx="1187.5" cy="149.0" r="5.6" fill="#F0F4F8"/>
-<text x="1195.5" y="177.0" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#8B949E">etp-magma (28t)</text>
+<text x="1195.5" y="177.0" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#8B949E">private-math-2 (28t)</text>
 <polygon points="986.0,140.8 991.2,146.0 986.0,151.2 980.8,146.0" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.85"/>
 <polygon points="988.0,182.6 993.4,188.0 988.0,193.4 982.6,188.0" fill="#0D1117" stroke="#F0F4F8" stroke-width="1.85"/>
 <circle cx="1161.5" cy="146.0" r="4.4" fill="#F0F4F8"/>
@@ -555,7 +555,7 @@
 <circle cx="1144.3" cy="150.0" r="4.6" fill="#F0F4F8"/>
 <circle cx="1094.1" cy="146.0" r="3.9" fill="#F0F4F8"/>
 <text x="944" y="492" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="normal" fill="#6E7681">n = 34 mapped campaigns; &#8804; 2.4 pp jitter at 100% separates ties.</text>
-<text x="944" y="506" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="normal" fill="#6E7681">&#9671; EN-Auto median: 0.0t (max 2) &#183; &#9679; Bicodal v21&#8211;v25 median: 13.0t.</text>
+<text x="944" y="506" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="normal" fill="#6E7681">&#9671; EN-Auto median: 0.0t (max 2) &#183; &#9679; Bicodal late Nov&#8211;Dec median: 13.0t.</text>
 <line x1="40" y1="534" x2="1340" y2="534" stroke="#21262D" stroke-width="1"/>
 <text x="40" y="553" text-anchor="start" font-family="Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="normal" fill="#6E7681">we* (mizopl/we-star) &#183; Pure-monochrome grammar &#183; 22 multi-campaign threads (6 hubs + 16 &#8805;4-target) excluded from attribution &#183; 25,000 permutations</text>
 </svg>
