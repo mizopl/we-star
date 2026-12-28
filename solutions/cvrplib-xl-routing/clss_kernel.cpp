@@ -1,4 +1,4 @@
-// PROOFER v26 (V26-07) — CLSS Compiled C++17 Engine (Freestanding arm64 LLVM -O3 -mcpu=native)
+// we-star CVRPLib solver — CLSS Compiled C++17 Engine (Freestanding arm64 LLVM -O3 -mcpu=native)
 // Zero instance-specific hardcoding. Exact TSPLIB/CVRPLIB EUC_2D rounding: floor(hypot(dx,dy) + 0.5).
 // Implements:
 //   1. Granular Savings + Regret/Blink Construction (Track A From-Scratch)

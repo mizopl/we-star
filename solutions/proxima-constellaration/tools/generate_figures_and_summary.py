@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates results/mhd_stable_pareto_summary.json and the 3 pure-monochrome adaptive Dark/Light SVGs.
 
-Unified visual grammar matching Obsidian Constellation & Arbor Scientiae:
+Unified visual grammar matching Obsidian Constellation & pure-monochrome:
   - Strict monochrome palette (#0d1117 dark / #ffffff light, ink/soft/muted hairlines)
   - Series encoded by geometric glyphs, fill density, and line dash (zero garish colors)
   - Clean header band (small-caps eyebrow + italic serif title + hairline rule) and footer
@@ -71,7 +71,7 @@ def load_certified_points(extra_json_paths: list[Path]) -> list[dict[str, Any]]:
 
 
 def palette(dark: bool) -> dict[str, str]:
-    """Strict Obsidian / Arbor Scientiae monochrome palette."""
+    """Strict Obsidian / pure-monochrome monochrome palette."""
     if dark:
         return {
             "bg": "#0d1117",
@@ -135,7 +135,7 @@ def render_fig1_phase_diagram(pf: list[dict[str, Any]], summary: dict[str, Any],
     def sy(l_val: float) -> float:
         return y0 - (l_val - lmin) / (lmax - lmin) * (y0 - y1)
 
-    sub = f"Linux vmecpp==0.4.11 | n = {summary['n_pareto']} pts | HV_2d = {summary['hv_0092']:.4f} (+{summary['hv_0092'] - 285.5007:.2f} vs live #1 285.50; baseline = 129.80)"
+    sub = f"Linux vmecpp==0.4.11 | n = {summary['n_pareto']} pts | HV_2d = {summary['hv_0092']:.4f} (+{summary['hv_0092'] - 285.5007:.2f} vs 2026-12-17 #1 285.50; baseline = 129.80)"
     lines = svg_header(
         W, H,
         "CONSTELLARATION · MHD_STABLE PARETO FRONT",
@@ -195,7 +195,7 @@ def render_fig1_phase_diagram(pf: list[dict[str, Any]], summary: dict[str, Any],
     lines.append(f'  <text x="{sx(19.7):.1f}" y="{sy(10.2):.1f}" fill="{c["muted"]}" text-anchor="end" font-size="7.2">scadena-pf NeurIPS-25 baseline (HV = 129.80)</text>')
 
     # Pure monochrome geometric glyphs per NFP:
-    #   NFP = 2 -> double concentric ring (Arbor frontier motif)
+    #   NFP = 2 -> double concentric ring (Pareto frontier motif)
     #   NFP = 3 -> solid ink circle
     #   NFP = 4 -> crisp hollow ring
     for pt in pf:
@@ -256,7 +256,7 @@ def render_fig2_progression_and_dp(summary: dict[str, Any], dark: bool) -> str:
         ("Bi Tian Yuan (HF #3)", 248.653, "base"),
         ("we* + Pure-Poloidal NFP=2", 266.749, "mid"),
         ("SII-LWY (HF #2)", 285.271, "base"),
-        ("sl8rv (Live HF #1, 729 pts)", 285.501, "ref"),
+        ("sl8rv (2026-12-17 #1, 729 pts)", 285.501, "ref"),
         (f"we* Verified ({summary['n_pareto']} pts)", summary["hv_0092"], "win"),
     ]
     vmax = 305.0
@@ -280,7 +280,7 @@ def render_fig2_progression_and_dp(summary: dict[str, Any], dark: bool) -> str:
 
     sy_box = 316.0
     lines.append(f'  <line x1="36" y1="{sy_box - 12:.1f}" x2="384" y2="{sy_box - 12:.1f}" stroke="{c["rule"]}" stroke-width="0.8"/>')
-    lines.append(f'  <text x="36" y="{sy_box + 4:.1f}" fill="{c["ink"]}" font-size="7.6">Companion Track: simple_to_build (Live HF #1/143)</text>')
+    lines.append(f'  <text x="36" y="{sy_box + 4:.1f}" fill="{c["ink"]}" font-size="7.6">Companion Track: simple_to_build (2026-12-17 #1/143)</text>')
     lines.append(f'  <text x="36" y="{sy_box + 20:.1f}" fill="{c["muted"]}" font-size="7.2">scadena-pf: 0.43072 -&gt; jindongdong (#2): 0.723706</text>')
     lines.append(f'  <circle cx="40.5" cy="{sy_box + 32.5:.1f}" r="3.4" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="0.9"/>')
     lines.append(f'  <circle cx="40.5" cy="{sy_box + 32.5:.1f}" r="1.3" fill="{c["ink"]}"/>')
@@ -418,7 +418,7 @@ def render_fig3_diagnostics(dark: bool) -> str:
         ("Two-stage NFP = 3 [FALSIFIED: -0.19 L]", 14.290, "fail"),
         ("Higher-margin control (0.723287)", 14.4657, "mid"),
         ("jindongdong HF #2 (0.723706) [Prior #1]", 14.4741, "mid"),
-        ("we* Cold-Start Optimum (0.723820) [LIVE #1]", 14.4764, "win"),
+        ("we* Cold-Start Optimum (0.723820) [2026-12-21 #1; #6 Dec 27]", 14.4764, "win"),
     ]
     for idx, (lbl, lval, style) in enumerate(s2b_cases):
         yy = 118.0 + idx * 40.0

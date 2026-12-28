@@ -1,10 +1,10 @@
 # Completeness, Symmetry, and IEEE-754 Soundness Proof (`Engine 3` / `Engine 4 v4.2`)
 
-> **Scope & `-0 Hype` Limitations First:**
-> This document provides a self-contained mathematical proof that our exact $d = 2$ Cooley-Tukey Phase-Projection Meet-in-the-Middle (MITM) certifier ([`engine4_cuda_mitm.cu`](engine4_cuda_mitm.cu), `v4.2` hardened after independent blind `S-1` audit, and CPU twin [`engine3_bitset_mitm.py`](engine3_bitset_mitm.py)) has **zero false rejections** across the entire $2^N$ Littlewood polynomial search space $\{-1, +1\}^N$ for every $N \in [4, 64]$ ($n = N - 1 \in [3, 63]$).
+> **Scope & Limitations First:**
+> This document provides a self-contained mathematical proof that our exact $d = 2$ Cooley-Tukey Phase-Projection Meet-in-the-Middle (MITM) certifier (`engine4_cuda_mitm.cu` / [`engine5_v51_cuda_mitm.cu`](./engine5_v51_cuda_mitm.cu) and CPU twin `engine3_bitset_mitm.py`) has **zero false rejections** across the entire $2^N$ Littlewood polynomial search space $\{-1, +1\}^N$ for every $N \in [4, 64]$ ($n = N - 1 \in [3, 63]$).
 >
 > **Explicit Limitations:**
-> 1. **Finite-$N$ exact optimal value bracket only:** Certifying exact global minimum value brackets for $M_n$ and $C^+$ at finite $n \le 55$ ($N \le 56$) does **not** decide asymptotic behavior as $n \to \infty$ (where OpenAI + el Abdalaoui `arXiv:2610.30797` resolved Erdős Problem #1150 negatively via a Lean-verified proof that $\max|P_n| \le (1 + \eta)\sqrt{N}$ exists for sufficiently large $N$; see [`FRONTIER_RECON_2018_2026.md`](FRONTIER_RECON_2018_2026.md)). Uniqueness of the optimal orbit within the $10^{-4}$ squared-norm window is not claimed.
+> 1. **Finite-$N$ exact optimal value bracket only:** Certifying exact global minimum value brackets for $M_n$ and $C^+$ at finite $n \le 55$ ($N \le 56$) does **not** decide asymptotic behavior as $n \to \infty$ (where OpenAI + el Abdalaoui `arXiv:2610.30797` resolved Erdős Problem #1150 negatively via a Lean-verified proof that $\max|P_n| \le (1 + \eta)\sqrt{N}$ exists for sufficiently large $N$). Uniqueness of the optimal orbit within the $10^{-4}$ squared-norm window is not claimed.
 > 2. **Trust boundary:** Soundness relies on IEEE-754 `binary64` with FMA compliance of host `libm` and CUDA `nvcc -O3 -std=c++17` (strictly **without** `--use_fast_math`), plus standard hardware correctness (no silent bit-flips on ECC A100 VRAM). Every dimension $N \ge 53$ is independently cross-checked on **two distinct grids** ($G = 256$ and $G = 128$), and Stage-1 survivor SHA-256 digests are cross-audited independently on CPU (`verify_dual_lb.py` / standalone C checker, eliminating single-binary GPU trust).
 
 ---

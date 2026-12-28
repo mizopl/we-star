@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
 <rect width="1120" height="560" fill="#ffffff"/>
 <text x="44.0" y="38.0" fill="#18181b" font-family="Georgia, &#x27;Times New Roman&#x27;, serif" font-size="18" font-weight="normal" font-style="italic" text-anchor="start">Figure 2. Track A Cold-Start Head-to-Head: we* vs PyVRP 0.14.1 (HGS-CVRP C++20)</text>
-<text x="44.0" y="58.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0.04em">IDENTICAL HARDWARE (APPLE SILICON, 1 THREAD, SEED = 42, EXACT TSPLIB NINT, 0 .SOL READS)  |  LOWER GAP % TO LIVE PUC-RIO BKS IS BETTER</text>
+<text x="44.0" y="58.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="start" letter-spacing="0.04em">IDENTICAL HARDWARE (APPLE SILICON, 1 THREAD, SEED = 42, EXACT TSPLIB NINT, 0 .SOL READS)  |  LOWER GAP % TO PUC-RIO BKS (2026-12-15 SNAPSHOT) IS BETTER</text>
 <line x1="44" y1="70" x2="1076" y2="70" stroke="#d4d4d8" stroke-width="0.8"/>
 <line x1="260.0" y1="100" x2="260.0" y2="468" stroke="#3f3f46" stroke-width="1.0"/>
 <text x="260.0" y="486.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle">0.00%</text>
@@ -23,8 +23,8 @@
 <text x="800.4" y="486.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle">2.00%</text>
 <line x1="868.0" y1="100" x2="868.0" y2="468" stroke="#e4e4e7" stroke-width="0.6"/>
 <text x="868.0" y="486.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle">2.25%</text>
-<text x="260.0" y="94.0" fill="#8a5a14" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.5" font-weight="bold" font-style="normal" text-anchor="start">LIVE BKS (0.00%)</text>
-<text x="577.5" y="504.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0.06em">GAP TO LIVE PUC-RIO BKS (%)  [LOWER IS BETTER]</text>
+<text x="260.0" y="94.0" fill="#8a5a14" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.5" font-weight="bold" font-style="normal" text-anchor="start">BKS 2026-12-15 (0.00%)</text>
+<text x="577.5" y="504.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="middle" letter-spacing="0.06em">GAP TO PUC-RIO BKS (2026-12-15) (%)  [LOWER IS BETTER]</text>
 <text x="919.0" y="94.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.8" font-weight="normal" font-style="normal" text-anchor="start">300s DELTA (we* vs PyVRP)</text>
 <text x="44.0" y="144.6" fill="#18181b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="11.0" font-weight="bold" font-style="normal" text-anchor="start">XL-n1094-k157</text>
 <text x="44.0" y="159.6" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.6" font-weight="normal" font-style="normal" text-anchor="start">n=1,093 · Q=7 (short)</text>
@@ -102,5 +102,5 @@
 <text x="441.0" y="526.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="start">120s matched checkpoint</text>
 <path d="M 622,518 L 626,522 L 622,526 L 618,522 Z" fill="#8a5a14"/>
 <text x="633.0" y="526.0" fill="#52525b" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="9.0" font-weight="normal" font-style="normal" text-anchor="start">we* &lt;=480s (5/5 ahead by 346s; 0% BKS still open)</text>
-<text x="1076.0" y="548.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.2" font-weight="normal" font-style="normal" text-anchor="end">we* (PROOFER v26) | Source: benchmarks/wave7_head_to_head_results.json</text>
+<text x="1076.0" y="548.0" fill="#71717a" font-family="&#x27;SF Mono&#x27;, &#x27;Menlo&#x27;, &#x27;Monaco&#x27;, monospace" font-size="8.2" font-weight="normal" font-style="normal" text-anchor="end">mizopl/we-star | Source: benchmarks/head_to_head_results (JSON)</text>
 </svg>

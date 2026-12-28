@@ -1,5 +1,5 @@
 {
-  "campaign": "PROOFER v26 (V26-07 Wave 7) Cold Chamber-II Certification",
+  "campaign": "we-star CVRPLib solver Cold Chamber-II Certification",
   "provenance": "[TRACK A: 100% COLD-START FROM-SCRATCH (0 .SOL READS, 0 PYVRP IMPORTS)]",
   "all_gates_passed": true,
   "gate4_clean_room_and_frozen_archives": {

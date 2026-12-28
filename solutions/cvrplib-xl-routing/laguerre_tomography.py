@@ -1,5 +1,5 @@
-#!/opt/homebrew/bin/python3
-"""PROOFER v26 (V26-07 Wave 5) — Platonic Laguerre Power-Diagram Tomography & Controlled A/B Harness.
+#!/usr/bin/env python3
+"""we-star CVRPLib solver — Platonic Laguerre Power-Diagram Tomography & Controlled A/B Harness.
 
 Fits exact convex Semi-Discrete Capacitated Optimal-Transport / Laguerre dual potentials (c_r, psi_r):
     r*(i) = argmin_r ( Phi_gamma(x_i, c_r) - psi_r )

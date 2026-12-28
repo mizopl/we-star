@@ -10,7 +10,7 @@
 
 ```text
 $ sh verify-it-yourself/run_checks.sh
-[OK] Verified all 6 constructive tightness witnesses (W1..W6: exact F_2 Eqs. 18/19 & 40/42, Master Theorem 3a hyperplane parity split, and Master Theorem 4 parity-extension lift)
+[OK] Verified all 6 constructive tightness witnesses (W1..W6: exact F_2 Eqs. 18/19 & 40/42, Theorem 3a hyperplane parity split, and Theorem 4 parity-extension lift)
 [OK] Verified Milestone p1 (N_CCZ(4) = 10 & N=7 T-to-T control across all 4,194,304 RM(2,6) codewords and 912 pointed supports)
 [OK] Verified Milestone p2 (N_T(4) >= 9 across all 3,486 RM(3,7) orbits, 6,074,355 disjoint pairs, 2^64 orbit mass, and 446,208 shifted supports)
 PASS

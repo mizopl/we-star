@@ -1,5 +1,5 @@
 {
-  "campaign": "PROOFER v26 (V26-07 Wave 7) \u2014 Full 5-Instance Track A Cold-Start Head-to-Head vs Market SOTA (PyVRP 0.14.1)",
+  "campaign": "we-star CVRPLib solver \u2014 Full 5-Instance Track A Cold-Start Head-to-Head vs Market SOTA (PyVRP 0.14.1)",
   "provenance": "[TRACK A: 100% COLD-START FROM-SCRATCH (0 .SOL READS, 0 PYVRP IMPORTS)]",
   "hardware_and_lock": "Apple M5 Max, 1 CPU thread per solver run, seed=42, max 3 concurrent workers (K11 <= 3 threads)",
   "wall_clock_total_s": 1317.08,

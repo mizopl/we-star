@@ -43,26 +43,6 @@ Fill an $n \times n$ grid using only $+1$ and $-1$ signs so the spanned $n$-dime
 - **Central File (`Start Here`):** [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) — full algebraic derivations, dead-end post-mortems, and seam-unfreezing equations (paired with the standalone executable verifier [`../solutions/hadamard-maxdet-records/verify-it-yourself/verify.py`](../solutions/hadamard-maxdet-records/verify-it-yourself/verify.py) and living catalog [`mizopl/hadamard-maxdet`](https://github.com/mizopl/hadamard-maxdet)).
 - **Scope & Limitations First:** All `8` new $n \equiv 1 \pmod 4$ matrices certify explicit constructive lower bounds on $\max\det\{\pm 1\}^{n \times n}$; they do not prove global optimality across all $2^{n^2}$ sign matrices outside the `5` restricted cyclotomic subclasses proved `CP-SAT INFEASIBLE` on $n = 51, 55$ and the `28` Lean 4.36.0 structural obstruction and rigidity theorems for $n = 51$ summarized in Section 5 below (which also do not claim a new $n = 51$ record).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-    <img alt="Hadamard MaxDet constellation and central file LESSONS_LEARNED.md" src="./assets/we_star_constellation_light.svg" width="560">
-  </picture>
-  <br>
-  <sub><b>Knowledge Constellation &amp; Central File:</b> <code>LESSONS_LEARNED.md</code> pinpointed inside the 4,078-node <code>we*</code> research galaxy (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>).</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
-    <img alt="Hadamard MaxDet reasoning-tree branch close-up" src="./assets/we_star_tree_teaser_light.svg" width="860">
-  </picture>
-  <br>
-  <sub><b>Epistemic Bet-Tree Branch (Excerpt):</b> organic trajectory from our internal pre-registered bet tree — verified steps (<code>✓</code>), falsified hypotheses pruned on the way (<code>✗</code>), and structural pivots (<code>↩</code>) (<a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>).</sub>
-</p>
-
 ---
 
 ## 2. How the `we*` Discovery System Works (Architecture Overview)

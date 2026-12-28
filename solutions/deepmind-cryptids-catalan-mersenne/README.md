@@ -1,15 +1,5 @@
 # DeepMind `cryptids` — `catalan_mersenne_16` (`18 -> 16` States, Merged PR `#102`)
 
-<p align="center">
-  <a href="./assets/we_star_constellation_dark.svg">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-      <img alt="Obsidian vault constellation for DeepMind cryptids catalan_mersenne_16" src="./assets/we_star_constellation_light.svg" width="260">
-    </picture>
-  </a>
-</p>
-
 **Merged upstream** into [`google-deepmind/cryptids`](https://github.com/google-deepmind/cryptids) via **[PR `#102`](https://github.com/google-deepmind/cryptids/pull/102)** (commit [`3666b3b8`](https://github.com/google-deepmind/cryptids/commit/3666b3b8ccf577211355de4c61d7647ec47bd363), merged `2026-12-12T04:04:37Z` by Dr. Moritz Firsching, `@mo271`): a formally verified **16-state**, 2-symbol blank-tape Turing machine for the Catalan–Mersenne conjecture, reducing `catalan_mersenne_18` from `18 -> 16` states (`-11.11%`).
 
 ## Limitations
@@ -17,18 +7,6 @@
 - **Open state-count frontier (`<= 15` states):** Whether a `<= 15`-state Catalan–Mersenne Turing machine exists outside the `Core10 + 5`-state doubler architecture remains open.
 - **Single target scope:** This contribution covers `catalan_mersenne_16` only; other `google-deepmind/cryptids` targets (such as `odd_perfect_24`) were not modified.
 - **Markov's Principle on the top-level conjecture equivalence:** As in the upstream `catalan_mersenne_18` reference, `halts_candidate_iff_not_catalanMersenne` uses `Classical.choice` (`[propext, Classical.choice, Quot.sound]`), while the core state-reduction, halting equivalence, and composite-existence theorems are strictly constructive (`[]` or `[propext, Quot.sound]`).
-
-<p align="center">
-  <a href="./assets/arbor_spotlight_cryptids102_dark.svg">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_spotlight_cryptids102_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_spotlight_cryptids102_light.svg">
-      <img alt="Arbor Scientiae spotlight for DeepMind Cryptids #102 (catalan_mersenne_16)" src="./assets/arbor_spotlight_cryptids102_dark.svg" width="100%">
-    </picture>
-  </a>
-  <br>
-  <sub><b>Arbor Scientiae Spotlight (Click-to-Lock):</b> <code>catalan_mersenne_16</code> inside the public <code>v1 -> v26</code> research tree (<a href="./assets/arbor_spotlight_cryptids102_dark.svg">dark</a> · <a href="./assets/arbor_spotlight_cryptids102_light.svg">light</a>).</sub>
-</p>
 
 ## Machine & Structural Reduction (`18 -> 16` States)
 

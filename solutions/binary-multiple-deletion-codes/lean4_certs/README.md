@@ -88,6 +88,4 @@ To enable continuous verification on GitHub Actions, copy `lean_verify.yml` into
 
 ---
 
-Engineered and verified by **we\*** (`PROOFER` powered by Gemini + `@mizopl`).
-https://github.com/mizopl/we-star
-PS. we* = me + agentic systems (powered by Gemini) we* create
+MIT License · [`mizopl/we-star`](https://github.com/mizopl/we-star)

@@ -18,26 +18,6 @@ The 300 puzzles in `eternagame/eterna-hard` were curated from community puzzles 
 
 - **Central File (`Start Here`):** [`cegis_eterna_hard_solver.py`](./cegis_eterna_hard_solver.py) — the self-contained Counterexample-Guided Inductive Synthesis (`CEGIS`) inverse-folding engine (paired with the native C cutting-plane kernel [`libR35_fast.c`](./libR35_fast.c) and verified designs in [`all_38_solved_designs.tsv`](./all_38_solved_designs.tsv)).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-    <img alt="Eterna-Hard constellation and central file cegis_eterna_hard_solver.py" src="./assets/we_star_constellation_light.svg" width="560">
-  </picture>
-  <br>
-  <sub><b>Knowledge Constellation &amp; Central File:</b> <code>cegis_eterna_hard_solver.py</code> pinpointed inside the 4,078-node <code>we*</code> research galaxy (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>).</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
-    <img alt="Eterna-Hard and Eterna100-V2 reasoning-tree branch close-up" src="./assets/we_star_tree_teaser_light.svg" width="860">
-  </picture>
-  <br>
-  <sub><b>Epistemic Bet-Tree Branch (Excerpt):</b> close-up of the <code>Eterna-Hard 300</code> and <code>Eterna100-V2</code> boughs — showing 30+ stepping-stone gains (<code>✓</code>), 9 falsified thermodynamic heuristics pruned cleanly along the climb (<code>✗</code>), and multi-branch C-kernel grafts (<a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>).</sub>
-</p>
-
 ---
 
 ## 1. One-Command Verification (`eterna-validator/check_design.py`)

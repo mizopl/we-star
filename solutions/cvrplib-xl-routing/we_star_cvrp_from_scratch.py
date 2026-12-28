@@ -1,5 +1,5 @@
-#!/opt/homebrew/bin/python3
-"""PROOFER v26 (V26-07 Wave 7) — Unified Clean-Room Higher-Mathematics CVRP Class Solver (`we*`).
+#!/usr/bin/env python3
+"""we-star CVRPLib solver — Unified Clean-Room Higher-Mathematics CVRP Class Solver (`we*`).
 
 STRICT TRACK A [FROM-SCRATCH] ISOLATION (`I-05a` & `K11`):
 - 100% Cold-Start from `.vrp` coordinates, demands, and capacity `Q` ONLY.
@@ -2967,7 +2967,7 @@ def solve_from_scratch_wave7(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="PROOFER v26 Wave 7 Clean-Room From-Scratch Solver (we*)")
+    ap = argparse.ArgumentParser(description="we-star Wave 7 Clean-Room From-Scratch Solver (we*)")
     ap.add_argument("--vrp", type=pathlib.Path, required=True)
     ap.add_argument("--budget", type=float, default=300.0)
     ap.add_argument("--seed", type=int, default=42)

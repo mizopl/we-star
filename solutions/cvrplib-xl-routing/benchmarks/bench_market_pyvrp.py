@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROOFER v26 (V26-07 Wave 7 — Step 0) — Honest Same-Harness Market Baseline (`PyVRP` / `HGS-CVRP`).
+"""we-star CVRPLib solver — Honest Same-Harness Market Baseline (`PyVRP` / `HGS-CVRP`).
 
 STRICT CLEAN-ROOM ISOLATION:
 - External benchmark competitor ONLY (`work/.venv_pyvrp`).

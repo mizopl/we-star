@@ -1,5 +1,5 @@
-#!/opt/homebrew/bin/python3
-"""Exact CVRPLIB (.vrp + .sol) Verifier & --corrupt Negative-Control Oracle (PROOFER v26).
+#!/usr/bin/env python3
+"""Exact CVRPLIB (.vrp + .sol) Verifier & --corrupt Negative-Control Oracle (we-star).
 
 Follows official PUC-Rio CVRPLIB / TSPLIB EUC_2D integer-rounding convention:
     d(i, j) = int(math.hypot(x_i - x_j, y_i - y_j) + 0.5)   # half-up (floor(d + 0.5))
@@ -241,7 +241,7 @@ def run_corrupt_selftest(vrp_path: pathlib.Path, sol_path: pathlib.Path) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Exact CVRPLIB (.vrp + .sol) Verifier (PROOFER v26)")
+    ap = argparse.ArgumentParser(description="Exact CVRPLIB (.vrp + .sol) Verifier (we-star)")
     ap.add_argument("--vrp", type=pathlib.Path, required=True)
     ap.add_argument("--sol", type=pathlib.Path, required=True)
     ap.add_argument("--beat-bks", type=int, default=None, help="Require strictly lower cost than this BKS")

@@ -1,4 +1,4 @@
-# Willow Surface-Code Decoding: Two-Tier Causal 14-Patch EBP (`v2.1` + `v2.2`) & Offline `d=7` Fusion (`we*`)
+# Willow Surface-Code Decoding: Two-Tier Causal 14-Patch EBP (`v2.1` + `v2.2`) & Offline `d=7` Fusion
 
 <sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents (powered by Gemini) + verification scripts · <a href="https://doi.org/10.5281/zenodo.25295273">DOI: 10.5281/zenodo.25295273 (prior archive)</a></sub>
 
@@ -17,7 +17,7 @@ Two separated benchmarks on Google Quantum AI's Willow dataset ([Zenodo 13273331
 - **Throughput, Latency & Backends:** `13.98x` wall-time reduction (`110.0s` vs. `1,537.6s`, 4 runs, `0/200k` parity) compares `M=1` local M5 Max (8 workers) vs. `v2.1`'s 12-arm sweep (4 workers; `v2.1 d=3` used Colab CUDA; same-hardware `d=5` ratio `10.86x`), **not** an algorithmic speedup. Batched M5 Max (`11.57s/50k` `d=3`, `56.93s/50k` `d=5`) `!=` `<1 us/cycle` FPGA latency. CIs condition on 14 fixed patches (`25-61x` overdispersion; 5-blk `(5-1)/5` paired shrinkage). `v2.1`: MLX (181) + CUDA (183 `d=3`, `0/1.2M` parity, `0/200` vs. `ldpc` CPU); `v2.2`: M5 Max (`FastCudaEbpRunner` inherits `v2.1` CUDA parity, no `v2.2` CUDA receipt).
 - **Track B (`v2.0`) Offline CV & `AlphaQubit`:** Interleaved Even/Odd CV shares 10k-block drift on `d7_at_q6_7` only (`1.5988..1.6012e-3`, `+0.169..0.181e-3` above `AlphaQubit 1/2`; holdouts & 5 falsifications in [`HOW_IT_WORKS.md`](./HOW_IT_WORKS.md)).
 
-**Standard vs. New:** Reuses Spitz (2018), `PyMatching`, `beliefmatching`, complementary gap ([arXiv:2312.04522](https://arxiv.org/abs/2312.04522)), Sum-Product EBP ([arXiv:2612.29412](https://arxiv.org/abs/2612.29412)). **Track A** adds streaming causal Spitz + 18.2M-shot two-tier (`v2.1` + `v2.2`) EBP evaluation; **Track B** adds offline `d=7` `EBP+36-MWPM` fusion + 5 falsifications.
+**Standard vs. New:** Reuses Spitz (2018), `PyMatching`, `beliefmatching`, complementary gap ([arXiv:2312.04522](https://arxiv.org/abs/2312.04522)), Sum-Product EBP ([arXiv:2612.29412](https://arxiv.org/abs/2612.29412)). **Track A** adds streaming causal Spitz + 18.2M-shot two-tier (`v2.1` + `v2.2`) EBP evaluation; **Track B** adds offline `d=7` `EBP+36-MWPM` fusion + 5 falsifications. *(Legacy script filenames `stage7_*` / `stage8_*` in `Track B` correspond directly to the threshold-fallback and log-odds fusion decoders below.)*
 
 ## 1. Track A (`v2.1` + `v2.2`): Causal 14-Patch `Lambda` Benchmark (18.2M Shots)
 

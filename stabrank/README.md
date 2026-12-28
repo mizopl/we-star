@@ -21,26 +21,6 @@ Here we replace numerical floating-point searches (`lstsq` margins) with exact n
 
 - **Central File (`Start Here`):** [`verify.py`](./verify.py) — the single-command standalone auditor that validates all `78` JSON bounds (`35` from `#193` + `43` from `#200`), executes all `14` referenced cyclotomic certificate scripts, checks exact integer-ring witness identities, and audits all `10` Lean 4 modules.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-    <img alt="Unitary stabrank constellation and central file verify.py" src="./assets/we_star_constellation_light.svg" width="560">
-  </picture>
-  <br>
-  <sub><b>Knowledge Constellation &amp; Central File:</b> <code>verify.py</code> pinpointed inside the 4,078-node <code>we*</code> research galaxy (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>).</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
-    <img alt="Magic-state stabilizer rank reasoning-tree branch close-up" src="./assets/we_star_tree_teaser_light.svg" width="860">
-  </picture>
-  <br>
-  <sub><b>Epistemic Bet-Tree Branch (Excerpt):</b> close-up of the four magic-state boughs (<code>stabrank Wave 5</code>, <code>Unitary stabrank PRs</code>, <code>Magic Distillation Qubits</code>, and <code>Magic Stabilizer Exponents</code>) — showing how earlier pruned attempts (<code>✗</code>) and pivots (<code>↩</code>) on stabilizer rank fed directly into our Galois-descent and Lean 4 runs (<a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>).</sub>
-</p>
-
 ---
 
 ## 1. One-Command Standalone Verification (`~165 s` Wall-Clock + `--corrupt` Gate)

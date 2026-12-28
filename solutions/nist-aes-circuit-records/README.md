@@ -1,28 +1,5 @@
 # NIST AES Straight-Line Circuits (`nist-aes-circuit-records`)
 
-<table>
-  <tr>
-    <td align="center" width="38%">
-      <a href="./assets/we_star_constellation_dark.svg">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-          <img alt="Repository file constellation for this package" src="./assets/we_star_constellation_light.svg" width="200">
-        </picture>
-      </a>
-    </td>
-    <td align="center" width="62%">
-      <a href="./assets/we_star_tree_teaser_dark.svg">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
-          <img alt="Reasoning-tree branch excerpt for this package" src="./assets/we_star_tree_teaser_light.svg" width="380">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
-
 Thirteen `%NCFF-0.1-2026` 2-input Boolean circuits (`{XOR}` for `InvMixColumns`; `{AND, XOR, XNOR}`, `#NOT = 0`, no constants, no self-inputs, no dead gates for `[Inv]S-box`), with exact sub-block optimality and barrier certificates. Submitted in [`usnistgov/Circuits#2`](https://github.com/usnistgov/Circuits/pull/2) and [`elder-plinius/V3R1T4S#1161`](https://github.com/elder-plinius/V3R1T4S/pull/1161).
 
 ## Limitations
@@ -64,7 +41,7 @@ Headline full `SHA-256` digests: `92@10` `4e19fc9a8d5760e80e94a6c33b1576e00d18ea
 
 ## Sub-Block Bounds (`T1..T11`) & Linear Barriers (`B1..B5`)
 
-Full machine-readable certificates live in [`results/00_nist_aes_gd10_and_barriers_certificate.json`](./results/00_nist_aes_gd10_and_barriers_certificate.json):
+Full machine-readable certificates live in [`results/00_nist_aes_gd10_and_barriers_certificate.json`](./results/00_nist_aes_gd10_and_barriers_certificate.json). Notation: **`Zone_Top`** / **`Zone_Bot`** denote the linear input/output XOR matrices flanking the nonlinear `GF(2^8)` inversion core; **`T1..T11`** index the sub-block optimality and SAT/MILP infeasibility bounds in that JSON file:
 
 - **`T1..T4`, `T6`:** Depth-free minima are `18` (`invsbox-105`), `18` (`invsbox-126`), `19` (`sbox-124`), and `27` (`152@10` feeder, rank `37/37`); `0/2,040` `GF(2^8)` conjugates hit `Zone_Top<=17` (`T6`). Enumerating `16,208,265` `D<=3` zero-`NOT` functions shows `S-box` hits `2/15` $z^{17}$ norm masks (`rank 2<4`) vs `8/15` (`rank 4/4`) for `InvS-box`.
 - **`T5a..T5c`, `T7..T11`:** On `34/4/111/14`, `GD=5..10`/`4..10` middle minima are `20`/`26` (`T5a/b`), `t58@GD<=9` is `UNSAT` (`T5c`), and `0/72` `GL(4,2)` stabilizers pass at `K<=22` (`T8-GL4`). `HiGHS` proves `Top-2` & 2-sum cuts optimal on `34/4/111/14` (`T7`), `A=33` `112@14` (`T9`), and both canonical `33/4/111/14` `Zone_Bot` classes (`T10`, `Zone_Top>=19`). `0` zero-net-cost unary-`NOT` rewrites keep `GD<=14` (`y5` depth `15`, `T11`); `MixColumns` `GD=3` root LP is `92.00` (`T11`).

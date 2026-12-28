@@ -3,7 +3,7 @@
 
 Pure-monochrome block diagram of the inner differentiable optimization loop (local Apple Silicon)
 and outer independent verification loop (Colab Linux x86_64 vmecpp==0.4.11) with measured timings.
-Matches the unified Obsidian / Arbor Scientiae monochrome visual grammar.
+Matches the unified Obsidian / pure-monochrome monochrome visual grammar.
 """
 
 from __future__ import annotations
